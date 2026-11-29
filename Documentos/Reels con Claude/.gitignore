@@ -9,3 +9,7 @@
 Reels/*/trabajo/
 .hyperframes/
 node_modules/
+
+# Archivos temporales del render de HyperFrames
+Reels/*/work-*/
+Reels/*/.*hf-transaction*/
