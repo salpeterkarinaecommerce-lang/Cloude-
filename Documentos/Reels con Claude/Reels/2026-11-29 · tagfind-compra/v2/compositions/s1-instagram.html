@@ -3,32 +3,32 @@
     #root { position: absolute; inset: 0; overflow: hidden; background: #ffffff; }
     #s1-cam { position: absolute; inset: 0; transform-origin: 0 0; }
     #s1-shot { position: absolute; left: 0; top: 0; width: 1080px; display: block; }
-    #s1-tapa { position: absolute; left: 588px; top: 520px; width: 92px; height: 50px; background: #ffffff; }
-    #s1-num { position: absolute; left: 596px; top: 520px; height: 50px; display: flex; align-items: center; font-family: "Inter", sans-serif; font-weight: 700; font-size: 43px; letter-spacing: -0.5px; color: #101418; }
+    #s1-tapa { position: absolute; left: 588px; top: 420px; width: 92px; height: 50px; background: #ffffff; }
+    #s1-num { position: absolute; left: 596px; top: 420px; height: 50px; display: flex; align-items: center; font-family: "Inter", sans-serif; font-weight: 700; font-size: 43px; letter-spacing: -0.5px; color: #101418; }
     /* la foto de perfil, redibujada encima para poder animarla */
-    #s1-av { position: absolute; left: 39px; top: 461px; width: 210px; height: 210px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #1d3550 0%, #0b1622 75%); display: flex; align-items: center; justify-content: center; }
+    #s1-av { position: absolute; left: 39.7px; top: 356.7px; width: 209.5px; height: 209.5px; border-radius: 50%; overflow: hidden; }
+    #s1-av img { width: 100%; height: 100%; display: block; }
     .s1-logo { font-family: "Poppins", sans-serif; font-weight: 700; letter-spacing: -1px; white-space: nowrap; line-height: 1; }
     .s1-logo .lt { background: linear-gradient(180deg, #74b4ff, #2f74e8); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .s1-logo .lf { color: #cdd2db; }
-    #s1-avlogo { font-size: 44px; }
-    #s1-iris { position: absolute; left: 39px; top: 461px; width: 210px; height: 210px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #12304a 0%, #06080d 70%); opacity: 0; }
+    #s1-iris { position: absolute; left: 39.7px; top: 356.7px; width: 209.5px; height: 209.5px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #12304a 0%, #06080d 70%); opacity: 0; }
     #s1-big { position: absolute; left: 540px; top: 900px; transform-origin: 50% 50%; opacity: 0; }
     #s1-biglogo { font-size: 150px; transform: translate(-50%, -50%); position: absolute; left: 0; top: 0; }
   </style>
   <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
     <div id="s1-cam">
-      <img id="s1-shot" src="assets/instagram.png" alt="Perfil de Instagram de TagFind" />
+      <img id="s1-shot" src="assets/instagram_limpio.png" alt="Perfil de Instagram de TagFind" />
       <div id="s1-tapa"></div>
       <div id="s1-num">120</div>
-      <div id="s1-av"><div id="s1-avlogo" class="s1-logo"><span class="lt">Tag</span><span class="lf">Find</span></div></div>
+      <div id="s1-av"><img src="assets/avatar.png" alt="Foto de perfil de TagFind" /></div>
     </div>
     <div id="s1-iris"></div>
     <div id="s1-big"><div id="s1-biglogo" class="s1-logo"><span class="lt">Tag</span><span class="lf">Find</span></div></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    // la cámara se acerca a la foto de perfil (punto fijo: centro del avatar 144,566)
-    tl.fromTo("#s1-cam", { x: 0, y: 0, scale: 1 }, { x: -17.3, y: -67.9, scale: 1.12, duration: 0.85, ease: "power2.inOut" }, 0.1);
+    // la cámara se acerca a la foto de perfil (punto fijo: centro del avatar 144,461)
+    tl.fromTo("#s1-cam", { x: 0, y: 0, scale: 1 }, { x: -17.3, y: -55.4, scale: 1.12, duration: 0.85, ease: "power2.inOut" }, 0.1);
     // la foto se sacude como un ícono que pide atención
     tl.fromTo("#s1-av", { rotation: 0 }, { rotation: -8, duration: 0.09, ease: "power1.inOut" }, 0.92);
     tl.to("#s1-av", { rotation: 7, duration: 0.12, ease: "power1.inOut" }, 1.01);
@@ -42,8 +42,8 @@
     tl.fromTo("#s1-iris", { scale: 1 }, { scale: 17, duration: 0.7, ease: "power3.in" }, 1.45);
     tl.set("#s1-big", { opacity: 1 }, 1.45);
     tl.set("#s1-av", { opacity: 0 }, 1.45);
-    tl.fromTo("#s1-big", { x: 144 - 540, y: 566 - 900, scale: 0.3 }, { x: 0, y: 0, scale: 1, duration: 0.75, ease: "expo.inOut" }, 1.45);
-    tl.to("#s1-cam", { scale: 1.3, x: -43, y: -170, duration: 0.7, ease: "power3.in" }, 1.45);
+    tl.fromTo("#s1-big", { x: 144 - 540, y: 461 - 900, scale: 0.3 }, { x: 0, y: 0, scale: 1, duration: 0.75, ease: "expo.inOut" }, 1.45);
+    tl.to("#s1-cam", { scale: 1.3, x: -43.3, y: -138.4, duration: 0.7, ease: "power3.in" }, 1.45);
     window.__timelines["s1"] = tl;
   </script>
 </template>
