@@ -1,6 +1,7 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 45%, rgba(47, 198, 255, 0.14) 0%, rgba(6, 8, 13, 0) 55%), #06080d; font-family: "Inter", sans-serif; color: #f4f5f7; }
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1500px; background: radial-gradient(circle at 50% 45%, rgba(47, 198, 255, 0.14) 0%, rgba(6, 8, 13, 0) 55%), #06080d; font-family: "Inter", sans-serif; color: #f4f5f7; }
+    #s5-rot { position: absolute; inset: 0; transform-origin: 540px 960px; transform-style: preserve-3d; }
     #s5-cam { position: absolute; inset: 0; transform-origin: 0 0; }
     #s5-t { position: absolute; left: 0; right: 0; top: 220px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 86px; letter-spacing: -2px; }
     #s5-t span { color: #2fc6ff; }
@@ -14,7 +15,7 @@
     #s5-zoom { position: absolute; left: 660px; top: 1480px; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: #2fc6ff; opacity: 0; }
   </style>
   <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
-    <div id="s5-cam">
+    <div id="s5-rot"><div id="s5-cam">
       <div id="s5-t">Tan simple <span>como esto.</span></div>
       <div id="s5-sub">Menos de 1 minuto, sin herramientas.</div>
       <svg id="s5-path" viewBox="0 0 1080 1920" fill="none">
@@ -33,30 +34,56 @@
       <div id="s5-l1" class="s5-lab" style="right:530px;top:917px">Emparejá el localizador</div>
       <div id="s5-l2" class="s5-lab" style="left:530px;top:1177px">Colocalo donde quieras</div>
       <div id="s5-l3" class="s5-lab" style="right:530px;top:1437px">Listo, quedás protegido</div>
-    </div>
+    </div></div>
     <div id="s5-zoom"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
+    const ok = (i) => "#s5-n" + i + " .s5-fill";
+    // 1) se ven los 4 pasos, en gris
     tl.fromTo("#s5-t", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 0.05);
     tl.fromTo("#s5-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 0.18);
     tl.fromTo("#s5-line", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.05);
-    tl.fromTo("#s5-cam", { y: 0 }, { y: -90, duration: 5.0, ease: "none" }, 0);
-    tl.fromTo("#s5-lineOn", { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 3.1, ease: "power1.inOut" }, 0.5);
-    for (let i = 0; i < 4; i++) {
-      const t = 0.5 + i * 1.0;
-      tl.fromTo("#s5-n" + i + " span", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, 0.02);
-      tl.fromTo("#s5-r" + i, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, t - 0.2);
-      tl.to("#s5-r" + i, { opacity: 0, scale: 1.25, duration: 0.3, ease: "power2.in" }, t + 0.25);
-      tl.fromTo("#s5-n" + i + " .s5-fill", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, t);
-      tl.fromTo("#s5-n" + i, { scale: 1 }, { scale: 1.12, duration: 0.12, ease: "power2.out" }, t);
+    for (let i = 0; i < 4; i++) tl.fromTo("#s5-n" + i + " span", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, 0.05 + i * 0.08);
+    tl.set("#s5-cam", { x: 0, y: 0, scale: 1 }, 0);
+    tl.set("#s5-rot", { rotationX: 0, rotationY: 0, rotationZ: 0 }, 0);
+    // encuadres: centro del paso + su etiqueta, con un ángulo distinto cada vez
+    const S = 1.35;
+    const foco = [[567, 700, 10, -9, -2], [375, 960, 8, 9, 2], [697, 1220, 10, -9, -2], [392, 1480, 8, 9, 2]];
+    const cam = (i) => ({ x: 540 - S * foco[i][0], y: 960 - S * foco[i][1], scale: S });
+    const rot = (i) => ({ rotationX: foco[i][2], rotationY: foco[i][3], rotationZ: foco[i][4] });
+    const activar = (i, t) => {
+      tl.fromTo("#s5-r" + i, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, t - 0.15);
+      tl.to("#s5-r" + i, { opacity: 0, scale: 1.3, duration: 0.35, ease: "power2.in" }, t + 0.3);
+      tl.fromTo(ok(i), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, t);
+      tl.fromTo("#s5-n" + i, { scale: 1 }, { scale: 1.14, duration: 0.12, ease: "power2.out" }, t);
       tl.to("#s5-n" + i, { scale: 1, duration: 0.25, ease: "back.out(2)" }, t + 0.12);
-      tl.fromTo("#s5-l" + i, { opacity: 0, x: i % 2 ? 60 : -60, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, t + 0.08);
-    }
-    // la cámara entra en el último paso: su celeste llena la pantalla
-    tl.to(["#s5-t", "#s5-sub", "#s5-l0", "#s5-l1", "#s5-l2", "#s5-l3"], { opacity: 0, duration: 0.2, ease: "power2.in" }, 4.95);
-    tl.set("#s5-zoom", { opacity: 1, y: -90 }, 5.0);
-    tl.fromTo("#s5-zoom", { scale: 1 }, { scale: 28, duration: 0.5, ease: "power3.in" }, 5.0);
+      tl.fromTo("#s5-l" + i, { opacity: 0, x: i % 2 ? 60 : -60, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, t + 0.06);
+    };
+    // 2) zoom al paso 1
+    tl.to("#s5-cam", { ...cam(0), duration: 0.65, ease: "expo.inOut" }, 0.9);
+    tl.to("#s5-rot", { ...rot(0), duration: 0.65, ease: "expo.inOut" }, 0.9);
+    tl.to(["#s5-t", "#s5-sub"], { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, 0.9);
+    activar(0, 1.45);
+    // 3) viajes al 2, al 3 y al 4: arranca lento, acelera, frena (rampa de velocidad) y cambia el ángulo
+    const dash = [100, 67, 34, 0];
+    [1, 2, 3].forEach((i, k) => {
+      const t = 2.35 + k * 1.4;
+      tl.to("#s5-cam", { x: cam(i).x, y: cam(i).y, duration: 0.6, ease: "expo.inOut" }, t);
+      tl.to("#s5-cam", { scale: 1.12, duration: 0.3, ease: "power2.in" }, t);
+      tl.to("#s5-cam", { scale: S, duration: 0.3, ease: "power2.out" }, t + 0.3);
+      tl.to("#s5-rot", { ...rot(i), duration: 0.6, ease: "expo.inOut" }, t);
+      tl.fromTo("#s5-lineOn", { strokeDashoffset: dash[i - 1] }, { strokeDashoffset: dash[i], duration: 0.6, ease: "expo.inOut" }, t);
+      activar(i, t + 0.55);
+    });
+    // 4) se aleja y muestra el camino completo
+    tl.to("#s5-cam", { x: 0, y: 0, scale: 1, duration: 0.6, ease: "expo.inOut" }, 6.2);
+    tl.to("#s5-rot", { rotationX: 0, rotationY: 0, rotationZ: 0, duration: 0.6, ease: "expo.inOut" }, 6.2);
+    tl.to(["#s5-t", "#s5-sub"], { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, 6.45);
+    // 5) la cámara entra en el último paso: su celeste llena la pantalla
+    tl.to(["#s5-t", "#s5-sub", "#s5-l0", "#s5-l1", "#s5-l2", "#s5-l3"], { opacity: 0, duration: 0.2, ease: "power2.in" }, 6.75);
+    tl.set("#s5-zoom", { opacity: 1 }, 6.8);
+    tl.fromTo("#s5-zoom", { scale: 1 }, { scale: 28, duration: 0.5, ease: "power3.in" }, 6.8);
     window.__timelines["s5"] = tl;
   </script>
 </template>
