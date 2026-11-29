@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #04121f; }
+    #fn-flood { position: absolute; inset: 0; background: linear-gradient(160deg, #2fc6ff 0%, #1f8bff 100%); opacity: 0; }
+    #fn-foto { position: absolute; left: 330px; top: 300px; width: 420px; height: 420px; border-radius: 50%; overflow: hidden; border: 10px solid #04121f; background: #06080d; opacity: 0; }
+    #fn-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #fn-t { position: absolute; left: 60px; right: 60px; top: 800px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 134px; line-height: 1.02; letter-spacing: -4px; }
+    #fn-t span { display: inline-block; opacity: 0; }
+    #fn-logo { position: absolute; left: 0; right: 0; top: 1150px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 92px; letter-spacing: -2px; color: #04121f; opacity: 0; }
+    #fn-web { position: absolute; left: 0; right: 0; top: 1268px; text-align: center; font-weight: 700; font-size: 42px; color: #04121f; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="final" data-width="1080" data-height="1920">
+    <div id="fn-flood"></div>
+    <div id="fn-foto"><img src="assets/producto.jpg" alt="Localizador TagFind" /></div>
+    <div id="fn-t"><span>¡Llegó</span> <span>tu</span><br /><span>TagFind!</span></div>
+    <div id="fn-logo">TagFind</div>
+    <div id="fn-web">tagfindlocalizador.com</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fn-flood", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 0);
+    tl.fromTo("#fn-foto", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.5)" }, 0.3);
+    ["#fn-t span:nth-of-type(1)", "#fn-t span:nth-of-type(2)", "#fn-t span:nth-of-type(3)"].forEach((s, i) => {
+      tl.fromTo(s, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out" }, 0.5 + i * 0.08);
+    });
+    tl.fromTo("#fn-logo", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.35);
+    tl.fromTo("#fn-web", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.5);
+    window.__timelines["final"] = tl;
+  </script>
+</template>

@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ffffff; }
+    #ig-cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    #ig-shot { position: absolute; left: 0; top: 0; width: 1080px; height: auto; display: block; }
+    /* "2 seguidores" pasa a "120": tapa blanca y número en la letra de Instagram */
+    #ig-tapa { position: absolute; left: 588px; top: 520px; width: 92px; height: 50px; background: #ffffff; }
+    #ig-num { position: absolute; left: 596px; top: 520px; height: 50px; display: flex; align-items: center; font-family: "Inter", sans-serif; font-weight: 700; font-size: 43px; letter-spacing: -0.5px; color: #101418; }
+    #ig-press { position: absolute; left: 36px; top: 840px; width: 512px; height: 48px; border-radius: 10px; background: rgba(16, 20, 24, 0.10); opacity: 0; }
+    #ig-zoom { position: absolute; inset: 0; background: #06080d; overflow: hidden; clip-path: inset(847px 521px 1039px 23px round 10px); opacity: 0; }
+    #ig-web { position: absolute; left: 0; top: 0; width: 1080px; transform-origin: 540px 300px; }
+  </style>
+  <div id="root" data-composition-id="ig" data-width="1080" data-height="1920">
+    <div id="ig-cam">
+      <img id="ig-shot" src="assets/instagram.png" alt="Perfil de Instagram de TagFind" />
+      <div id="ig-tapa"></div>
+      <div id="ig-num">120</div>
+      <div id="ig-press"></div>
+    </div>
+    <div id="ig-zoom"><img id="ig-web" src="assets/pag0.jpg" alt="" /></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // cámara hacia el link de la bio
+    tl.fromTo("#ig-cam", { x: 0, y: 0, scale: 1 }, { x: -23.2, y: -69.1, scale: 1.08, duration: 1.1, ease: "power2.inOut" }, 0.2);
+    // toque en el link
+    tl.fromTo("#ig-press", { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, 1.45);
+    tl.to("#ig-press", { opacity: 0, duration: 0.2, ease: "power2.out" }, 1.62);
+    // el link crece y se vuelve la web
+    tl.set("#ig-zoom", { opacity: 1 }, 1.75);
+    tl.fromTo("#ig-web", { scale: 1.25 }, { scale: 1.12, duration: 0.7, ease: "power3.in" }, 1.75);
+    tl.fromTo("#ig-zoom", { clipPath: "inset(847px 521px 1039px 23px round 10px)" }, { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.7, ease: "power3.in" }, 1.8);
+    tl.to("#ig-cam", { scale: 1.3, x: -87, y: -259, duration: 0.7, ease: "power3.in" }, 1.8);
+    tl.to("#ig-web", { scale: 1, duration: 0.65, ease: "expo.out" }, 2.5);
+    window.__timelines["ig"] = tl;
+  </script>
+</template>

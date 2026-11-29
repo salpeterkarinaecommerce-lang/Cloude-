@@ -1,0 +1,88 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0d11; font-family: "Inter", sans-serif; color: #f4f5f7; }
+    #pg-ui { position: absolute; inset: 0; }
+    #pg-top { position: absolute; left: 0; right: 0; top: 190px; height: 90px; display: flex; align-items: center; justify-content: center; font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 50px; }
+    #pg-back { position: absolute; left: 70px; top: 190px; height: 90px; display: flex; align-items: center; font-size: 60px; color: #9096a1; }
+    #pg-seg { position: absolute; left: 0; right: 0; top: 278px; text-align: center; font-size: 30px; color: #9096a1; }
+    #pg-res { position: absolute; left: 70px; right: 70px; top: 350px; height: 170px; border-radius: 36px; background: rgba(255, 255, 255, 0.04); border: 2px solid rgba(255, 255, 255, 0.09); display: flex; align-items: center; padding: 0 36px; gap: 32px; }
+    #pg-res img { width: 130px; height: 130px; border-radius: 26px; object-fit: cover; }
+    .pg-nom { font-weight: 700; font-size: 42px; }
+    .pg-uni { font-size: 32px; color: #9096a1; margin-top: 6px; }
+    .pg-pre { margin-left: auto; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 48px; color: #2fc6ff; }
+    #pg-lab { position: absolute; left: 76px; top: 552px; font-weight: 700; font-size: 30px; letter-spacing: 3px; color: #9096a1; }
+    .pg-op { position: absolute; left: 70px; right: 70px; height: 116px; border-radius: 32px; border: 2px solid rgba(255, 255, 255, 0.09); background: rgba(255, 255, 255, 0.03); display: flex; align-items: center; padding: 0 36px; gap: 30px; font-size: 38px; }
+    .pg-radio { width: 46px; height: 46px; border-radius: 50%; border: 3px solid #5a606b; position: relative; flex: none; }
+    .pg-tag { margin-left: auto; font-size: 28px; font-weight: 700; color: #2fc6ff; border: 2px solid rgba(47, 198, 255, 0.5); border-radius: 30px; padding: 6px 18px; }
+    #pg-op1 { top: 606px; } #pg-op2 { top: 734px; } #pg-op3 { top: 862px; } #pg-op4 { top: 990px; }
+    #pg-sel { position: absolute; left: 70px; top: 606px; width: 940px; height: 116px; border-radius: 32px; border: 4px solid #2fc6ff; background: rgba(47, 198, 255, 0.08); opacity: 0; }
+    #pg-dot { position: absolute; left: 115px; top: 651px; width: 26px; height: 26px; border-radius: 50%; background: #2fc6ff; opacity: 0; }
+    #pg-tot { position: absolute; left: 76px; right: 76px; top: 1128px; display: flex; font-size: 40px; color: #9096a1; }
+    #pg-tot b { margin-left: auto; font-family: "Space Grotesk", sans-serif; font-size: 52px; color: #f4f5f7; }
+    #pg-btn { position: absolute; left: 70px; right: 70px; top: 1196px; height: 130px; border-radius: 75px; background: linear-gradient(135deg, #2fc6ff 0%, #1f8bff 100%); display: flex; align-items: center; justify-content: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 48px; color: #04121f; overflow: hidden; }
+    #pg-btn-txt, #pg-spin { position: absolute; }
+    #pg-spin { width: 70px; height: 70px; border-radius: 50%; border: 8px solid rgba(4, 18, 31, 0.25); border-top-color: #04121f; opacity: 0; }
+    #pg-press { position: absolute; left: 70px; right: 70px; top: 1196px; height: 130px; border-radius: 75px; background: rgba(255, 255, 255, 0.35); opacity: 0; }
+    #pg-press-op { position: absolute; left: 70px; top: 606px; width: 940px; height: 116px; border-radius: 32px; background: rgba(255, 255, 255, 0.12); opacity: 0; }
+    #pg-ok { position: absolute; inset: 0; background: #0b0d11; opacity: 0; }
+    #pg-ring { position: absolute; left: 380px; top: 470px; width: 320px; height: 320px; }
+    #pg-listo { position: absolute; left: 0; right: 0; top: 860px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 150px; letter-spacing: -3px; }
+    #pg-conf { position: absolute; left: 0; right: 0; top: 1060px; text-align: center; font-size: 48px; }
+    #pg-mail { position: absolute; left: 0; right: 0; top: 1150px; text-align: center; font-size: 38px; color: #9096a1; }
+    #pg-flood { position: absolute; inset: 0; background: linear-gradient(135deg, #2fc6ff 0%, #1f8bff 100%); }
+  </style>
+  <div id="root" data-composition-id="pago" data-width="1080" data-height="1920">
+    <div id="pg-ui">
+      <div id="pg-back">‹</div>
+      <div id="pg-top">Finalizar compra</div>
+      <div id="pg-seg">Compra segura · Mercado Pago</div>
+      <div id="pg-res"><img src="assets/producto.jpg" alt="" /><div><div class="pg-nom">TagFind</div><div class="pg-uni">2 unidades</div></div><div class="pg-pre">$45.000</div></div>
+      <div id="pg-lab">MÉTODO DE PAGO</div>
+      <div id="pg-op1" class="pg-op"><div class="pg-radio"></div>Mercado Pago</div>
+      <div id="pg-op2" class="pg-op"><div class="pg-radio"></div>Tarjeta de crédito</div>
+      <div id="pg-op3" class="pg-op"><div class="pg-radio"></div>Tarjeta de débito</div>
+      <div id="pg-op4" class="pg-op"><div class="pg-radio"></div>Transferencia<span class="pg-tag">Descuento extra</span></div>
+      <div id="pg-sel"></div>
+      <div id="pg-dot"></div>
+      <div id="pg-press-op"></div>
+      <div id="pg-tot">Total<b>$45.000</b></div>
+      <div id="pg-btn"><span id="pg-btn-txt">Pagar $45.000 →</span><div id="pg-spin"></div></div>
+      <div id="pg-press"></div>
+    </div>
+    <div id="pg-ok">
+      <svg id="pg-ring" viewBox="0 0 100 100" fill="none">
+        <circle id="pg-circ" cx="50" cy="50" r="44" stroke="#2fc6ff" stroke-width="6" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" stroke-linecap="round" transform="rotate(-90 50 50)" />
+        <path id="pg-tick" d="M30 51 L44 64 L71 36" stroke="#2fc6ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" />
+      </svg>
+      <div id="pg-listo">¡Listo!</div>
+      <div id="pg-conf">Tu compra está confirmada.</div>
+      <div id="pg-mail">Te llega un mail con el detalle.</div>
+    </div>
+    <div id="pg-flood"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pg-flood", { opacity: 1 }, { opacity: 0, duration: 0.28, ease: "power2.inOut" }, 0);
+    tl.fromTo("#pg-ui", { scale: 1.06 }, { scale: 1, duration: 0.5, ease: "expo.out" }, 0);
+    // elige Mercado Pago
+    tl.fromTo("#pg-press-op", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, 0.9);
+    tl.to("#pg-press-op", { opacity: 0, duration: 0.25, ease: "power2.out" }, 1.02);
+    tl.fromTo("#pg-sel", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 0.92);
+    tl.fromTo("#pg-dot", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.8)" }, 0.92);
+    // paga
+    tl.fromTo("#pg-press", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, 1.3);
+    tl.to("#pg-press", { opacity: 0, duration: 0.25, ease: "power2.out" }, 1.42);
+    tl.to("#pg-btn-txt", { opacity: 0, duration: 0.1, ease: "none" }, 1.36);
+    tl.fromTo("#pg-spin", { opacity: 0, rotation: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, 1.38);
+    tl.to("#pg-spin", { rotation: 400, duration: 0.42, ease: "none" }, 1.38);
+    // confirmación
+    tl.fromTo("#pg-ok", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 1.8);
+    tl.set("#pg-ui", { opacity: 0 }, 1.96);
+    tl.fromTo("#pg-circ", { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, 1.85);
+    tl.fromTo("#pg-tick", { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.25, ease: "power2.out" }, 2.1);
+    tl.fromTo("#pg-listo", { opacity: 0, filter: "blur(10px)", scale: 1.08 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.22, ease: "power4.out" }, 2.05);
+    tl.fromTo("#pg-conf", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 2.2);
+    tl.fromTo("#pg-mail", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 2.32);
+    window.__timelines["pago"] = tl;
+  </script>
+</template>
