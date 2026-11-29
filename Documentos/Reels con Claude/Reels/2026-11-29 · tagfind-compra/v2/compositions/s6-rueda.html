@@ -1,0 +1,57 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #06080d; font-family: "Inter", sans-serif; color: #f4f5f7; }
+    #s6-lista { position: absolute; left: 0; right: 0; top: 0; }
+    .s6-w { position: absolute; left: 0; right: 0; height: 160px; display: flex; align-items: center; justify-content: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 112px; letter-spacing: -3px; white-space: nowrap; }
+    #s6-fade { position: absolute; inset: 0; background: linear-gradient(180deg, #06080d 0%, rgba(6, 8, 13, 0.85) 30%, rgba(6, 8, 13, 0) 44%, rgba(6, 8, 13, 0) 56%, rgba(6, 8, 13, 0.85) 70%, #06080d 100%); }
+    .s6-box { position: absolute; border: 3px solid #ffffff; }
+    .s6-box i { position: absolute; width: 18px; height: 18px; background: #06080d; border: 3px solid #ffffff; }
+    .s6-box i:nth-child(1) { left: -11px; top: -11px; } .s6-box i:nth-child(2) { right: -11px; top: -11px; } .s6-box i:nth-child(3) { left: -11px; bottom: -11px; } .s6-box i:nth-child(4) { right: -11px; bottom: -11px; }
+    #s6-box { left: 70px; top: 818px; width: 940px; height: 164px; }
+    #s6-azul { position: absolute; inset: 0; background: linear-gradient(160deg, #2fc6ff 0%, #1f8bff 100%); opacity: 0; }
+    #s6-fin1, #s6-fin2 { position: absolute; left: 0; right: 0; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 96px; letter-spacing: -3px; color: #04121f; opacity: 0; white-space: nowrap; }
+    #s6-fin1 { top: 770px; } #s6-fin2 { top: 910px; }
+    #s6-box2 { left: 50px; top: 905px; width: 980px; height: 140px; opacity: 0; }
+    #s6-box2 i { background: #2fc6ff; border-color: #04121f; }
+    #s6-box2 { border-color: #04121f; }
+    #s6-pill { position: absolute; left: 540px; top: 900px; width: 440px; height: 140px; margin: -70px 0 0 -220px; border-radius: 70px; background: #04121f; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 54px; opacity: 0; }
+    #s6-cel { position: absolute; inset: 0; background: #2fc6ff; }
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
+    <div id="s6-lista">
+      <div class="s6-w" style="top:820px">Llaves</div>
+      <div class="s6-w" style="top:980px">Valija</div>
+      <div class="s6-w" style="top:1140px">Mascotas</div>
+      <div class="s6-w" style="top:1300px">Auto</div>
+      <div class="s6-w" style="top:1460px">Mochila</div>
+      <div class="s6-w" style="top:1620px">Dejá de buscar.</div>
+    </div>
+    <div id="s6-fade"></div>
+    <div id="s6-box" class="s6-box"><i></i><i></i><i></i><i></i></div>
+    <div id="s6-azul"></div>
+    <div id="s6-fin1">Dejá de buscar.</div>
+    <div id="s6-fin2">Empezá a encontrar.</div>
+    <div id="s6-box2" class="s6-box"><i></i><i></i><i></i><i></i></div>
+    <div id="s6-pill">Comprar →</div>
+    <div id="s6-cel"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // viene del celeste del paso 4
+    tl.fromTo("#s6-cel", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, 0);
+    // la rueda gira y frena en "Dejá de buscar."
+    tl.fromTo("#s6-lista", { y: 0 }, { y: -160 * 5, duration: 1.5, ease: "power3.inOut" }, 0.1);
+    tl.fromTo("#s6-box", { scaleX: 0.7, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.2);
+    // la pantalla se vuelve celeste y aparece la segunda frase
+    tl.to("#s6-azul", { opacity: 1, duration: 0.3, ease: "power2.inOut" }, 1.7);
+    tl.to(["#s6-lista", "#s6-fade", "#s6-box"], { opacity: 0, duration: 0.2, ease: "none" }, 1.8);
+    tl.fromTo("#s6-fin1", { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none" }, 1.8);
+    tl.fromTo("#s6-fin1", { y: 80 }, { y: 0, duration: 0.3, ease: "expo.out" }, 1.8);
+    tl.fromTo("#s6-fin2", { opacity: 0, filter: "blur(10px)", y: 40 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.25, ease: "power3.out" }, 1.95);
+    tl.fromTo("#s6-box2", { opacity: 0, scaleX: 0.5 }, { opacity: 1, scaleX: 1, duration: 0.25, ease: "back.out(1.8)" }, 2.1);
+    // el texto se junta y se vuelve el botón "Comprar"
+    tl.to(["#s6-fin1", "#s6-fin2", "#s6-box2"], { scale: 0.2, y: (i) => (i === 0 ? 120 : -60), opacity: 0, filter: "blur(6px)", duration: 0.32, ease: "power3.in" }, 2.5);
+    tl.fromTo("#s6-pill", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 2.68);
+    window.__timelines["s6"] = tl;
+  </script>
+</template>

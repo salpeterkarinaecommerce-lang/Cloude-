@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 62%, rgba(47, 198, 255, 0.18) 0%, rgba(6, 8, 13, 0) 55%), #06080d; font-family: "Inter", sans-serif; color: #f4f5f7; }
+    #s3-cam { position: absolute; inset: 0; transform-origin: 540px 1000px; }
+    #s3-prod { position: absolute; left: 440px; top: 230px; width: 200px; height: 200px; border-radius: 50%; overflow: hidden; border: 3px solid #2fc6ff; background: #06080d; }
+    #s3-prod img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #s3-title { position: absolute; left: 60px; right: 60px; top: 480px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 82px; line-height: 1.08; letter-spacing: -2px; }
+    #s3-title span { display: inline-block; }
+    #s3-title .ac { color: #2fc6ff; }
+    .s3-card { position: absolute; left: 540px; top: 1170px; width: 360px; height: 450px; margin: -225px 0 0 -180px; border-radius: 34px; overflow: hidden; background: #11161e; border: 2px solid rgba(255, 255, 255, 0.1); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45); }
+    .s3-card img { width: 100%; height: 360px; object-fit: cover; display: block; }
+    .s3-card div { height: 90px; display: flex; align-items: center; padding: 0 26px; font-weight: 700; font-size: 36px; }
+    .s3-card div i { font-style: normal; color: #2fc6ff; font-size: 30px; margin-right: 14px; }
+    #s3-k3 { width: 420px; margin-left: -210px; z-index: 3; }
+    #s3-flash { position: absolute; left: 540px; top: 1170px; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: radial-gradient(circle, rgba(47, 198, 255, 0.9) 0%, rgba(47, 198, 255, 0) 70%); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div id="s3-cam" data-layout-allow-overlap>
+      <div id="s3-title"><span>Hay</span> <span>cosas</span> <span>que</span> <span>no</span><br /><span>podemos</span> <span class="ac">perder</span><br /><span class="ac">de</span> <span class="ac">vista.</span></div>
+      <div id="s3-k1" class="s3-card"><img src="assets/llaves.jpg" alt="" /><div><i>01</i>Llaves</div></div>
+      <div id="s3-k2" class="s3-card"><img src="assets/valija.jpg" alt="" /><div><i>02</i>Valija</div></div>
+      <div id="s3-k4" class="s3-card"><img src="assets/auto.jpg" alt="" /><div><i>03</i>Auto</div></div>
+      <div id="s3-k5" class="s3-card"><img src="assets/mochila.jpg" alt="" /><div><i>04</i>Mochila</div></div>
+      <div id="s3-k3" class="s3-card"><img src="assets/mascota.jpg" alt="" /><div><i>05</i>Mascotas</div></div>
+      <div id="s3-flash"></div>
+    </div>
+    <div id="s3-prod"><img src="assets/producto.jpg" alt="" /></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-cam", { scale: 1 }, { scale: 1.07, duration: 3.4, ease: "none" }, 0);
+    gsap.utils.toArray("#s3-title span").forEach((w, i) => {
+      tl.fromTo(w, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power3.out" }, 0.1 + i * 0.07);
+    });
+    // las fotos salen del llavero y se abren en abanico
+    const pos = { "#s3-k1": [-300, 40, -16], "#s3-k2": [-150, 0, -8], "#s3-k3": [0, -20, 0], "#s3-k4": [150, 0, 8], "#s3-k5": [300, 40, 16] };
+    const orden = ["#s3-k3", "#s3-k2", "#s3-k4", "#s3-k1", "#s3-k5"];
+    orden.forEach((k, i) => {
+      const [x, y, r] = pos[k];
+      tl.fromTo(k, { x: 0, y: 330 - 1170, scale: 0.15, rotation: 0, opacity: 0 }, { x, y, scale: 1, rotation: r, opacity: 1, duration: 0.65, ease: "back.out(1.3)" }, 0.75 + i * 0.12);
+    });
+    // la mascota se adelanta un instante
+    tl.to("#s3-k3", { scale: 1.08, y: -60, duration: 0.35, ease: "power3.out" }, 2.1);
+    tl.to("#s3-k3", { scale: 1, y: -20, duration: 0.3, ease: "power2.inOut" }, 2.75);
+    // se juntan en el centro (dan paso al globo)
+    tl.to(["#s3-k1", "#s3-k2", "#s3-k3", "#s3-k4", "#s3-k5"], { x: 0, y: 0, rotation: 0, scale: 0.12, opacity: 0, duration: 0.45, ease: "power3.in", stagger: 0.03 }, 3.35);
+    tl.to(["#s3-title", "#s3-prod"], { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power2.in" }, 3.4);
+    tl.fromTo("#s3-flash", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 2.2, duration: 0.25, ease: "power2.out" }, 3.72);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

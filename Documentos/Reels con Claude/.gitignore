@@ -13,3 +13,4 @@ node_modules/
 # Archivos temporales del render de HyperFrames
 Reels/*/work-*/
 Reels/*/.*hf-transaction*/
+Reels/*/v2/.hyperframes/

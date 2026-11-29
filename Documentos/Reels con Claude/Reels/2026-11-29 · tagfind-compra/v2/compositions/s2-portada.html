@@ -1,0 +1,93 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 50%, #12304a 0%, #06080d 70%); font-family: "Inter", sans-serif; color: #f4f5f7; }
+    .s2-logo { position: absolute; left: 540px; top: 900px; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 150px; letter-spacing: -1px; white-space: nowrap; line-height: 1; }
+    .s2-logo .lt { background: linear-gradient(180deg, #74b4ff, #2f74e8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .s2-logo .lf { color: #cdd2db; }
+    #s2-parts { position: absolute; inset: 0; }
+    .s2-p { position: absolute; border-radius: 3px; }
+    #s2-hero { position: absolute; inset: 0; background: radial-gradient(circle at 50% 62%, rgba(47, 198, 255, 0.18) 0%, rgba(6, 8, 13, 0) 55%), #06080d; clip-path: circle(0px at 540px 900px); }
+    #s2-cam { position: absolute; inset: 0; transform-origin: 540px 900px; }
+    #s2-badge { position: absolute; left: 540px; top: 290px; height: 66px; padding: 0 30px; border-radius: 40px; border: 2px solid rgba(47, 198, 255, 0.45); background: rgba(47, 198, 255, 0.08); display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 28px; letter-spacing: 3px; color: #2fc6ff; white-space: nowrap; }
+    #s2-badge i { width: 14px; height: 14px; background: #2fc6ff; transform: rotate(45deg); display: block; }
+    #s2-title { position: absolute; left: 60px; right: 60px; top: 400px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 104px; line-height: 1.06; letter-spacing: -3px; }
+    #s2-title span { display: inline-block; }
+    #s2-title .ac { color: #2fc6ff; }
+    #s2-sub { position: absolute; left: 0; right: 0; top: 770px; text-align: center; font-size: 40px; color: #9096a1; }
+    #s2-ring { position: absolute; left: 540px; top: 1170px; width: 760px; height: 760px; margin: -380px 0 0 -380px; border-radius: 50%; border: 2px solid rgba(47, 198, 255, 0.22); }
+    #s2-ring2 { position: absolute; left: 540px; top: 1170px; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; border: 2px dashed rgba(47, 198, 255, 0.28); }
+    #s2-prod { position: absolute; left: 540px; top: 1170px; width: 440px; height: 440px; margin: -220px 0 0 -220px; border-radius: 50%; overflow: hidden; border: 6px solid #2fc6ff; background: #06080d; }
+    #s2-prod img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .s2-chip { position: absolute; height: 92px; padding: 0 28px 0 22px; border-radius: 24px; background: rgba(12, 18, 26, 0.92); border: 2px solid rgba(47, 198, 255, 0.35); display: flex; align-items: center; gap: 18px; font-weight: 700; font-size: 32px; white-space: nowrap; }
+    .s2-chip svg { width: 40px; height: 40px; }
+    .s2-chip small { display: block; font-weight: 400; font-size: 28px; color: #2fc6ff; }
+    .s2-chip b { width: 16px; height: 16px; border-radius: 50%; background: #43cf90; display: block; margin-left: 6px; }
+    #s2-c1 { left: 70px; top: 960px; } #s2-c2 { left: 690px; top: 1150px; } #s2-c3 { left: 110px; top: 1380px; }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div id="s2-logo" class="s2-logo"><span class="lt">Tag</span><span class="lf">Find</span></div>
+    <div id="s2-parts"></div>
+    <div id="s2-hero">
+      <div id="s2-cam">
+        <div id="s2-badge"><i></i>PRESENTAMOS TAG</div>
+        <div id="s2-title"><span>Todo</span> <span>lo</span> <span>que</span><br /><span>te</span> <span>importa,</span><br /><span class="ac">siempre</span> <span class="ac">a</span> <span class="ac">la</span> <span class="ac">vista.</span></div>
+        <div id="s2-sub">Ahorrate el paso de buscar.</div>
+        <div id="s2-ring"></div>
+        <div id="s2-ring2"></div>
+        <div id="s2-prod"><img src="assets/producto.jpg" alt="Localizador TagFind" /></div>
+        <div id="s2-c1" class="s2-chip"><svg viewBox="0 0 24 24" fill="none" stroke="#2fc6ff" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg><div>Llaves<small>aquí</small></div><b></b></div>
+        <div id="s2-c2" class="s2-chip"><svg viewBox="0 0 24 24" fill="none" stroke="#2fc6ff" stroke-width="2" stroke-linejoin="round"><rect x="5" y="7" width="14" height="14" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M5 13h14"/></svg><div>Mochila<small>aquí</small></div><b></b></div>
+        <div id="s2-c3" class="s2-chip"><svg viewBox="0 0 24 24" fill="none" stroke="#2fc6ff" stroke-width="2" stroke-linejoin="round"><rect x="6" y="6" width="12" height="15" rx="2"/><path d="M9 6V3h6v3M10 10v7M14 10v7"/></svg><div>Valija<small>aquí</small></div><b></b></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // partículas del logo (posiciones con semilla fija: el render es siempre igual)
+    let sd = 7;
+    const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+    const box = document.getElementById("s2-parts");
+    const cols = ["#2fc6ff", "#74b4ff", "#cdd2db", "#ffffff", "#2f74e8"];
+    const parts = [];
+    for (let i = 0; i < 70; i++) {
+      const p = document.createElement("div");
+      p.className = "s2-p";
+      p.id = "s2-p" + i;
+      const s = 8 + rnd() * 16;
+      p.style.width = s + "px"; p.style.height = s + "px";
+      p.style.left = (540 - 330 + rnd() * 660) + "px";
+      p.style.top = (900 - 75 + rnd() * 150) + "px";
+      p.style.background = cols[i % cols.length];
+      p.style.opacity = "0";
+      box.appendChild(p);
+      const a = rnd() * Math.PI * 2, d = 320 + rnd() * 760;
+      parts.push({ id: "#s2-p" + i, dx: Math.cos(a) * d, dy: Math.sin(a) * d - 120, r: (rnd() - 0.5) * 540 });
+    }
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#s2-logo", { xPercent: -50, yPercent: -50 }, 0);
+    // el logo estalla
+    tl.fromTo("#s2-logo", { scale: 1 }, { scale: 1.12, duration: 0.1, ease: "power2.out" }, 0);
+    tl.to("#s2-logo", { opacity: 0, scale: 1.25, filter: "blur(10px)", duration: 0.18, ease: "power2.in" }, 0.12);
+    parts.forEach((p, i) => {
+      tl.fromTo(p.id, { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1 }, { x: p.dx, y: p.dy, rotation: p.r, scale: 0.3, opacity: 0, duration: 0.55 + (i % 5) * 0.06, ease: "power2.out" }, 0.12);
+    });
+    // la portada aparece dentro de un círculo que crece
+    tl.fromTo("#s2-hero", { clipPath: "circle(0px at 540px 900px)" }, { clipPath: "circle(1250px at 540px 900px)", duration: 0.6, ease: "power2.in" }, 0.14);
+    tl.fromTo("#s2-cam", { scale: 1 }, { scale: 1.06, duration: 3.4, ease: "none" }, 0.3);
+    tl.fromTo("#s2-badge", { xPercent: -50, opacity: 0, scale: 0.6 }, { xPercent: -50, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 0.45);
+    gsap.utils.toArray("#s2-title span").forEach((w, i) => {
+      tl.fromTo(w, { opacity: 0, filter: "blur(10px)", y: 18 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.2, ease: "power3.out" }, 0.55 + i * 0.07);
+    });
+    tl.fromTo("#s2-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 1.25);
+    tl.fromTo("#s2-ring", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" }, 0.85);
+    tl.fromTo("#s2-ring2", { scale: 0.4, opacity: 0, rotation: -40 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.8, ease: "expo.out" }, 0.9);
+    tl.fromTo("#s2-prod", { y: 260, rotation: -18, scale: 0.6, opacity: 0 }, { y: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.75, ease: "back.out(1.5)" }, 0.9);
+    ["#s2-c1", "#s2-c2", "#s2-c3"].forEach((c, i) => {
+      tl.fromTo(c, { opacity: 0, scale: 0.3, x: i === 1 ? -120 : 120 }, { opacity: 1, scale: 1, x: 0, duration: 0.45, ease: "back.out(1.9)" }, 1.45 + i * 0.15);
+    });
+    // salida: el resto se va y el llavero viaja arriba (lo recibe la escena siguiente)
+    tl.to(["#s2-badge", "#s2-title", "#s2-sub", "#s2-c1", "#s2-c2", "#s2-c3", "#s2-ring", "#s2-ring2"], { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power2.in" }, 3.75);
+    tl.to("#s2-cam", { scale: 1, duration: 0.5, ease: "power3.inOut" }, 3.75);
+    tl.to("#s2-prod", { y: 330 - 1170, scale: 200 / 440, duration: 0.55, ease: "expo.inOut" }, 3.8);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

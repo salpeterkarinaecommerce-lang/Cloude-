@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000000; font-family: "Inter", sans-serif; color: #ffffff; }
+    #s10-all { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    #s10-fondo { position: absolute; inset: 0; background: linear-gradient(180deg, #0b2440 0%, #14507a 45%, #2fc6ff 100%); }
+    #s10-fecha { position: absolute; left: 0; right: 0; top: 300px; height: 60px; }
+    .s10-f { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 46px; color: rgba(255, 255, 255, 0.9); }
+    #s10-hora { position: absolute; left: 0; right: 0; top: 360px; height: 330px; display: flex; justify-content: center; font-weight: 700; font-size: 300px; letter-spacing: -8px; line-height: 330px; }
+    .s10-d { position: relative; width: 168px; height: 330px; overflow: hidden; text-align: center; }
+    .s10-c { width: 70px; text-align: center; }
+    .s10-d span { position: absolute; left: 0; right: 0; top: 0; }
+    #s10-n { position: absolute; left: 50px; right: 50px; top: 860px; height: 170px; border-radius: 46px; background: rgba(245, 247, 250, 0.9); color: #111418; display: flex; align-items: center; gap: 28px; padding: 0 32px; }
+    #s10-ic { width: 100px; height: 100px; border-radius: 24px; background: #12306b; flex: none; display: flex; align-items: center; justify-content: center; }
+    #s10-ic svg { width: 60px; height: 60px; }
+    #s10-tx { flex: 1; min-width: 0; }
+    #s10-tt { display: flex; font-weight: 700; font-size: 36px; }
+    #s10-tt i { margin-left: auto; font-style: normal; font-weight: 400; font-size: 30px; color: #5d636e; }
+    #s10-b { font-size: 34px; margin-top: 6px; }
+    #s10-exp { position: absolute; inset: 0; background: #efe6da; clip-path: inset(860px 50px 890px 50px round 46px); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+    <div id="s10-all">
+      <div id="s10-fondo"></div>
+      <div id="s10-fecha"><div id="s10-f1" class="s10-f">lunes, 1 de diciembre</div><div id="s10-f2" class="s10-f">martes, 2 de diciembre</div></div>
+      <div id="s10-hora" data-layout-allow-overlap>
+        <div class="s10-d"><span id="s10-a1">1</span><span id="s10-b1">1</span></div>
+        <div class="s10-d"><span id="s10-a2">4</span><span id="s10-b2">0</span></div>
+        <div class="s10-c">:</div>
+        <div class="s10-d"><span id="s10-a3">3</span><span id="s10-b3">1</span></div>
+        <div class="s10-d"><span id="s10-a4">2</span><span id="s10-b4">5</span></div>
+      </div>
+      <div id="s10-n">
+        <div id="s10-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></div>
+        <div id="s10-tx"><div id="s10-tt">Correo Argentino<i>ahora</i></div><div id="s10-b">Hoy llega tu pedido de TagFind.</div></div>
+      </div>
+    </div>
+    <div id="s10-exp"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s10-all", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 0);
+    tl.set("#s10-f2", { opacity: 0 }, 0);
+    ["1", "2", "3", "4"].forEach((k, i) => {
+      tl.set("#s10-b" + k, { y: 330 }, 0);
+      tl.to("#s10-a" + k, { y: -330, duration: 0.32, ease: "power3.inOut" }, 0.45 + i * 0.06);
+      tl.to("#s10-b" + k, { y: 0, duration: 0.32, ease: "power3.inOut" }, 0.45 + i * 0.06);
+    });
+    tl.to("#s10-f1", { opacity: 0, duration: 0.15, ease: "power2.in" }, 0.45);
+    tl.to("#s10-f2", { opacity: 1, duration: 0.2, ease: "power2.out" }, 0.6);
+    tl.fromTo("#s10-n", { opacity: 0, y: -80, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 1.0);
+    // se toca el aviso y crece hasta llenar la pantalla
+    tl.to("#s10-n", { scale: 0.96, duration: 0.08, ease: "power2.out" }, 2.2);
+    tl.to("#s10-n", { scale: 1, duration: 0.15, ease: "back.out(2)" }, 2.28);
+    tl.set("#s10-exp", { opacity: 1 }, 2.4);
+    tl.fromTo("#s10-exp", { clipPath: "inset(860px 50px 890px 50px round 46px)" }, { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.55, ease: "expo.inOut" }, 2.42);
+    window.__timelines["s10"] = tl;
+  </script>
+</template>

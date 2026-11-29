@@ -1,0 +1,62 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 45%, rgba(47, 198, 255, 0.14) 0%, rgba(6, 8, 13, 0) 55%), #06080d; font-family: "Inter", sans-serif; color: #f4f5f7; }
+    #s5-cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    #s5-t { position: absolute; left: 0; right: 0; top: 220px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 86px; letter-spacing: -2px; }
+    #s5-t span { color: #2fc6ff; }
+    #s5-sub { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-size: 38px; color: #9096a1; }
+    #s5-path { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .s5-n { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: #1b222c; border: 9px solid #2a3341; display: flex; align-items: center; justify-content: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 64px; color: #6b7381; }
+    .s5-fill { position: absolute; inset: -9px; border-radius: 50%; background: #2fc6ff; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    .s5-fill svg { width: 80px; height: 80px; }
+    .s5-ring { position: absolute; width: 196px; height: 196px; margin: -98px 0 0 -98px; border-radius: 50%; border: 6px solid rgba(47, 198, 255, 0.55); opacity: 0; }
+    .s5-lab { position: absolute; height: 86px; padding: 0 30px; border-radius: 22px; background: #11161e; border: 2px solid rgba(47, 198, 255, 0.35); display: flex; align-items: center; font-weight: 700; font-size: 36px; white-space: nowrap; opacity: 0; }
+    #s5-zoom { position: absolute; left: 660px; top: 1480px; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: #2fc6ff; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <div id="s5-cam">
+      <div id="s5-t">Tan simple <span>como esto.</span></div>
+      <div id="s5-sub">Menos de 1 minuto, sin herramientas.</div>
+      <svg id="s5-path" viewBox="0 0 1080 1920" fill="none">
+        <path id="s5-line" d="M420 700 C 420 830, 660 830, 660 960 C 660 1090, 420 1090, 420 1220 C 420 1350, 660 1350, 660 1480" stroke="#2a3341" stroke-width="10" stroke-dasharray="4 26" stroke-linecap="round" />
+        <path id="s5-lineOn" d="M420 700 C 420 830, 660 830, 660 960 C 660 1090, 420 1090, 420 1220 C 420 1350, 660 1350, 660 1480" stroke="#2fc6ff" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="100" />
+      </svg>
+      <div id="s5-r0" class="s5-ring" style="left:420px;top:700px"></div>
+      <div id="s5-r1" class="s5-ring" style="left:660px;top:960px"></div>
+      <div id="s5-r2" class="s5-ring" style="left:420px;top:1220px"></div>
+      <div id="s5-r3" class="s5-ring" style="left:660px;top:1480px"></div>
+      <div id="s5-n0" class="s5-n" style="left:420px;top:700px"><span>1</span><div class="s5-fill"><svg viewBox="0 0 24 24" fill="none" stroke="#04121f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+      <div id="s5-n1" class="s5-n" style="left:660px;top:960px"><span>2</span><div class="s5-fill"><svg viewBox="0 0 24 24" fill="none" stroke="#04121f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+      <div id="s5-n2" class="s5-n" style="left:420px;top:1220px"><span>3</span><div class="s5-fill"><svg viewBox="0 0 24 24" fill="none" stroke="#04121f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+      <div id="s5-n3" class="s5-n" style="left:660px;top:1480px"><span>4</span><div class="s5-fill"><svg viewBox="0 0 24 24" fill="none" stroke="#04121f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+      <div id="s5-l0" class="s5-lab" style="left:530px;top:657px">Abrí la app</div>
+      <div id="s5-l1" class="s5-lab" style="right:530px;top:917px">Emparejá el localizador</div>
+      <div id="s5-l2" class="s5-lab" style="left:530px;top:1177px">Colocalo donde quieras</div>
+      <div id="s5-l3" class="s5-lab" style="right:530px;top:1437px">Listo, quedás protegido</div>
+    </div>
+    <div id="s5-zoom"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-t", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s5-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 0.18);
+    tl.fromTo("#s5-line", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.05);
+    tl.fromTo("#s5-cam", { y: 0 }, { y: -90, duration: 3.0, ease: "none" }, 0);
+    tl.fromTo("#s5-lineOn", { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 1.9, ease: "power1.inOut" }, 0.45);
+    for (let i = 0; i < 4; i++) {
+      const t = 0.4 + i * 0.6;
+      tl.fromTo("#s5-n" + i + " span", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, 0.02);
+      tl.fromTo("#s5-r" + i, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, t - 0.2);
+      tl.to("#s5-r" + i, { opacity: 0, scale: 1.25, duration: 0.3, ease: "power2.in" }, t + 0.25);
+      tl.fromTo("#s5-n" + i + " .s5-fill", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, t);
+      tl.fromTo("#s5-n" + i, { scale: 1 }, { scale: 1.12, duration: 0.12, ease: "power2.out" }, t);
+      tl.to("#s5-n" + i, { scale: 1, duration: 0.25, ease: "back.out(2)" }, t + 0.12);
+      tl.fromTo("#s5-l" + i, { opacity: 0, x: i % 2 ? 60 : -60, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, t + 0.08);
+    }
+    // la cámara entra en el último paso: su celeste llena la pantalla
+    tl.to(["#s5-t", "#s5-sub", "#s5-l0", "#s5-l1", "#s5-l2", "#s5-l3"], { opacity: 0, duration: 0.2, ease: "power2.in" }, 2.95);
+    tl.set("#s5-zoom", { opacity: 1, y: -90 }, 3.0);
+    tl.fromTo("#s5-zoom", { scale: 1 }, { scale: 28, duration: 0.5, ease: "power3.in" }, 3.0);
+    window.__timelines["s5"] = tl;
+  </script>
+</template>

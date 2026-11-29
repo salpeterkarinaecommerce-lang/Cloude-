@@ -1,0 +1,82 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000000; font-family: "Inter", sans-serif; color: #f4f5f7; }
+    #s9-ui { position: absolute; inset: 0; background: #0b0d11; transform-origin: 540px 960px; overflow: hidden; border-radius: 0; }
+    #s9-top { position: absolute; left: 0; right: 0; top: 190px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 60px; }
+    #s9-seg { position: absolute; left: 0; right: 0; top: 280px; text-align: center; font-size: 32px; color: #9096a1; }
+    #s9-res { position: absolute; left: 70px; right: 70px; top: 360px; height: 180px; border-radius: 36px; background: rgba(255, 255, 255, 0.04); border: 2px solid rgba(255, 255, 255, 0.09); display: flex; align-items: center; padding: 0 30px; gap: 30px; }
+    #s9-res img { width: 120px; height: 120px; border-radius: 24px; object-fit: cover; }
+    #s9-res b { font-size: 44px; } #s9-res small { display: block; font-size: 32px; color: #9096a1; margin-top: 4px; }
+    #s9-res .pp { margin-left: auto; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 50px; color: #2fc6ff; }
+    #s9-lab { position: absolute; left: 76px; top: 590px; font-weight: 700; font-size: 30px; letter-spacing: 3px; color: #9096a1; }
+    .s9-op { position: absolute; left: 70px; right: 70px; height: 120px; border-radius: 32px; border: 2px solid rgba(255, 255, 255, 0.09); background: rgba(255, 255, 255, 0.03); display: flex; align-items: center; padding: 0 36px; gap: 30px; font-size: 40px; }
+    .s9-op i { width: 46px; height: 46px; border-radius: 50%; border: 3px solid #5a606b; flex: none; }
+    .s9-op span { margin-left: auto; font-size: 28px; font-weight: 700; color: #2fc6ff; border: 2px solid rgba(47, 198, 255, 0.5); border-radius: 30px; padding: 6px 18px; }
+    #s9-o1 { top: 650px; } #s9-o2 { top: 786px; } #s9-o3 { top: 922px; } #s9-o4 { top: 1058px; }
+    #s9-sel { position: absolute; left: 70px; top: 650px; width: 940px; height: 120px; border-radius: 32px; border: 4px solid #2fc6ff; background: rgba(47, 198, 255, 0.08); opacity: 0; }
+    #s9-dot { position: absolute; left: 117px; top: 697px; width: 26px; height: 26px; border-radius: 50%; background: #2fc6ff; opacity: 0; }
+    #s9-btn { position: absolute; left: 70px; top: 1220px; width: 940px; height: 140px; border-radius: 70px; background: linear-gradient(135deg, #2fc6ff, #1f8bff); color: #04121f; display: flex; align-items: center; justify-content: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 52px; }
+    #s9-bt, #s9-spin { position: absolute; }
+    #s9-spin { width: 70px; height: 70px; border-radius: 50%; border: 8px solid rgba(4, 18, 31, 0.25); border-top-color: #04121f; opacity: 0; }
+    .s9-press { position: absolute; background: rgba(255, 255, 255, 0.35); opacity: 0; }
+    #s9-p1 { left: 70px; top: 650px; width: 940px; height: 120px; border-radius: 32px; background: rgba(255, 255, 255, 0.12); }
+    #s9-p2 { left: 70px; top: 1220px; width: 940px; height: 140px; border-radius: 70px; }
+    #s9-ok { position: absolute; left: 0; right: 0; top: 820px; height: 1100px; border-radius: 60px 60px 0 0; background: linear-gradient(160deg, #2fc6ff, #1f8bff); color: #04121f; }
+    #s9-okc { position: absolute; left: 430px; top: 110px; width: 220px; height: 220px; border-radius: 50%; background: #04121f; display: flex; align-items: center; justify-content: center; }
+    #s9-okc svg { width: 130px; height: 130px; }
+    #s9-ok h2 { position: absolute; left: 0; right: 0; top: 370px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 140px; letter-spacing: -4px; }
+    #s9-ok p { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-size: 46px; font-weight: 700; }
+    #s9-ok small { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-size: 36px; }
+    #s9-flood { position: absolute; inset: 0; background: linear-gradient(135deg, #2fc6ff, #1f8bff); }
+  </style>
+  <div id="root" data-composition-id="s9" data-width="1080" data-height="1920">
+    <div id="s9-ui">
+      <div id="s9-top">Finalizar compra</div>
+      <div id="s9-seg">Compra segura · Mercado Pago</div>
+      <div id="s9-res"><img src="assets/producto.jpg" alt="" /><div><b>TagFind</b><small>2 unidades</small></div><div class="pp">$45.000</div></div>
+      <div id="s9-lab">MÉTODO DE PAGO</div>
+      <div id="s9-o1" class="s9-op"><i></i>Mercado Pago</div>
+      <div id="s9-o2" class="s9-op"><i></i>Tarjeta de crédito</div>
+      <div id="s9-o3" class="s9-op"><i></i>Tarjeta de débito</div>
+      <div id="s9-o4" class="s9-op"><i></i>Transferencia<span>Descuento extra</span></div>
+      <div id="s9-sel"></div>
+      <div id="s9-dot"></div>
+      <div id="s9-p1" class="s9-press"></div>
+      <div id="s9-btn"><span id="s9-bt">Pagar $45.000 →</span><div id="s9-spin"></div></div>
+      <div id="s9-p2" class="s9-press"></div>
+      <div id="s9-ok">
+        <div id="s9-okc"><svg viewBox="0 0 24 24" fill="none" stroke="#2fc6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path id="s9-tick" d="M5 12.5l4.5 4.5L19 7.5" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110"/></svg></div>
+        <h2>¡Listo!</h2>
+        <p>Tu compra está confirmada.</p>
+        <small>Te llega un mail con el detalle.</small>
+      </div>
+      <div id="s9-flood"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s9-flood", { opacity: 1 }, { opacity: 0, duration: 0.28, ease: "power2.inOut" }, 0);
+    ["#s9-top", "#s9-seg", "#s9-res", "#s9-lab", "#s9-o1", "#s9-o2", "#s9-o3", "#s9-o4", "#s9-btn"].forEach((s, i) => {
+      tl.fromTo(s, { opacity: 0, y: 50, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 0.08 + i * 0.04);
+    });
+    tl.fromTo("#s9-p1", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, 0.8);
+    tl.to("#s9-p1", { opacity: 0, duration: 0.22, ease: "power2.out" }, 0.92);
+    tl.fromTo("#s9-sel", { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 0.82);
+    tl.fromTo("#s9-dot", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.2)" }, 0.82);
+    tl.fromTo("#s9-p2", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, 1.2);
+    tl.to("#s9-p2", { opacity: 0, duration: 0.22, ease: "power2.out" }, 1.32);
+    tl.to("#s9-bt", { opacity: 0, duration: 0.08, ease: "none" }, 1.26);
+    tl.fromTo("#s9-spin", { opacity: 0, rotation: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, 1.28);
+    tl.to("#s9-spin", { rotation: 380, duration: 0.37, ease: "none" }, 1.28);
+    // sube el panel de confirmación
+    tl.fromTo("#s9-ok", { y: 1150 }, { y: 0, duration: 0.45, ease: "back.out(1.1)" }, 1.62);
+    tl.fromTo("#s9-okc", { scale: 0.3 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 1.8);
+    tl.fromTo("#s9-tick", { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.25, ease: "power2.out" }, 1.95);
+    tl.fromTo("#s9-ok h2", { opacity: 0, scale: 1.15, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 1.9);
+    tl.fromTo("#s9-ok p", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 2.02);
+    tl.fromTo("#s9-ok small", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 2.12);
+    // la pantalla se aleja
+    tl.to("#s9-ui", { scale: 0.78, borderRadius: 80, opacity: 0, duration: 0.42, ease: "power3.in" }, 2.58);
+    window.__timelines["s9"] = tl;
+  </script>
+</template>

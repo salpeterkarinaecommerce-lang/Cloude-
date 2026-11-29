@@ -1,0 +1,71 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b0d11; font-family: "Inter", sans-serif; color: #f4f5f7; }
+    #s8-cam { position: absolute; inset: 0; transform-origin: 540px 900px; }
+    #s8-t { position: absolute; left: 70px; top: 190px; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 72px; }
+    #s8-x { position: absolute; right: 70px; top: 196px; font-size: 64px; color: #9096a1; line-height: 1; }
+    #s8-item { position: absolute; left: 70px; right: 70px; top: 330px; height: 250px; border-radius: 36px; background: rgba(255, 255, 255, 0.04); border: 2px solid rgba(255, 255, 255, 0.09); }
+    #s8-item img { position: absolute; left: 30px; top: 30px; width: 190px; height: 190px; border-radius: 28px; object-fit: cover; }
+    #s8-item h3 { position: absolute; left: 250px; top: 36px; font-size: 46px; font-weight: 700; }
+    #s8-item .pr { position: absolute; left: 250px; top: 100px; font-size: 40px; font-weight: 700; color: #2fc6ff; }
+    #s8-item .pr s { color: #6b7381; font-weight: 400; margin-right: 14px; }
+    #s8-item .of { position: absolute; left: 250px; top: 162px; height: 50px; padding: 0 18px; border-radius: 25px; border: 2px solid rgba(47, 198, 255, 0.5); color: #2fc6ff; font-size: 28px; font-weight: 700; display: flex; align-items: center; }
+    #s8-item .qt { position: absolute; right: 30px; top: 40px; display: flex; align-items: center; gap: 22px; font-size: 40px; font-weight: 700; }
+    #s8-item .qt i { width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 38px; color: #cdd2db; }
+    #s8-lab { position: absolute; left: 76px; top: 650px; font-weight: 700; font-size: 30px; letter-spacing: 3px; color: #9096a1; }
+    #s8-in { position: absolute; left: 70px; top: 710px; width: 680px; height: 120px; border-radius: 30px; border: 2px solid rgba(255, 255, 255, 0.14); background: #0f1114; display: flex; align-items: center; padding: 0 36px; font-size: 52px; letter-spacing: 4px; }
+    #s8-in em { font-style: normal; color: #5d636e; letter-spacing: 0; font-size: 44px; position: absolute; left: 36px; }
+    #s8-in span { opacity: 0; }
+    #s8-calc { position: absolute; left: 770px; top: 710px; width: 240px; height: 120px; border-radius: 30px; border: 2px solid rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 36px; }
+    #s8-ok { position: absolute; left: 76px; top: 860px; right: 70px; font-size: 34px; line-height: 1.4; opacity: 0; }
+    #s8-ok b { color: #2fc6ff; }
+    #s8-chk { position: absolute; left: 70px; top: 990px; display: flex; align-items: center; gap: 26px; font-size: 38px; }
+    #s8-box { width: 58px; height: 58px; border-radius: 14px; border: 3px solid #5a606b; position: relative; flex: none; }
+    #s8-tick { position: absolute; inset: -3px; border-radius: 14px; background: #2fc6ff; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    #s8-tick svg { width: 40px; height: 40px; }
+    #s8-fin { position: absolute; left: 70px; top: 1170px; width: 940px; height: 140px; border-radius: 70px; background: linear-gradient(135deg, #2fc6ff, #1f8bff); color: #04121f; display: flex; align-items: center; justify-content: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 52px; }
+    .s8-press { position: absolute; background: rgba(255, 255, 255, 0.35); opacity: 0; }
+    #s8-p1 { left: 770px; top: 710px; width: 240px; height: 120px; border-radius: 30px; }
+    #s8-p2 { left: 70px; top: 1170px; width: 940px; height: 140px; border-radius: 70px; }
+    #s8-flood { position: absolute; inset: 0; background: linear-gradient(135deg, #2fc6ff, #1f8bff); clip-path: inset(1170px 70px 610px 70px round 70px); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1080" data-height="1920">
+    <div id="s8-cam">
+      <div id="s8-t">Tu carrito</div>
+      <div id="s8-x">×</div>
+      <div id="s8-item"><img src="assets/producto.jpg" alt="" /><h3>TagFind</h3><div class="pr"><s>$50.000</s>$45.000</div><div class="of">Oferta especial · ahorrás $5.000</div><div class="qt"><i>−</i>2<i>+</i></div></div>
+      <div id="s8-lab">¿CÓMO LO RECIBÍS?</div>
+      <div id="s8-in"><em id="s8-ph">Tu código postal</em><span>1</span><span>4</span><span>0</span><span>6</span></div>
+      <div id="s8-calc">Calcular</div>
+      <div id="s8-ok"><b>✓ Listo:</b> envío a domicilio o a sucursal por Correo Argentino.</div>
+      <div id="s8-chk"><div id="s8-box"><div id="s8-tick"><svg viewBox="0 0 24 24" fill="none" stroke="#04121f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>Ver métodos de entrega</div>
+      <div id="s8-fin">Finalizar compra →</div>
+      <div id="s8-p1" class="s8-press"></div>
+      <div id="s8-p2" class="s8-press"></div>
+    </div>
+    <div id="s8-flood"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s8-cam", { scale: 1.04 }, { scale: 1, duration: 2.4, ease: "none" }, 0);
+    ["#s8-t", "#s8-x", "#s8-item", "#s8-lab", "#s8-in", "#s8-calc", "#s8-chk", "#s8-fin"].forEach((s, i) => {
+      tl.fromTo(s, { opacity: 0, y: 50, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 0.02 + i * 0.045);
+    });
+    tl.to("#s8-ph", { opacity: 0, duration: 0.05, ease: "none" }, 0.48);
+    ["1", "2", "3", "4"].forEach((n, i) => {
+      tl.fromTo("#s8-in span:nth-of-type(" + n + ")", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.1, ease: "power3.out" }, 0.5 + i * 0.12);
+    });
+    tl.fromTo("#s8-p1", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, 1.2);
+    tl.to("#s8-p1", { opacity: 0, duration: 0.22, ease: "power2.out" }, 1.32);
+    tl.fromTo("#s8-ok", { opacity: 0, filter: "blur(8px)", y: 16 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.22, ease: "power3.out" }, 1.35);
+    tl.fromTo("#s8-tick", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 1.7);
+    tl.fromTo("#s8-p2", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, 2.2);
+    tl.to("#s8-p2", { opacity: 0, duration: 0.2, ease: "power2.out" }, 2.32);
+    tl.to("#s8-fin", { scale: 0.96, duration: 0.07, ease: "power2.out" }, 2.2);
+    tl.to("#s8-fin", { scale: 1, duration: 0.15, ease: "back.out(2)" }, 2.27);
+    // el botón crece y se vuelve la pantalla de pago
+    tl.set("#s8-flood", { opacity: 1 }, 2.4);
+    tl.fromTo("#s8-flood", { clipPath: "inset(1170px 70px 610px 70px round 70px)" }, { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.5, ease: "power3.in" }, 2.42);
+    window.__timelines["s8"] = tl;
+  </script>
+</template>
