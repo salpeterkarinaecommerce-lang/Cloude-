@@ -41,10 +41,10 @@
     tl.fromTo("#s5-t", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 0.05);
     tl.fromTo("#s5-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 0.18);
     tl.fromTo("#s5-line", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.05);
-    tl.fromTo("#s5-cam", { y: 0 }, { y: -90, duration: 3.0, ease: "none" }, 0);
-    tl.fromTo("#s5-lineOn", { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 1.9, ease: "power1.inOut" }, 0.45);
+    tl.fromTo("#s5-cam", { y: 0 }, { y: -90, duration: 5.0, ease: "none" }, 0);
+    tl.fromTo("#s5-lineOn", { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 3.1, ease: "power1.inOut" }, 0.5);
     for (let i = 0; i < 4; i++) {
-      const t = 0.4 + i * 0.6;
+      const t = 0.5 + i * 1.0;
       tl.fromTo("#s5-n" + i + " span", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, 0.02);
       tl.fromTo("#s5-r" + i, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, t - 0.2);
       tl.to("#s5-r" + i, { opacity: 0, scale: 1.25, duration: 0.3, ease: "power2.in" }, t + 0.25);
@@ -54,9 +54,9 @@
       tl.fromTo("#s5-l" + i, { opacity: 0, x: i % 2 ? 60 : -60, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, t + 0.08);
     }
     // la cámara entra en el último paso: su celeste llena la pantalla
-    tl.to(["#s5-t", "#s5-sub", "#s5-l0", "#s5-l1", "#s5-l2", "#s5-l3"], { opacity: 0, duration: 0.2, ease: "power2.in" }, 2.95);
-    tl.set("#s5-zoom", { opacity: 1, y: -90 }, 3.0);
-    tl.fromTo("#s5-zoom", { scale: 1 }, { scale: 28, duration: 0.5, ease: "power3.in" }, 3.0);
+    tl.to(["#s5-t", "#s5-sub", "#s5-l0", "#s5-l1", "#s5-l2", "#s5-l3"], { opacity: 0, duration: 0.2, ease: "power2.in" }, 4.95);
+    tl.set("#s5-zoom", { opacity: 1, y: -90 }, 5.0);
+    tl.fromTo("#s5-zoom", { scale: 1 }, { scale: 28, duration: 0.5, ease: "power3.in" }, 5.0);
     window.__timelines["s5"] = tl;
   </script>
 </template>

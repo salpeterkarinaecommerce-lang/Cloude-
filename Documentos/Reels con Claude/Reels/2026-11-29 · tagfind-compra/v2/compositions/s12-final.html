@@ -1,6 +1,6 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #04121f; background: #efe6da; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #04121f; }
     #s12-flood { position: absolute; inset: 0; background: linear-gradient(160deg, #2fc6ff 0%, #1f8bff 100%); clip-path: circle(0px at 540px 700px); }
     #s12-prod { position: absolute; left: 330px; top: 490px; width: 420px; height: 420px; border-radius: 50%; overflow: hidden; border: 10px solid #04121f; background: #06080d; }
     #s12-prod img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -28,19 +28,20 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     // el celeste se abre desde el llavero
-    tl.fromTo("#s12-flood", { clipPath: "circle(0px at 540px 700px)" }, { clipPath: "circle(1500px at 540px 700px)", duration: 0.5, ease: "power3.in" }, 0);
+    tl.fromTo("#s12-prod", { y: 620, scale: 0.3, rotation: -25, opacity: 0 }, { y: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.5, ease: "back.out(1.5)" }, 0);
+    tl.fromTo("#s12-flood", { clipPath: "circle(0px at 540px 700px)" }, { clipPath: "circle(1500px at 540px 700px)", duration: 0.5, ease: "power3.in" }, 0.3);
     gsap.utils.toArray("#s12-t span").forEach((w, i) => {
-      tl.fromTo(w, { opacity: 0, filter: "blur(12px)", scale: 1.15 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.18, ease: "power4.out" }, 0.62 + i * 0.09);
+      tl.fromTo(w, { opacity: 0, filter: "blur(12px)", scale: 1.15 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.18, ease: "power4.out" }, 0.92 + i * 0.09);
     });
-    tl.fromTo("#s12-box", { opacity: 0, scaleX: 0.5 }, { opacity: 1, scaleX: 1, duration: 0.28, ease: "back.out(1.8)" }, 0.95);
+    tl.fromTo("#s12-box", { opacity: 0, scaleX: 0.5 }, { opacity: 1, scaleX: 1, duration: 0.28, ease: "back.out(1.8)" }, 1.25);
     // el texto se junta en el llavero
-    tl.to(["#s12-t", "#s12-box"], { scale: 0.1, y: -420, opacity: 0, filter: "blur(6px)", duration: 0.38, ease: "power3.in" }, 1.75);
-    tl.to("#s12-prod", { scale: 1.12, duration: 0.12, ease: "power2.out" }, 2.08);
+    tl.to(["#s12-t", "#s12-box"], { scale: 0.1, y: -420, opacity: 0, filter: "blur(6px)", duration: 0.38, ease: "power3.in" }, 2.05);
+    tl.to("#s12-prod", { scale: 1.12, duration: 0.12, ease: "power2.out" }, 2.38);
     // el llavero se vuelve el ícono del logo y se revela el nombre
-    tl.to("#s12-prod", { x: 255 - 540, y: 955 - 700, scale: 190 / 420, duration: 0.5, ease: "expo.inOut" }, 2.2);
-    tl.fromTo("#s12-word", { clipPath: "inset(0px 100% 0px 0px)" }, { clipPath: "inset(0px 0% 0px 0px)", duration: 0.45, ease: "power3.out" }, 2.55);
-    tl.fromTo("#s12-web", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 2.85);
-    tl.fromTo("#s12-ig", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 2.95);
+    tl.to("#s12-prod", { x: 255 - 540, y: 955 - 700, scale: 190 / 420, duration: 0.5, ease: "expo.inOut" }, 2.5);
+    tl.fromTo("#s12-word", { clipPath: "inset(0px 100% 0px 0px)" }, { clipPath: "inset(0px 0% 0px 0px)", duration: 0.45, ease: "power3.out" }, 2.85);
+    tl.fromTo("#s12-web", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 3.15);
+    tl.fromTo("#s12-ig", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 3.25);
     window.__timelines["s12"] = tl;
   </script>
 </template>

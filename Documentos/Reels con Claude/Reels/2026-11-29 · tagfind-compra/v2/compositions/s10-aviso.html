@@ -34,7 +34,6 @@
         <div id="s10-tx"><div id="s10-tt">Correo Argentino<i>ahora</i></div><div id="s10-b">Hoy llega tu pedido de TagFind.</div></div>
       </div>
     </div>
-    <div id="s10-exp"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -51,8 +50,6 @@
     // se toca el aviso y crece hasta llenar la pantalla
     tl.to("#s10-n", { scale: 0.96, duration: 0.08, ease: "power2.out" }, 2.2);
     tl.to("#s10-n", { scale: 1, duration: 0.15, ease: "back.out(2)" }, 2.28);
-    tl.set("#s10-exp", { opacity: 1 }, 2.4);
-    tl.fromTo("#s10-exp", { clipPath: "inset(860px 50px 890px 50px round 46px)" }, { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.55, ease: "expo.inOut" }, 2.42);
     window.__timelines["s10"] = tl;
   </script>
 </template>

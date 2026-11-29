@@ -16,7 +16,7 @@
     <div id="s4-t1" class="s4-t">Así de <span>simple.</span></div>
     <div id="s4-t2" class="s4-t">Lo que hay <span>adentro.</span></div>
     <div id="s4-globo"><img src="assets/globo.jpg" alt="El TagFind en el mapa" /></div>
-    <div id="s4-sub">Lo colocás una vez. Desde ese momento, siempre vas a saber dónde está.</div>
+    <div id="s4-sub">Lo colocás una vez y siempre sabés dónde está.</div>
     <div id="s4-r0" class="s4-row" style="top:697px"><div class="s4-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2fc6ff" stroke-width="2"><rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11v3M6 11h5"/></svg></div>1 año de batería</div>
     <div id="s4-r1" class="s4-row" style="top:807px"><div class="s4-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2fc6ff" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>Android y iOS</div>
     <div id="s4-r2" class="s4-row" style="top:917px"><div class="s4-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2fc6ff" stroke-width="2" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></div>Sonido y modo perdido</div>
@@ -37,20 +37,20 @@
     tl.fromTo("#s4-t1", { opacity: 0, filter: "blur(10px)", scale: 1.08 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.22, ease: "power3.out" }, 0.15);
     tl.fromTo("#s4-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 0.35);
     // el globo sube y deja lugar a la lista
-    tl.to("#s4-globo", { y: 470 - 860, scale: 0.4, duration: 0.45, ease: "expo.inOut" }, 1.25);
-    tl.to(["#s4-t1", "#s4-sub"], { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 1.25);
-    tl.fromTo("#s4-t2", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 1.45);
+    tl.to("#s4-globo", { y: 470 - 860, scale: 0.4, duration: 0.45, ease: "expo.inOut" }, 2.4);
+    tl.to(["#s4-t1", "#s4-sub"], { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 2.4);
+    tl.fromTo("#s4-t2", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power3.out" }, 2.6);
     for (let i = 0; i < 6; i++) {
-      tl.fromTo("#s4-r" + i, { opacity: 0, x: -80, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 1.5 + i * 0.09);
-      tl.fromTo("#s4-o" + i, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 1.68 + i * 0.09);
+      tl.fromTo("#s4-r" + i, { opacity: 0, x: -80, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 2.65 + i * 0.16);
+      tl.fromTo("#s4-o" + i, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 2.85 + i * 0.16);
     }
     // cuatro tildes viajan y se vuelven los pasos del camino
-    tl.to(["#s4-r0", "#s4-r1", "#s4-r2", "#s4-r3", "#s4-r4", "#s4-r5", "#s4-t2", "#s4-globo", "#s4-o4", "#s4-o5"], { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, 2.95);
+    tl.to(["#s4-r0", "#s4-r1", "#s4-r2", "#s4-r3", "#s4-r4", "#s4-r5", "#s4-t2", "#s4-globo", "#s4-o4", "#s4-o5"], { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, 4.95);
     const nodos = [[420, 700], [660, 960], [420, 1220], [660, 1480]];
     nodos.forEach(([x, y], i) => {
       const cx = 936, cy = 745 + i * 110;
-      tl.to("#s4-o" + i, { x: x - cx, y: y - cy, scale: 150 / 64, backgroundColor: "#1b222c", borderColor: "#2a3341", duration: 0.45, ease: "expo.inOut" }, 2.98 + i * 0.02);
-      tl.to("#s4-o" + i + " svg", { opacity: 0, duration: 0.15, ease: "none" }, 2.98);
+      tl.to("#s4-o" + i, { x: x - cx, y: y - cy, scale: 150 / 64, backgroundColor: "#1b222c", borderColor: "#2a3341", duration: 0.45, ease: "expo.inOut" }, 4.98 + i * 0.02);
+      tl.to("#s4-o" + i + " svg", { opacity: 0, duration: 0.15, ease: "none" }, 4.98);
     });
     window.__timelines["s4"] = tl;
   </script>
