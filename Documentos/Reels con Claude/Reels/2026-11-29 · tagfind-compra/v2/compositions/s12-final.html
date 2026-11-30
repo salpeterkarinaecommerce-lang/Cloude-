@@ -1,26 +1,31 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #04121f; }
-    #s12-flood { position: absolute; inset: 0; background: linear-gradient(160deg, #2fc6ff 0%, #1f8bff 100%); clip-path: circle(0px at 540px 700px); }
-    #s12-prod { position: absolute; left: 330px; top: 490px; width: 420px; height: 420px; border-radius: 50%; overflow: hidden; border: 10px solid #04121f; background: #06080d; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; color: #f4f5f7; }
+    #s12-flood { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(47, 198, 255, 0.22) 0%, rgba(6, 7, 10, 0) 55%), #06070a; clip-path: circle(0px at 540px 700px); }
+    #s12-prod { position: absolute; left: 330px; top: 490px; width: 420px; height: 420px; border-radius: 50%; overflow: hidden; border: 8px solid #2fc6ff; background: #06080d; }
     #s12-prod img { width: 100%; height: 100%; object-fit: cover; display: block; }
     #s12-t { position: absolute; left: 40px; right: 40px; top: 990px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 140px; line-height: 1.02; letter-spacing: -4px; white-space: nowrap; }
     #s12-t span { display: inline-block; }
+    #s12-t .ac { background: linear-gradient(90deg, #2fc6ff, #1f7cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .s12-box { position: absolute; border: 4px solid #ffffff; }
-    .s12-box i { position: absolute; width: 22px; height: 22px; background: #2fc6ff; border: 4px solid #ffffff; }
+    .s12-box i { position: absolute; width: 22px; height: 22px; background: #06070a; border: 4px solid #ffffff; }
     .s12-box i:nth-child(1) { left: -13px; top: -13px; } .s12-box i:nth-child(2) { right: -13px; top: -13px; } .s12-box i:nth-child(3) { left: -13px; bottom: -13px; } .s12-box i:nth-child(4) { right: -13px; bottom: -13px; }
     #s12-box { left: 210px; top: 1138px; width: 660px; height: 150px; opacity: 0; }
     #s12-marca { position: absolute; left: 0; right: 0; top: 860px; height: 190px; }
-    #s12-word { position: absolute; left: 400px; top: 0; height: 190px; display: flex; align-items: center; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 150px; letter-spacing: -2px; line-height: 1; clip-path: inset(0px 100% 0px 0px); }
-    #s12-word .lt { color: #04121f; } #s12-word .lf { color: #ffffff; }
-    #s12-web { position: absolute; left: 0; right: 0; top: 1110px; text-align: center; font-weight: 700; font-size: 46px; opacity: 0; }
-    #s12-ig { position: absolute; left: 0; right: 0; top: 1180px; text-align: center; font-size: 38px; opacity: 0; }
+    #s12-word { position: absolute; left: 367px; top: 0; height: 190px; display: flex; align-items: center; font-size: 150px; clip-path: inset(0px 100% 0px 0px); }
+    #s12-web { position: absolute; left: 0; right: 0; top: 1110px; text-align: center; font-weight: 700; font-size: 46px; color: #2fc6ff; opacity: 0; }
+    #s12-ig { position: absolute; left: 0; right: 0; top: 1180px; text-align: center; font-size: 38px; color: #9096a1; opacity: 0; }
+    /* logo real de TagFind (copiado de la web) */
+    .tfl { font-family: "Montserrat", sans-serif !important; font-weight: 800 !important; letter-spacing: -0.02em !important; line-height: 1; white-space: nowrap; }
+    .tfl .tl-t { color: #4b98f2; } .tfl .tl-f { color: #abb2ba; }
+    .tfl .tl-i { position: relative; display: inline-block; }
+    .tfl .tl-s { position: absolute; left: 50%; top: -0.06em; width: 0.337em; height: 0.337em; transform: translateX(-50%); overflow: visible; filter: drop-shadow(0 0 0.12em rgba(75, 152, 242, 0.85)); }
   </style>
   <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
     <div id="s12-flood"></div>
-    <div id="s12-t"><span>¡Llegó</span> <span>tu</span><br /><span>TagFind!</span></div>
+    <div id="s12-t"><span>¡Llegó</span> <span>tu</span><br /><span class="ac">TagFind!</span></div>
     <div id="s12-box" class="s12-box"><i></i><i></i><i></i><i></i></div>
-    <div id="s12-marca"><div id="s12-word"><span class="lt">Tag</span><span class="lf">Find</span></div></div>
+    <div id="s12-marca"><div id="s12-word" class="tfl"><span class="tl-t">Tag</span><span class="tl-f">F<span class="tl-i">&#305;<svg class="tl-s" viewBox="-50 -80 100 100"><circle cx="0" cy="0" r="16" fill="#599ced"/><g fill="none" stroke="#4b98f2" stroke-width="5" stroke-linecap="round"><path d="M-26 -26 A37 37 0 0 1 26 -26" opacity=".95"/><path d="M-37 -38 A53 53 0 0 1 37 -38" opacity=".7"/><path d="M-48 -49 A68 68 0 0 1 48 -49" opacity=".45"/></g></svg></span>nd</span></div></div>
     <div id="s12-web">tagfindlocalizador.com</div>
     <div id="s12-ig">@tagfind.oficial</div>
     <div id="s12-prod"><img src="assets/tag.jpg" alt="Localizador TagFind" /></div>
@@ -38,7 +43,7 @@
     tl.to(["#s12-t", "#s12-box"], { scale: 0.1, y: -420, opacity: 0, filter: "blur(6px)", duration: 0.38, ease: "power3.in" }, 2.05);
     tl.to("#s12-prod", { scale: 1.12, duration: 0.12, ease: "power2.out" }, 2.38);
     // el llavero se vuelve el ícono del logo y se revela el nombre
-    tl.to("#s12-prod", { x: 255 - 540, y: 955 - 700, scale: 190 / 420, duration: 0.5, ease: "expo.inOut" }, 2.5);
+    tl.to("#s12-prod", { x: 222 - 540, y: 955 - 700, scale: 190 / 420, duration: 0.5, ease: "expo.inOut" }, 2.5);
     tl.fromTo("#s12-word", { clipPath: "inset(0px 100% 0px 0px)" }, { clipPath: "inset(0px 0% 0px 0px)", duration: 0.45, ease: "power3.out" }, 2.85);
     tl.fromTo("#s12-web", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 3.15);
     tl.fromTo("#s12-ig", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 3.25);
