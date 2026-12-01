@@ -1,13 +1,13 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1500px; background: radial-gradient(circle at 50% 45%, rgba(47, 198, 255, 0.14) 0%, rgba(6, 8, 13, 0) 55%), #06080d; font-family: "Inter", sans-serif; color: #f4f5f7; }
+    #root { position: absolute; inset: 0; overflow: hidden; perspective: 1500px; background: radial-gradient(circle at 50% 45%, rgba(47, 198, 255, 0.14) 0%, rgba(6, 8, 13, 0) 55%), #06080d; font-family: "Montserrat", sans-serif; color: #f4f5f7; }
     #s5-rot { position: absolute; inset: 0; transform-origin: 540px 960px; transform-style: preserve-3d; }
     #s5-cam { position: absolute; inset: 0; transform-origin: 0 0; }
-    #s5-t { position: absolute; left: 0; right: 0; top: 220px; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 86px; letter-spacing: -2px; }
+    #s5-t { position: absolute; left: 0; right: 0; top: 220px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 86px; letter-spacing: -2px; }
     #s5-t span { color: #2fc6ff; }
     #s5-sub { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-size: 38px; color: #9096a1; }
     #s5-path { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-    .s5-n { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: #1b222c; border: 9px solid #2a3341; display: flex; align-items: center; justify-content: center; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 64px; color: #6b7381; }
+    .s5-n { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: #1b222c; border: 9px solid #2a3341; display: flex; align-items: center; justify-content: center; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 64px; color: #6b7381; }
     .s5-fill { position: absolute; inset: -9px; border-radius: 50%; background: #2fc6ff; display: flex; align-items: center; justify-content: center; opacity: 0; }
     .s5-fill svg { width: 80px; height: 80px; }
     .s5-ring { position: absolute; width: 196px; height: 196px; margin: -98px 0 0 -98px; border-radius: 50%; border: 6px solid rgba(47, 198, 255, 0.55); opacity: 0; }
@@ -92,6 +92,8 @@
     tl.to(["#s5-t", "#s5-sub", "#s5-l0", "#s5-l1", "#s5-l2", "#s5-l3"], { opacity: 0, duration: 0.2, ease: "power2.in" }, 6.75);
     tl.set("#s5-zoom", { opacity: 1 }, 6.8);
     tl.fromTo("#s5-zoom", { scale: 1 }, { scale: 28, duration: 0.5, ease: "power3.in" }, 6.8);
+    // el título queda más tiempo en pantalla para poder leerlo
+    tl.shiftChildren(1.6, false, 0.85);
     window.__timelines["s5"] = tl;
   </script>
 </template>
