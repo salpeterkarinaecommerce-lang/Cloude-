@@ -49,6 +49,7 @@
   .top-acc a { display: flex; gap: 10px; align-items: baseline; padding: 9px 12px; border: 1px solid var(--borde); border-radius: 8px; text-decoration: none; color: inherit; background: #fff; }
   .top-acc a:hover { border-color: #4f46e5; }
   .vacio { color: var(--texto-3); padding: 20px 0; }
+  .aviso-manual { background: #fff7e6; border: 1px solid #f5d9a8; }
   .menu-movil { display: none; }
   @media (max-width: 860px) {
     .app { grid-template-columns: 1fr; }
@@ -109,7 +110,7 @@
     <div class="top-acc">
       {% set hay = namespace(v=False) %}
       {% for r in reportes %}{% for x in r.plan.acciones if x.prioridad == "alta" %}{% if loop.index <= 3 %}{% set hay.v = True %}
-      <a href="#{{ r.cliente.slug }}/plan"><span class="chip p-alta">ALTA</span><span><b>{{ r.cliente.nombre }}</b> · {{ x.tipo }}: {{ x.anuncio or x.conjunto or x.campana }}<br><span class="nota">{{ x.impacto or x.que }}</span></span></a>
+      <a href="#{{ r.cliente.slug }}--plan"><span class="chip p-alta">ALTA</span><span><b>{{ r.cliente.nombre }}</b> · {{ x.tipo }}: {{ x.anuncio or x.conjunto or x.campana }}<br><span class="nota">{{ x.impacto or x.que }}</span></span></a>
       {% endif %}{% endfor %}{% endfor %}
       {% if not hay.v %}<p class="vacio">No hay cambios de prioridad alta en ninguna cuenta. 🎉</p>{% endif %}
     </div>
@@ -120,23 +121,25 @@
 {% for r in reportes %}{% set mon = r.cliente.moneda %}{% set c = r.cliente %}
 <section class="vista" id="v-{{ c.slug }}" data-titulo="{{ c.nombre }}">
   <div class="cabecera"><h1>{{ c.nombre }}</h1><span class="estado {{ r.analisis.estado }}">{{ r.analisis.estado_texto }}</span></div>
+  {% if r.m.manual %}<div class="caja aviso-manual"><b>✍️ Carga manual:</b> {{ r.m.manual.nota }}</div>{% endif %}
   <div class="sub-cab">{{ c.objetivo_legible }}{% if c.cpa_objetivo %} · CPA objetivo {{ c.cpa_objetivo|moneda(mon) }}{% endif %}{% if c.roas_objetivo %} · ROAS objetivo {{ c.roas_objetivo|num(1) }}{% endif %}{% if c.presupuesto_mensual %} · Presupuesto {{ c.presupuesto_mensual|moneda(mon) }}/mes{% endif %}</div>
 
   {% if r.m.ads %}{% set a = r.m.ads.actual %}{% set v = r.m.ads.var %}
   <div class="kpis">
-    <div class="kpi"><div class="etq">Inversión</div><div class="val">{{ a.gasto|moneda(mon) }}</div><div class="var {{ clase_var(v.gasto) }}">{{ v.gasto|var }}</div></div>
-    <div class="kpi"><div class="etq">{{ r.m.ads.resultado_plural }}</div><div class="val">{{ a.resultados|num }}</div><div class="var {{ clase_var(v.resultados) }}">{{ v.resultados|var }}</div></div>
-    <div class="kpi"><div class="etq">CPA</div><div class="val">{{ a.cpa|moneda(mon) }}</div><div class="var {{ clase_var(v.cpa, False) }}">{{ v.cpa|var }}</div></div>
-    {% if a.roas %}<div class="kpi"><div class="etq">ROAS</div><div class="val">{{ a.roas|num(2) }}</div><div class="var {{ clase_var(v.roas) }}">{{ v.roas|var }}</div></div>{% endif %}
-    <div class="kpi"><div class="etq">CTR enlace</div><div class="val">{{ a.ctr|pct(2) }}</div><div class="var {{ clase_var(v.ctr) }}">{{ v.ctr|var }}</div></div>
-    <div class="kpi"><div class="etq">Frecuencia</div><div class="val">{{ a.frecuencia|num(2) }}</div><div class="var {{ clase_var(v.frecuencia, False) }}">{{ v.frecuencia|var }}</div></div>
+    <div class="kpi"><div class="etq">Inversión</div><div class="val">{{ a.gasto|moneda(mon) }}</div>{% if v.gasto is not none %}<div class="var {{ clase_var(v.gasto) }}">{{ v.gasto|var }}</div>{% endif %}</div>
+    <div class="kpi"><div class="etq">{{ r.m.ads.resultado_plural }}</div><div class="val">{{ a.resultados|num }}</div>{% if v.resultados is not none %}<div class="var {{ clase_var(v.resultados) }}">{{ v.resultados|var }}</div>{% endif %}</div>
+    <div class="kpi"><div class="etq">CPA</div><div class="val">{{ a.cpa|moneda(mon) }}</div>{% if v.cpa is not none %}<div class="var {{ clase_var(v.cpa, False) }}">{{ v.cpa|var }}</div>{% endif %}</div>
+    {% if a.roas %}<div class="kpi"><div class="etq">ROAS</div><div class="val">{{ a.roas|num(2) }}</div>{% if v.roas is not none %}<div class="var {{ clase_var(v.roas) }}">{{ v.roas|var }}</div>{% endif %}</div>{% endif %}
+    {% if a.ctr is not none %}<div class="kpi"><div class="etq">CTR enlace</div><div class="val">{{ a.ctr|pct(2) }}</div>{% if v.ctr is not none %}<div class="var {{ clase_var(v.ctr) }}">{{ v.ctr|var }}</div>{% endif %}</div>{% endif %}
+    {% if a.frecuencia %}<div class="kpi"><div class="etq">Frecuencia</div><div class="val">{{ a.frecuencia|num(2) }}</div>{% if v.frecuencia is not none %}<div class="var {{ clase_var(v.frecuencia, False) }}">{{ v.frecuencia|var }}</div>{% endif %}</div>{% endif %}
   </div>
   {% endif %}
 
   <div class="tabs" role="tablist">
     {% if r.m.ads %}<button data-tab="plan">Plan de acción<span class="badge">{{ r.plan.acciones|length }}</span></button>
     <button data-tab="rendimiento">Rendimiento</button>
-    <button data-tab="estructura">Campañas y anuncios</button>{% endif %}
+    <button data-tab="estructura">Campañas y anuncios</button>
+    {% if r.m.ads.desgloses %}<button data-tab="publico">Público y ubicaciones</button>{% endif %}{% endif %}
     {% if r.m.instagram or r.m.facebook %}<button data-tab="organico">Orgánico</button>{% endif %}
     <button data-tab="diagnostico">Diagnóstico</button>
   </div>
@@ -212,9 +215,48 @@
       <tr><td>{{ x.nombre }}<div class="nota">{{ x.conjunto }}</div></td><td class="nota">{{ x.formato }}</td>
         <td class="n">{{ x.gasto|moneda(mon) }}</td><td class="n">{{ x.resultados|num }}</td><td class="n">{{ x.cpa|moneda(mon) }}</td>
         <td class="n">{{ x.ctr|pct(2) }}</td><td class="n">{{ x.hook_rate|pct(0) if x.hook_rate else "—" }}</td><td class="n">{{ x.frecuencia|num(1) }}</td>
-        <td>{% if acc %}<a href="#{{ c.slug }}/plan"><span class="chip p-{{ acc.prioridad }}">{{ acc.tipo }}</span></a>{% endif %}</td></tr>
+        <td>{% if acc %}<a href="#{{ c.slug }}--plan"><span class="chip p-{{ acc.prioridad }}">{{ acc.tipo }}</span></a>{% endif %}</td></tr>
       {% endfor %}
     </table></div></div>
+  </div>
+  {% endif %}
+
+  {% if r.m.ads and r.m.ads.desgloses %}{% set des = r.m.ads.desgloses %}
+  <!-- ---------- PÚBLICO Y UBICACIONES -->
+  <div class="tab" data-tab="publico">
+    {% if des.ubicacion %}
+    <div class="tarjeta"><h2>Ubicaciones</h2>
+      <div class="dos-col">
+        {{ grafico(r.graficos.ubicacion, r.m.ads.resultado_plural|capitalize ~ " por ubicación") }}
+        <div class="tabla-scroll"><table>
+          <tr><th>Ubicación</th><th class="n">Alcance</th><th class="n">{{ r.m.ads.resultado_plural|capitalize }}</th><th class="n">% del total</th><th class="n">Cada 100 personas</th>{% set con_gasto = des.ubicacion|selectattr("gasto")|list %}{% if con_gasto %}<th class="n">Costo c/u</th>{% endif %}</tr>
+          {% for u in des.ubicacion %}<tr><td>{{ u.nombre }}</td><td class="n">{{ u.alcance|compacto }}</td><td class="n">{{ u.resultados|num }}</td>
+            <td class="n">{{ u.participacion|pct(0) }}</td><td class="n">{{ (u.tasa_alcance * 100)|num(1) if u.tasa_alcance else "—" }}</td>
+            {% if con_gasto %}<td class="n">{{ u.cpa|moneda(mon) if u.cpa else "—" }}</td>{% endif %}</tr>{% endfor %}
+        </table></div>
+      </div>
+    </div>{% endif %}
+    {% if des.sexo %}
+    <div class="tarjeta"><h2>Sexo</h2><div class="tabla-scroll"><table>
+      <tr><th>Sexo</th><th class="n">{{ r.m.ads.resultado_plural|capitalize }}</th><th class="n">% del total</th><th class="n">Costo c/u</th></tr>
+      {% for x in des.sexo %}<tr><td>{{ x.nombre }}</td><td class="n">{{ x.resultados|num }}</td><td class="n">{{ x.participacion|pct(0) }}</td>
+        <td class="n">{{ x.cpa|moneda(mon) if x.cpa else "—" }}</td></tr>{% endfor %}
+    </table></div></div>{% endif %}
+    {% if des.edad %}{% set sexos = des.sexo|map(attribute="nombre")|list %}
+    <div class="tarjeta"><h2>Edad</h2>
+      <div class="dos-col">
+        {{ grafico(r.graficos.edad, r.m.ads.resultado_plural|capitalize ~ " por edad") }}
+        <div class="tabla-scroll"><table>
+          <tr><th>Edad</th>{% for sx in sexos %}<th class="n">{{ sx }}</th>{% endfor %}<th class="n">Total</th><th class="n">% del total</th></tr>
+          {% for e in des.edad %}<tr><td>{{ e.nombre }}</td>{% for sx in sexos %}<td class="n">{{ (e.por_sexo.get(sx) or 0)|num }}</td>{% endfor %}
+            <td class="n"><b>{{ e.resultados|num }}</b></td><td class="n">{{ e.participacion|pct(0) }}</td></tr>{% endfor %}
+        </table></div>
+      </div>
+    </div>{% endif %}
+    {% for h in r.analisis.hallazgos if h.area in ["Público", "Ubicaciones"] %}
+    <div class="hallazgo {{ h.nivel }}"><div><span class="chip {{ h.nivel }}">{{ h.nivel|upper }}</span> <span class="t">{{ h.titulo }}</span></div>
+      <div class="d">{{ h.detalle }}</div>{% if h.accion %}<div class="a"><b>Acción:</b> {{ h.accion }}</div>{% endif %}</div>
+    {% endfor %}
   </div>
   {% endif %}
 
@@ -266,7 +308,7 @@
   const leer = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 
   function mostrar() {
-    const [vista, tab] = (location.hash.slice(1) || "inicio").split("/");
+    const [vista, tab] = decodeURIComponent(location.hash.slice(1) || "inicio").split("--");
     const sec = document.getElementById("v-" + vista) || document.getElementById("v-inicio");
     document.querySelectorAll(".vista").forEach(v => v.classList.toggle("activa", v === sec));
     document.querySelectorAll(".lateral nav a").forEach(a => a.classList.toggle("activo", "v-" + a.dataset.vista === sec.id));
@@ -285,7 +327,7 @@
   document.querySelectorAll(".vista").forEach(sec => {
     const id = sec.id.slice(2);
     sec.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
-      location.hash = id + "/" + b.dataset.tab;
+      location.hash = id + "--" + b.dataset.tab;
     }));
     // Filtros y progreso del plan
     const fichas = [...sec.querySelectorAll(".accion[data-clave]")];

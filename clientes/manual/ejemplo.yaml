@@ -1,0 +1,41 @@
+# EJEMPLO de carga manual (copialo y completalo con lo que ves en el Administrador de anuncios).
+# Todo lo que no completes se muestra como "—". Generar:  python -m reportes_meta manual clientes/manual/tu-archivo.yaml
+cliente: tienda-luna          # nombre del archivo del cliente en clientes/ (sin .yaml)
+desde: 2026-11-24
+hasta: 2026-11-30
+nota: Datos cargados a mano desde el Administrador de anuncios.
+
+totales: {gasto: 350000, resultados: 32, alcance: 41000, impresiones: 120000, clics_link: 1500, valor: 980000}
+anterior: {gasto: 330000, resultados: 28}          # opcional: el período anterior para comparar
+
+campanas:
+  - nombre: Prospección
+    presupuesto_diario: 30000       # o presupuesto_total + presupuesto_restante
+    gasto: 210000
+    resultados: 18
+    conjuntos:
+      - nombre: Intereses mujeres 25-45
+        presupuesto_diario: 15000   # solo si el presupuesto está en el conjunto
+        aprendizaje: completo       # completo | aprendiendo | limitado
+        gasto: 120000
+        resultados: 11
+        anuncios:
+          - {nombre: Reel UGC, formato: video, gasto: 80000, resultados: 9, impresiones: 30000, clics_link: 420, frecuencia: 1.8, video_3s: 9000, thruplays: 2100}
+          - {nombre: Imagen promo, formato: imagen, gasto: 40000, resultados: 2, impresiones: 15000, clics_link: 90, frecuencia: 2.1}
+
+diario:
+  - {fecha: 2026-11-24, gasto: 50000, resultados: 4}
+
+ubicaciones:
+  - {nombre: Facebook, alcance: 20000, resultados: 15, gasto: 150000}
+  - {nombre: Instagram, alcance: 21000, resultados: 17, gasto: 200000}
+
+sexo:
+  - {nombre: Mujeres, resultados: 25, costo_por_resultado: 10500}
+  - {nombre: Hombres, resultados: 7, costo_por_resultado: 12500}
+
+edad:
+  - {rango: 25-34, mujeres: 10, hombres: 3}
+  - {rango: 35-44, mujeres: 15, hombres: 4}
+
+acciones_extra: []   # cambios que quieras sumar a mano al plan (mismo formato que el resto del plan)

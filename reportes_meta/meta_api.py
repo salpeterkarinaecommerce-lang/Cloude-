@@ -114,6 +114,14 @@ class MetaAPI:
         anuncios = self.insights(c, p.desde, p.hasta, "ad", cols_ad)
         anuncios_prev = self.insights(c, p.prev_desde, p.prev_hasta, "ad", cols_ad)
         diario = self.insights(c, p.desde, p.hasta, diario=True)
+        desgloses = {}
+        for clave, breakdown in (("ubicacion", "publisher_platform"), ("edad_sexo", "age,gender")):
+            try:
+                desgloses[clave] = self.paginar(f"{c}/insights", {
+                    "fields": "spend,reach,impressions,actions", "breakdowns": breakdown, "limit": 500,
+                    "time_range": json.dumps({"since": p.desde.isoformat(), "until": p.hasta.isoformat()})})
+            except ErrorMeta as e:
+                self.avisos.append(f"No se pudo leer el desglose por {clave}: {e}")
         try:
             cuenta = self.get(c, {"fields": "name,currency,account_status"})
         except ErrorMeta as e:
@@ -123,7 +131,7 @@ class MetaAPI:
             "cuenta": cuenta,
             "objetos": self._objetos(c),
             "actual": {"totales": tot[0] if tot else {}, "campanas": campanas, "conjuntos": conjuntos,
-                       "anuncios": anuncios, "diario": diario},
+                       "anuncios": anuncios, "diario": diario, "desgloses": desgloses},
             "anterior": {"totales": tot_prev[0] if tot_prev else {}, "campanas": campanas_prev,
                          "conjuntos": conjuntos_prev, "anuncios": anuncios_prev},
         }
@@ -131,7 +139,8 @@ class MetaAPI:
     def _objetos(self, cuenta: str) -> dict:
         """Configuración actual de campañas, conjuntos y anuncios (presupuestos, estado, creativo)."""
         pedidos = {
-            "campanas": ("campaigns", "id,name,effective_status,objective,daily_budget,lifetime_budget,bid_strategy"),
+            "campanas": ("campaigns", "id,name,effective_status,objective,daily_budget,lifetime_budget,"
+                                     "budget_remaining,bid_strategy"),
             "conjuntos": ("adsets", "id,name,campaign_id,effective_status,daily_budget,lifetime_budget,"
                                     "optimization_goal,learning_stage_info"),
             "anuncios": ("ads", "id,name,adset_id,campaign_id,effective_status,created_time,"

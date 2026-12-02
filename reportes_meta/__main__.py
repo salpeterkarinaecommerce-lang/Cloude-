@@ -3,6 +3,7 @@
   python -m reportes_meta nuevo-cliente            # formulario interactivo en la terminal
   python -m reportes_meta desde-issue cuerpo.md    # crea el cliente desde el formulario de GitHub
   python -m reportes_meta listar
+  python -m reportes_meta manual clientes/manual/archivo.yaml   # datos cargados a mano
 """
 from __future__ import annotations
 
@@ -31,7 +32,7 @@ def generar_cliente(c: Cliente, p: periodos.Periodo, demo: bool) -> dict:
         from . import meta_api
         datos = meta_api.descargar(c, p)
     m = metricas.calcular(c, datos)
-    plan = acciones_mod.generar(c, p, m["ads"])
+    plan = acciones_mod.generar(c, p, m["ads"], (m.get("manual") or {}).get("acciones_extra"))
     a = analisis_mod.analizar(c, p, m, plan)
     textos_ia = ia.redactar(c, p, m, a, plan)
     g = render.preparar_graficos(c, m)
@@ -70,6 +71,27 @@ def cuerpo_mail(p, reportes, errores, url_panel) -> str:
 {"<h3>Errores</h3><ul>" + err + "</ul>" if err else ""}
 <p style="color:#777;font-size:12px">Adjuntos: el PDF de cada cliente, listo para reenviar.
 El plan de acción completo está en el panel{"" if url_panel else " (va adjunto como archivo HTML: abrilo con el navegador)"}.</p></div>"""
+
+
+def cmd_manual(args):
+    """Genera el reporte y el panel desde un archivo de carga manual (clientes/manual/*.yaml)."""
+    from . import manual
+    from .metricas import calcular as calc_metricas
+    reportes = []
+    for ruta in args.archivos:
+        c, p, datos = manual.cargar(Path(ruta))
+        print(f" • {c.nombre} · {p.titulo} (carga manual)")
+        m = calc_metricas(c, datos)
+        plan = acciones_mod.generar(c, p, m["ads"], (m.get("manual") or {}).get("acciones_extra"))
+        a = analisis_mod.analizar(c, p, m, plan)
+        g = render.preparar_graficos(c, m)
+        ctx = dict(cliente=c, periodo=p, m=m, analisis=a, plan=plan, ia=ia.redactar(c, p, m, a, plan), graficos=g)
+        pdf = render.a_pdf(render.html("cliente.html.j2", **ctx), SALIDA / p.clave / f"{c.slug}-cliente-{p.clave}.pdf")
+        print(f"   {a.resumen_interno}\n   PDF del cliente: {pdf}")
+        reportes.append({**ctx, "pdfs": [pdf]})
+    ruta_panel = panel.publicar(reportes[0]["periodo"], reportes)
+    print(f" ✔ Panel: {ruta_panel}")
+    return 0
 
 
 def cmd_generar(args):
@@ -211,6 +233,9 @@ def main(argv=None):
     di.add_argument("archivo")
     di.set_defaults(f=cmd_desde_issue)
     sub.add_parser("listar").set_defaults(f=cmd_listar)
+    ma = sub.add_parser("manual", help="reporte desde un archivo de carga manual")
+    ma.add_argument("archivos", nargs="+")
+    ma.set_defaults(f=cmd_manual)
     args = ap.parse_args(argv)
     return args.f(args)
 

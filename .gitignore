@@ -3,3 +3,6 @@ salida/
 __pycache__/
 *.pyc
 .env
+# Cargas manuales con datos de clientes (el repo es público): solo se sube el ejemplo
+clientes/manual/*.yaml
+!clientes/manual/ejemplo.yaml

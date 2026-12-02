@@ -25,7 +25,8 @@ SUBA_PRESUPUESTO = 0.20  # cambios ≤20 % no reinician la fase de aprendizaje
 MIN_IMPRESIONES = 1500   # por debajo no hay datos suficientes para juzgar un creativo
 
 PRIORIDAD_ORDEN = {"alta": 0, "media": 1, "baja": 2}
-PALABRAS_RMK = ("remarketing", "retargeting", "rmk", "visitantes", "carrito", "compradores", "interacc")
+PALABRAS_RMK = ("remarketing", "retargeting", "rmk", "visitantes", "carrito", "compradores", "interacc",
+                "mofu", "bofu", "rtg")
 
 IDEAS_GANCHO = [
     "Arrancar mostrando el resultado final o el producto en uso (no el logo).",
@@ -91,7 +92,7 @@ def _es_rmk(nombre: str | None) -> bool:
     return any(p in (nombre or "").lower() for p in PALABRAS_RMK)
 
 
-def generar(c: Cliente, p: Periodo, m: dict) -> Plan:
+def generar(c: Cliente, p: Periodo, m: dict, extras: list | None = None) -> Plan:
     plan = Plan()
     if not m:
         return plan
@@ -99,8 +100,8 @@ def generar(c: Cliente, p: Periodo, m: dict) -> Plan:
     mon = c.moneda
     act = m["actual"]
     sing, plur = m["resultado_singular"], m["resultado_plural"]
-    periodo_txt = "esta semana" if p.tipo == "semanal" else "este mes"
-    por_periodo = "por semana" if p.tipo == "semanal" else "por mes"
+    periodo_txt = {"semanal": "esta semana", "mensual": "este mes"}.get(p.tipo, "en el período")
+    por_periodo = {"semanal": "por semana", "mensual": "por mes"}.get(p.tipo, "en el período")
     conv = obj not in ("reconocimiento",)
     ref = (c.cpa_objetivo or act["cpa"]) if conv else None
     ref_txt = (f"el objetivo de {fmt.moneda(c.cpa_objetivo, mon)}" if c.cpa_objetivo
@@ -150,7 +151,7 @@ def generar(c: Cliente, p: Periodo, m: dict) -> Plan:
 
     def diagnostico_creativo(a) -> tuple[str, str, list[str], list[str]] | None:
         """Devuelve (tipo, qué, por qué, cómo) según dónde se cae el embudo del anuncio."""
-        if a["impresiones"] < MIN_IMPRESIONES:
+        if (a["impresiones"] or 0) < MIN_IMPRESIONES:
             return None
         if a["formato"] == "video" and a["hook_rate"] is not None and a["hook_rate"] < HOOK_MIN:
             return ("Cambiar el gancho del video",
@@ -192,7 +193,7 @@ def generar(c: Cliente, p: Periodo, m: dict) -> Plan:
                      f"(mínimo sano: {fmt.porcentaje(CTR_MIN, 1)}). De cada 1.000 personas que lo ven, solo "
                      f"{fmt.numero(a['ctr'] * 1000, 0)} hacen clic."],
                     pasos)
-        if (conv and tasa_cta and a["tasa_conversion"] is not None and a["clics_link"] >= 30
+        if (conv and tasa_cta and a["tasa_conversion"] is not None and (a["clics_link"] or 0) >= 30
                 and a["ctr"] and a["ctr"] >= ctr_cta * 0.9 and a["tasa_conversion"] < tasa_cta * 0.6):
             pasos = {
                 "ventas": ["Abrí el link del anuncio desde el celular y verificá: que lleve al producto exacto del anuncio "
@@ -418,7 +419,7 @@ def generar(c: Cliente, p: Periodo, m: dict) -> Plan:
                 monto=cj["gasto"], nivel="conjunto", campana=cj["campana"], conjunto=cj["nombre"], **ids_cj))
 
         # Pocos creativos
-        if cj["anuncios_activos"] < 3 and cj["gasto"] > act["gasto"] * 0.08:
+        if cj["anuncios_activos"] is not None and cj["anuncios_activos"] < 3 and cj["gasto"] > act["gasto"] * 0.08:
             plan.agregar(Accion(
                 prioridad="baja", tipo="Agregar creativos", categoria="creativo",
                 que=f"Sumar {3 - cj['anuncios_activos'] + 1} creativos nuevos al conjunto.",
@@ -512,6 +513,156 @@ def generar(c: Cliente, p: Periodo, m: dict) -> Plan:
                             "Causa: " + "; ".join(causas) + "."],
                     como=pasos, campana_id=x["id"], monto=x["gasto"],
                     impacto="Corregir la causa principal devuelve el CPA a su nivel anterior."))
+
+    # ------------------------------------------------------------------ PRESUPUESTO TOTAL POR AGOTARSE
+    for x in m["campanas"]:
+        restante, total = x.get("presupuesto_restante"), x.get("presupuesto")
+        if x.get("tipo_presupuesto") != "total" or restante is None or not total:
+            continue
+        ritmo = x["gasto"] / p.dias if x["gasto"] else None
+        if restante <= max(0.1 * total, ritmo or 0):
+            dias_restantes = (restante / ritmo) if ritmo else None
+            estado = ("ya está prácticamente agotado" if restante < (ritmo or 1) * 0.5
+                      else f"se agota en ~{fmt.numero(dias_restantes, 1)} días" if dias_restantes else "está por agotarse")
+            plan.agregar(Accion(
+                prioridad="alta", tipo="Recargar presupuesto", categoria="presupuesto", nivel="campaña",
+                campana=x["nombre"], campana_id=x["id"],
+                que=(f"Cargar más presupuesto antes de que la campaña se corte"
+                     + (f" (al ritmo actual, ~{fmt.moneda(ritmo, mon)} por día)." if ritmo else ".")),
+                porque=[f"Quedan {fmt.moneda(restante, mon, 2)} de un presupuesto total de {fmt.moneda(total, mon, 2)}: {estado}. "
+                        f"Con un costo de {fmt.moneda(x['cpa'], mon, 2)} por {sing}, la campaña está funcionando "
+                        "y cortarla hace perder lo aprendido."],
+                como=["Administrador de anuncios → pestaña Campañas.",
+                      f"Tocá «Editar» en «{x['nombre']}» → Presupuesto: ampliá el presupuesto total o cambiá a "
+                      f"presupuesto diario de ~{fmt.moneda(ritmo or total / 7, mon, 2)}, y revisá la fecha de finalización.",
+                      "Hacé solo este cambio: no toques creativos ni públicos el mismo día.",
+                      "Si el costo se mantiene en los próximos 3-4 días, subí 20 % más."],
+                impacto=(f"Mantiene ≈{res((ritmo or 0) * 7 / x['cpa'])} por semana al costo actual." if ritmo and x["cpa"]
+                         else "Evita que la campaña se apague."),
+                monto=x["gasto"] * 2))
+
+    # ------------------------------------------------------------------ CONJUNTO SIN PRESUPUESTO (CBO)
+    if conv:
+        for camp_id, cjs in conjuntos_por_camp.items():
+            camp = camp_por_id.get(camp_id, {})
+            con_res = [cj for cj in cjs if cj["resultados"] > 0 and cj["cpa"]]
+            total_cbo = sum(cj["gasto"] for cj in cjs)
+            if not camp.get("cbo") or len(con_res) < 2 or not total_cbo:
+                continue
+            mejor_cj = min(con_res, key=lambda cj: cj["cpa"])
+            for cj in con_res:
+                share = cj["gasto"] / total_cbo
+                if cj is mejor_cj or share >= 0.25 or cj["cpa"] < 1.1 * mejor_cj["cpa"]:
+                    continue
+                rmk = _es_rmk(cj["nombre"])
+                plan.agregar(Accion(
+                    prioridad="media", tipo="Separar conjunto de la campaña", categoria="estructura", nivel="conjunto",
+                    campana=cj["campana"], conjunto=cj["nombre"], campana_id=camp_id, conjunto_id=cj["id"],
+                    que=("Pasar este conjunto a una campaña aparte con un presupuesto chico fijo, para que reciba inversión."
+                         if rmk else "Decidir si este conjunto sigue: dentro de esta campaña casi no recibe presupuesto."),
+                    porque=[f"La campaña usa presupuesto de campaña (Advantage+): Meta reparte la plata sola y a este conjunto "
+                            f"le dio solo el {fmt.porcentaje(share, 0)} del gasto, porque su costo por {sing} "
+                            f"({fmt.moneda(cj['cpa'], mon, 2)}) es mayor que el de «{mejor_cj['nombre']}» "
+                            f"({fmt.moneda(mejor_cj['cpa'], mon, 2)})."]
+                           + (["Al ser un público de remarketing (gente que ya interactuó), suele ser más chico y más caro "
+                               "por conversación, pero también más cercano a comprar: conviene medirlo aparte."] if rmk else []),
+                    como=([_ruta(cj["campana"], pestana="Conjuntos de anuncios"),
+                           f"Marcá «{cj['nombre']}» → Duplicar → «Campaña nueva».",
+                           f"En la campaña nueva poné un presupuesto diario fijo de ~{fmt.moneda(max(total_cbo / p.dias * 0.15, 1), mon, 2)} "
+                           "(10-15 % del total).",
+                           "Apagá el conjunto original dentro de la campaña actual.",
+                           "Compará a las 2 semanas el costo por venta (no solo por conversación) de cada campaña."]
+                          if rmk else
+                          [_ruta(cj["campana"], pestana="Conjuntos de anuncios"),
+                           f"Si no es estratégico, apagá «{cj['nombre']}» y dejá que el presupuesto vaya al conjunto que rinde.",
+                           "Si querés seguir probándolo, pasalo a una campaña aparte con un presupuesto chico fijo."]),
+                    impacto="Cada conjunto recibe la inversión que necesita y se puede medir por separado.",
+                    monto=cj["gasto"]))
+
+    # ------------------------------------------------------------------ CORTE DE ENTREGA / APRENDIZAJE
+    dias = [d for d in m.get("diario", []) if d.get("fecha")]
+    activos_idx = [i for i, d in enumerate(dias) if d["resultados"] > 0]
+    if conv and len(activos_idx) >= 2:
+        for i in range(activos_idx[0] + 1, activos_idx[-1]):
+            if dias[i]["resultados"] == 0 and not dias[i]["gasto"]:
+                antes = [d for d in dias[:i] if d["resultados"] > 0]
+                despues = [d for d in dias[i + 1:] if d["resultados"] > 0]
+                g_a, r_a = sum(d["gasto"] for d in antes), sum(d["resultados"] for d in antes)
+                g_d, r_d = sum(d["gasto"] for d in despues), sum(d["resultados"] for d in despues)
+                cpa_a, cpa_d = (g_a / r_a if g_a and r_a else None), (g_d / r_d if g_d and r_d else None)
+                fecha = dias[i]["fecha"]
+                fecha_txt = f"{int(fecha[8:10])}/{int(fecha[5:7])}"
+                subio = cpa_a and cpa_d and cpa_d > 1.25 * cpa_a
+                plan.agregar(Accion(
+                    prioridad="media" if subio else "baja", tipo="Evitar cortes y cambios seguidos", categoria="estructura",
+                    nivel="campaña", campana=m["campanas"][0]["nombre"] if len(m["campanas"]) == 1 else "Toda la cuenta",
+                    que="No pausar ni editar la campaña (ni aplicar recomendaciones automáticas de Meta) más de una vez cada 4-5 días.",
+                    porque=[f"El {fecha_txt} la campaña no entregó (0 {plur})"
+                            + (f" y después el costo por {sing} pasó de {fmt.moneda(cpa_a, mon, 2)} a {fmt.moneda(cpa_d, mon, 2)} "
+                               f"({fmt.variacion(cpa_d / cpa_a - 1)})." if subio else ".")
+                            + " Cada pausa o cambio importante reinicia la fase de aprendizaje y los primeros días salen más caros."],
+                    como=["Administrador de anuncios → la campaña → «Historial de cambios» (ícono del reloj): revisá qué se "
+                          f"modificó el {fecha_txt} (pausa, presupuesto agotado, recomendación aplicada, edición de anuncio).",
+                          "De acá en adelante: agrupá los cambios en un solo día y después esperá 4-5 días antes de volver a tocar.",
+                          "Presupuesto: subas o bajas de hasta 20 % por vez.",
+                          "Recomendaciones de Meta: leelas, pero no las apliques automáticamente."],
+                    impacto="Costos más estables: se evita volver a pagar la fase de aprendizaje.",
+                    monto=g_d or 0))
+                break
+
+    # ------------------------------------------------------------------ MEDIR VENTAS (mensajes / leads)
+    con_resultados = [cj for cj in m["conjuntos"] if cj["resultados"] > 0]
+    if obj in ("mensajes", "leads") and act["resultados"] and act["cpa"]:
+        nombres = [cj["nombre"] for cj in con_resultados][:3]
+        if obj == "mensajes":
+            ejemplos = ["«Hola! Vi la promo 👋»", "«Hola! Quiero más info 🛍️»", "«Hola! Quiero ver catálogo 📦»"]
+            paso = ("En cada conjunto, editá los anuncios → «Plantilla de mensaje» / pregunta precargada: usá un texto "
+                    "distinto por conjunto" + (": " + ", ".join(f"«{n}» → {e}" for n, e in zip(nombres, ejemplos)) if nombres else "") + ".")
+        else:
+            paso = "Usá un formulario distinto por conjunto (o un campo oculto con el nombre del conjunto)."
+        plan.agregar(Accion(
+            prioridad="media", tipo="Medir ventas, no solo " + plur, categoria="estructura", nivel="campaña",
+            campana=m["campanas"][0]["nombre"] if len(m["campanas"]) == 1 else "Toda la cuenta",
+            que=f"Registrar cuántas {plur} terminan en venta y de qué conjunto vienen.",
+            porque=[f"Cada {sing} cuesta {fmt.moneda(act['cpa'], mon, 2)}, pero no sabemos cuánto cuesta una venta. "
+                    f"Si 1 de cada 10 compra, cada venta costó ~{fmt.moneda(act['cpa'] * 10, mon, 2)}; si es 1 de cada 30, "
+                    f"~{fmt.moneda(act['cpa'] * 30, mon, 2)}. Un conjunto más caro por {sing} puede ser el más barato por venta."],
+            como=[paso,
+                  "Pedile a tu cliente una planilla simple: fecha, mensaje inicial, ¿compró? (sí/no) y monto.",
+                  "Con 1-2 semanas de datos, cargá el costo por venta objetivo en el archivo del cliente (cpa_objetivo) "
+                  "y movés presupuesto según ventas reales."],
+            impacto="Optimizar por ventas reales y no solo por volumen de mensajes.",
+            monto=act["gasto"] * 0.5))
+
+    # ------------------------------------------------------------------ UBICACIONES CON COSTO
+    ubic = [u for u in (m.get("desgloses") or {}).get("ubicacion", []) if u["gasto"] and u["resultados"]]
+    if conv and len(ubic) >= 2:
+        g_tot = sum(u["gasto"] for u in ubic)
+        prom = g_tot / sum(u["resultados"] for u in ubic)
+        for u in ubic:
+            if u["gasto"] / g_tot > 0.1 and u["cpa"] > 1.4 * prom:
+                plan.agregar(Accion(
+                    prioridad="media", tipo=f"Creativo específico para {u['nombre']}", categoria="creativo",
+                    nivel="campaña", campana="Toda la cuenta",
+                    que=f"Armar una versión del creativo pensada para {u['nombre']} antes de excluir esa ubicación.",
+                    porque=[f"En {u['nombre']} cada {sing} cuesta {fmt.moneda(u['cpa'], mon, 2)} vs {fmt.moneda(prom, mon, 2)} "
+                            f"del promedio, y se lleva el {fmt.porcentaje(u['gasto'] / g_tot, 0)} de la inversión."],
+                    como=["Subí una versión vertical 9:16 con texto grande y la oferta en los primeros 2 segundos "
+                          "(para Stories, Reels y Estados).",
+                          "En el anuncio: «Personalizar creativo por ubicación» y asigná esa versión.",
+                          f"Si en 1 semana sigue más cara, excluí {u['nombre']} desde «Ubicaciones manuales»."],
+                    impacto="Baja el costo promedio sin perder alcance.",
+                    monto=u["gasto"]))
+
+    # ------------------------------------------------------------------ ACCIONES CARGADAS A MANO
+    for e in extras or []:
+        porque = e.get("porque") or []
+        plan.agregar(Accion(
+            prioridad=e.get("prioridad", "media"), tipo=e["tipo"], nivel=e.get("nivel", "campaña"),
+            campana=e.get("campana", "Toda la cuenta"), conjunto=e.get("conjunto"), anuncio=e.get("anuncio"),
+            que=e["que"], porque=porque if isinstance(porque, list) else [porque],
+            como=e.get("como") or [], impacto=e.get("impacto"), categoria=e.get("categoria", "otro"),
+            monto=float(e.get("monto", 0))))
 
     _depurar(plan, conjuntos_por_camp, camp_por_id, mon, por_periodo)
     plan.acciones.sort(key=lambda a: (PRIORIDAD_ORDEN[a.prioridad], -a.monto))

@@ -5,7 +5,7 @@ Genera automáticamente, para cada cliente:
 | Qué | Para quién | Formato |
 |---|---|---|
 | **PDF del cliente** | Para reenviar al cliente | Documento PDF con resumen en lenguaje simple, KPIs explicados, gráficos, mejores anuncios y publicaciones, próximos pasos y glosario. Lleva el color y el logo del cliente. |
-| **Panel de reportes** | Para vos | **Aplicación web** (no es un documento) con un menú de clientes a la izquierda y pestañas para cada uno: **Plan de acción**, Rendimiento, Campañas y anuncios, Orgánico y Diagnóstico. Está protegida con contraseña, funciona en el celular y tiene historial. |
+| **Panel de reportes** | Para vos | **Aplicación web** (no es un documento) con un menú de clientes a la izquierda y pestañas para cada uno: **Plan de acción**, Rendimiento, Campañas y anuncios, **Público y ubicaciones** (sexo, edad y plataforma), Orgánico y Diagnóstico. Está protegida con contraseña, funciona en el celular y tiene historial. |
 
 En el panel, cada cambio del plan de acción tiene una casilla **"Hecho"** para ir marcando lo que ya hiciste (se guarda en ese dispositivo), con filtros por prioridad o pendientes y una barra de progreso.
 La pantalla **"Todas las cuentas"** muestra el estado de cada cliente y los cambios más urgentes de todos.
@@ -133,6 +133,11 @@ Arriba de todo hay una tabla resumen ordenada por prioridad (alta, media, baja).
 | Campaña | **Pausar campaña** | Ninguno de sus conjuntos llega a un costo aceptable. |
 | Campaña | **Unificar conjuntos** | Hay 3 o más conjuntos con pocas conversiones. |
 | Campaña | **Corregir suba de CPA** | Explica la causa: CPM, CTR o conversión de la web. |
+| Campaña | **Recargar presupuesto** | Al presupuesto total le queda menos del 10 %, o menos de un día de gasto. |
+| Conjunto | **Separar conjunto de la campaña** | Con presupuesto de campaña (Advantage+), Meta le da menos del 25 % del gasto a un conjunto porque es más caro. Si es remarketing, sugiere pasarlo a una campaña aparte. |
+| Campaña | **Evitar cortes y cambios seguidos** | Un día sin entrega en medio de la campaña, sobre todo si después el costo por resultado subió (se reinició el aprendizaje). |
+| Cuenta | **Medir ventas, no solo mensajes** | En campañas de mensajes o leads: cómo saber qué conjunto trae ventas (un mensaje precargado distinto por conjunto). |
+| Cuenta | **Creativo específico por ubicación** | Una ubicación con más del 10 % del gasto cuesta un 40 % más que el promedio. |
 
 El sistema también evita contradicciones: si un conjunto se va a pausar, no sugiere cambios en sus anuncios, y si se pausarían todos los conjuntos de una campaña, recomienda pausar la campaña entera.
 Las referencias (25 % de gancho, 0,8 % de CTR, etc.) se ajustan al principio de `reportes_meta/acciones.py`.
@@ -145,6 +150,22 @@ Además del plan, el reporte interno resume la salud general de la cuenta:
 - Carritos que no terminan en compra.
 - Ritmo de gasto contra el presupuesto mensual.
 - En el orgánico: frecuencia de publicación, alcance, engagement, mejor formato, mejor horario y qué publicación conviene pasar a anuncio.
+
+## Carga manual (mientras una cuenta no está conectada)
+
+Si todavía no tenés acceso por API a la cuenta de un cliente, podés cargar a mano lo que ves en el Administrador de anuncios y el panel lo muestra igual: plan de acción, diagnóstico, público y ubicaciones.
+
+1. Copiá `clientes/manual/ejemplo.yaml` con otro nombre (por ejemplo `clientes/manual/cliente-2026-11-24.yaml`).
+2. Completá lo que tengas:
+   - totales;
+   - campañas, conjuntos y anuncios, con presupuesto y fase de aprendizaje;
+   - resultados por día;
+   - ubicaciones, sexo y edad.
+
+   Lo que no completes aparece como "—".
+3. Generá el panel con `python -m reportes_meta manual clientes/manual/cliente-2026-11-24.yaml`.
+
+El panel muestra un aviso de "Carga manual". Estos archivos no se suben al repositorio, porque tienen datos de clientes.
 
 ## Uso local (opcional)
 

@@ -59,9 +59,13 @@ def _analizar_ads(c: Cliente, p: Periodo, m: dict, a: Analisis):
     costo_label = "costo por mil personas alcanzadas" if c.objetivo == "reconocimiento" else f"costo por {sing}"
 
     # ---------------- Resumen para el cliente (lenguaje simple)
-    a.resumen_cliente.append(
-        f"Invertimos {fmt.moneda(act['gasto'], mon)} en publicidad y llegamos a "
-        f"{fmt.compacto(act['alcance'])} personas, que vieron los anuncios {fmt.numero(act['frecuencia'], 1)} veces en promedio.")
+    if act["alcance"]:
+        a.resumen_cliente.append(
+            f"Invertimos {fmt.moneda(act['gasto'], mon)} en publicidad y llegamos a "
+            f"{fmt.compacto(act['alcance'])} personas"
+            + (f", que vieron los anuncios {fmt.numero(act['frecuencia'], 1)} veces en promedio." if act["frecuencia"] else "."))
+    else:
+        a.resumen_cliente.append(f"Invertimos {fmt.moneda(act['gasto'], mon)} en publicidad.")
     if c.objetivo == "reconocimiento":
         a.resumen_cliente.append(
             f"Cada mil personas alcanzadas costaron {fmt.moneda(act['cpa'], mon)} "
@@ -79,9 +83,10 @@ def _analizar_ads(c: Cliente, p: Periodo, m: dict, a: Analisis):
         a.resumen_cliente.append(
             f"Las ventas atribuidas a los anuncios sumaron {fmt.moneda(act['valor'], mon)}: por cada $1 invertido "
             f"volvieron $ {fmt.numero(act['roas'], 2)} en ventas.")
-    a.resumen_cliente.append(
-        f"{fmt.numero(act['clics_link'])} personas hicieron clic para conocer más "
-        f"({fmt.porcentaje(act['ctr'], 2)} de quienes vieron un anuncio).")
+    if act["clics_link"]:
+        a.resumen_cliente.append(
+            f"{fmt.numero(act['clics_link'])} personas hicieron clic para conocer más "
+            f"({fmt.porcentaje(act['ctr'], 2)} de quienes vieron un anuncio).")
 
     buenos = [x for x in m["anuncios"] if x["resultados"] > 0 and x["cpa"]]
     if buenos:
@@ -173,6 +178,8 @@ def _analizar_ads(c: Cliente, p: Periodo, m: dict, a: Analisis):
                       f"{fmt.numero(act['carritos'])} agregados al carrito → {fmt.numero(act['resultados'])} compras.",
                       "Revisar costos de envío, medios de pago y checkout; activar remarketing de carrito abandonado.")
 
+    _analizar_publico(c, m, a)
+
     # Los cambios por anuncio / conjunto / campaña van en el plan de acción (acciones.py)
     if m["campanas"] and m["campanas"][0]["participacion"] and m["campanas"][0]["participacion"] > 0.75 and len(m["campanas"]) > 1:
         a.agregar("oportunidad", "Ads", "Presupuesto muy concentrado en una campaña",
@@ -195,6 +202,69 @@ def _analizar_ads(c: Cliente, p: Periodo, m: dict, a: Analisis):
                           f"Al ritmo de esta semana se invertirían {fmt.moneda(proyeccion, mon)} en el mes "
                           f"(presupuesto {fmt.moneda(c.presupuesto_mensual, mon)}).",
                           f"Llevar el gasto diario a ~{fmt.moneda(c.presupuesto_mensual / 30, mon)}.")
+
+
+def _analizar_publico(c: Cliente, m: dict, a: Analisis):
+    """Lecturas de sexo, edad y ubicación (desgloses)."""
+    d = m.get("desgloses") or {}
+    mon, plur = c.moneda, m["resultado_plural"]
+    sexo = [x for x in d.get("sexo", []) if (x["participacion"] or 0) >= 0.1]
+    edad = d.get("edad", [])
+    ubic = d.get("ubicacion", [])
+    perfil = []
+
+    if len(sexo) >= 2 and all(x["cpa"] for x in sexo):
+        mejor, peor = min(sexo, key=lambda x: x["cpa"]), max(sexo, key=lambda x: x["cpa"])
+        perfil.append(mejor["nombre"].lower())
+        if peor["cpa"] / mejor["cpa"] - 1 >= 0.2:
+            a.agregar("oportunidad", "Público", f"{mejor['nombre']} responden mejor y más barato",
+                      f"{mejor['nombre']}: {fmt.porcentaje(mejor['participacion'], 0)} de las {plur} a "
+                      f"{fmt.moneda(mejor['cpa'], mon, 2)} c/u · {peor['nombre']}: {fmt.porcentaje(peor['participacion'], 0)} a "
+                      f"{fmt.moneda(peor['cpa'], mon, 2)} ({fmt.variacion(peor['cpa'] / mejor['cpa'] - 1)}).",
+                      f"Pensá los creativos y textos para {mejor['nombre'].lower()}, pero no excluyas a {peor['nombre'].lower()}: "
+                      "achicar el público encarece el CPM. Solo excluí si su costo supera tu objetivo.")
+    elif sexo:
+        perfil.append(max(sexo, key=lambda x: x["resultados"])["nombre"].lower())
+
+    if edad:
+        total = sum(x["resultados"] for x in edad) or 1
+        nucleo, acum = [], 0
+        ultimo = None
+        for x in sorted(edad, key=lambda x: -x["resultados"]):
+            # se corta al llegar al 60 %, pero sin dejar afuera un rango empatado con el último
+            if acum / total >= 0.6 and x["resultados"] != ultimo:
+                break
+            nucleo.append(x["nombre"]); acum += x["resultados"]; ultimo = x["resultados"]
+        nucleo.sort()
+        rango = f"{nucleo[0].split('-')[0]} a {nucleo[-1].split('-')[-1].replace('+', '')} años" if nucleo else ""
+        top = max(((e["nombre"], g, v) for e in edad for g, v in (e.get("por_sexo") or {}).items()), key=lambda t: t[2], default=None)
+        detalle = f"{', '.join(nucleo)} concentran el {fmt.porcentaje(acum / total, 0)} de las {plur}."
+        if top:
+            detalle += f" El segmento que más responde: {top[1].lower()} de {top[0]} ({fmt.numero(top[2])})."
+        cero = [x["nombre"] for x in edad if x["resultados"] == 0 and x["nombre"] not in ("13-17",)]
+        a.agregar("oportunidad", "Público", f"Núcleo del público: {(' '.join(perfil) + ' de ') if perfil else ''}{rango}",
+                  detalle + (f" Sin {plur} en {', '.join(cero)}." if cero else ""),
+                  "Usá a este público como referencia para los creativos (personas, tono y problemas de esa edad)."
+                  + (f" Revisá si {', '.join(cero)} está excluido o si conviene excluirlo." if cero else ""))
+        if perfil and rango:
+            a.resumen_cliente.append(f"El público que más responde son {perfil[0]} de {rango}.")
+
+    if len(ubic) >= 2:
+        principal = ubic[0]
+        if principal["participacion"]:
+            a.resumen_cliente.append(f"La mayoría de las {plur} llegó desde {principal['nombre']} "
+                                     f"({fmt.porcentaje(principal['participacion'], 0)}).")
+        con_alc = [u for u in ubic if u["tasa_alcance"] and (u["participacion_alcance"] or 0) >= 0.1]
+        if len(con_alc) >= 2 and not any(u["gasto"] for u in ubic):
+            mejor = max(con_alc, key=lambda u: u["tasa_alcance"])
+            peor = min(con_alc, key=lambda u: u["tasa_alcance"])
+            if peor["tasa_alcance"] < 0.75 * mejor["tasa_alcance"]:
+                a.agregar("alerta", "Ubicaciones", f"{peor['nombre']} convierte menos que {mejor['nombre']}",
+                          f"{peor['nombre']} recibe el {fmt.porcentaje(peor['participacion_alcance'], 0)} del alcance pero aporta el "
+                          f"{fmt.porcentaje(peor['participacion'], 0)} de las {plur} "
+                          f"({fmt.numero(peor['tasa_alcance'] * 100, 1)} cada 100 personas vs {fmt.numero(mejor['tasa_alcance'] * 100, 1)} en {mejor['nombre']}).",
+                          "Para ver el costo exacto: Desglose → Por entrega → Ubicación (con Importe gastado y Costo por resultado). "
+                          "Si se confirma que es más cara, armá un creativo vertical específico antes de excluirla.")
 
 
 DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
@@ -272,35 +342,37 @@ def analizar(c: Cliente, p: Periodo, m: dict, plan=None) -> Analisis:
         a.estado, a.estado_texto = "gris", "Sin datos"
     elif criticos:
         a.estado, a.estado_texto = "rojo", f"{criticos} punto(s) crítico(s)"
+    elif any(x.prioridad == "alta" for x in acciones):
+        n = sum(x.prioridad == "alta" for x in acciones)
+        a.estado, a.estado_texto = "amarillo", f"{n} cambio(s) urgente(s)"
     elif alertas >= 3:
         a.estado, a.estado_texto = "amarillo", f"{alertas} alertas"
     else:
         a.estado, a.estado_texto = "verde", "En línea con los objetivos"
 
-    # Próximos pasos para el cliente (traducción amable de las acciones)
+    # Próximos pasos para el cliente (traducción amable de las acciones, en orden de prioridad)
+    frases = {
+        "Recargar presupuesto": "Vamos a renovar el presupuesto para no cortar el ritmo de consultas.",
+        "Mover presupuesto entre campañas": "Vamos a mover inversión hacia las campañas que mejores resultados están dando.",
+        "Subir presupuesto": "Hay campañas funcionando muy bien: vamos a darles más alcance de forma gradual.",
+        "Duplicar ganador": "Hay anuncios funcionando muy bien: vamos a darles más alcance y crear variaciones.",
+        "Ampliar audiencia": "Vamos a ampliar el público para llegar a más personas nuevas.",
+        "Revisar la página de destino": "Vamos a revisar juntos lo que pasa después del clic, para que más consultas se conviertan.",
+    }
     pasos = []
-    areas = {h.titulo for h in a.hallazgos if h.nivel in ("critico", "alerta", "oportunidad")}
-    texto = " ".join(areas).lower()
-    cats = {x.categoria for x in acciones}
-    if "pausar" in cats or "presupuesto" in cats:
-        texto += " pausar"
-    if "escalar" in cats:
-        texto += " ganadores"
-    if "creativo" in cats:
-        texto += " fatiga"
-    if "landing" in cats:
-        pasos.append("Vamos a revisar juntos la página o el canal donde llegan las personas después del clic, para que más consultas se conviertan.")
-    if "audiencia" in cats:
-        pasos.append("Vamos a ampliar el público para llegar a más personas nuevas.")
-    if "pausar" in texto or "cpa" in texto:
-        pasos.append("Vamos a concentrar la inversión en los anuncios que mejores resultados están dando.")
-    if "ganadores" in texto or "escalar" in texto or "roas por encima" in texto:
-        pasos.append("Hay anuncios funcionando muy bien: vamos a darles más alcance de forma gradual.")
-    if "fatiga" in texto or "frecuencia alta" in texto or "ctr" in texto:
-        pasos.append("Vamos a renovar las piezas creativas para mantener el interés del público.")
-    if "rinden más" in texto or "frecuencia de publicación" in texto:
+    for x in acciones:
+        if x.tipo in frases:
+            pasos.append(frases[x.tipo])
+        elif x.categoria == "pausar" or x.tipo == "Bajar presupuesto":
+            pasos.append("Vamos a concentrar la inversión en los anuncios que mejores resultados están dando.")
+        elif x.categoria == "creativo":
+            pasos.append("Vamos a sumar y renovar piezas creativas para mantener el interés del público.")
+        elif x.tipo.startswith("Medir ventas"):
+            pasos.append("Te vamos a pedir que anotes cuántas consultas terminan en venta, para optimizar por ventas reales.")
+    titulos = " ".join(h.titulo for h in a.hallazgos if h.nivel != "ok").lower()
+    if "rinden más" in titulos or "frecuencia de publicación" in titulos:
         pasos.append("Vamos a ajustar el calendario de contenido priorizando los formatos que más funcionan.")
-    if "carritos" in texto:
+    if "carritos" in titulos:
         pasos.append("Te vamos a compartir sugerencias para que más personas terminen su compra en la web.")
     if not pasos:
         pasos.append("Seguimos con la estrategia actual y testeando nuevas ideas para seguir mejorando.")

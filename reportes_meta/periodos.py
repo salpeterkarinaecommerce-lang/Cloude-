@@ -9,7 +9,7 @@ from . import formato
 
 @dataclass(frozen=True)
 class Periodo:
-    tipo: str  # "semanal" | "mensual"
+    tipo: str  # "semanal" | "mensual" | "personalizado"
     desde: date
     hasta: date
     prev_desde: date
@@ -23,16 +23,20 @@ class Periodo:
     def titulo(self) -> str:
         if self.tipo == "mensual":
             return f"Reporte mensual · {formato.mes(self.desde)}"
+        if self.tipo == "personalizado":
+            return f"Reporte · {formato.rango(self.desde, self.hasta)}"
         return f"Reporte semanal · {formato.rango(self.desde, self.hasta)}"
 
     @property
     def etiqueta_anterior(self) -> str:
-        return "el mes anterior" if self.tipo == "mensual" else "la semana anterior"
+        return {"mensual": "el mes anterior", "semanal": "la semana anterior"}.get(self.tipo, "el período anterior")
 
     @property
     def clave(self) -> str:
         if self.tipo == "mensual":
             return self.desde.strftime("%Y-%m")
+        if self.tipo == "personalizado":
+            return f"{self.desde:%Y-%m-%d}_{self.hasta:%Y-%m-%d}"
         return f"{self.desde:%Y}-S{self.desde.isocalendar()[1]:02d}"
 
 
@@ -48,3 +52,9 @@ def calcular(tipo: str, hoy: date | None = None) -> Periodo:
         prev_hasta = desde - timedelta(days=1)
         return Periodo(tipo, desde, hasta, prev_hasta.replace(day=1), prev_hasta)
     raise ValueError("El período debe ser 'semanal' o 'mensual'")
+
+
+def personalizado(desde: date, hasta: date) -> Periodo:
+    """Rango libre (carga manual). El período anterior es el de la misma duración, justo antes."""
+    dias = (hasta - desde).days + 1
+    return Periodo("personalizado", desde, hasta, desde - timedelta(days=dias), desde - timedelta(days=1))

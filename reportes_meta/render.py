@@ -36,6 +36,13 @@ def preparar_graficos(cliente, metricas) -> dict:
         if cliente.objetivo != "reconocimiento":
             g["resultados_diarios"] = graficos.barras_diarias(ads["diario"], "resultados")
             g["cpa_diario"] = graficos.linea_diaria(ads["diario"], "cpa", cliente.moneda, cliente.cpa_objetivo)
+        des = ads.get("desgloses") or {}
+        if des.get("ubicacion"):
+            g["ubicacion"] = graficos.barras_horizontales([u["nombre"] for u in des["ubicacion"]],
+                                                          [u["resultados"] for u in des["ubicacion"]])
+        if des.get("edad"):
+            g["edad"] = graficos.barras_horizontales([e["nombre"] for e in des["edad"]],
+                                                     [e["resultados"] for e in des["edad"]])
         camp = ads["campanas"][:8]
         g["campanas_gasto"] = graficos.barras_horizontales([c["nombre"] for c in camp],
                                                            [c["gasto"] for c in camp], cliente.moneda)

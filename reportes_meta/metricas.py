@@ -45,7 +45,7 @@ def _accion(lista, tipos) -> float:
 
 
 def _div(a, b):
-    return a / b if b else None
+    return a / b if (a is not None and b) else None
 
 
 def var(actual, anterior):
@@ -57,13 +57,17 @@ def var(actual, anterior):
 def fila_ads(raw: dict, objetivo: str) -> dict:
     """Convierte una fila de insights de Meta en un dict numérico con KPIs."""
     tipos = ACCIONES[objetivo]
+
+    def _o(clave):  # dato opcional: None si no vino (p. ej. carga manual incompleta)
+        return _f(raw[clave]) if raw.get(clave) not in (None, "") else None
+
     gasto = _f(raw.get("spend"))
-    imp = _f(raw.get("impressions"))
-    alcance = _f(raw.get("reach"))
-    clics_link = _f(raw.get("inline_link_clicks"))
-    clics = _f(raw.get("clicks"))
+    imp = _o("impressions")
+    alcance = _o("reach")
+    clics_link = _o("inline_link_clicks")
+    clics = _o("clicks")
     if objetivo == "reconocimiento":
-        resultados = alcance
+        resultados = alcance or 0.0
     else:
         resultados = _accion(raw.get("actions"), tipos)
     valor = _accion(raw.get("action_values"), ACCIONES["ventas"]) if objetivo == "ventas" else 0.0
@@ -73,7 +77,7 @@ def fila_ads(raw: dict, objetivo: str) -> dict:
     thruplays = sum(_f(x.get("value")) for x in raw.get("video_thruplay_watched_actions") or [])
     return {
         "gasto": gasto, "impresiones": imp, "alcance": alcance,
-        "frecuencia": _f(raw.get("frequency")) or _div(imp, alcance),
+        "frecuencia": _o("frequency") or _div(imp, alcance),
         "clics": clics, "clics_link": clics_link,
         "ctr": _div(clics_link, imp),                # CTR de enlace
         "cpc": _div(gasto, clics_link),              # costo por clic en el enlace
@@ -142,7 +146,10 @@ def calcular_ads(cliente: Cliente, ads: dict) -> dict:
         cid = c.get("campaign_id")
         o = objetos["campanas"].get(cid, {})
         ppto, tipo_ppto = _presupuesto(o, mon)
+        restante = (_f(o["budget_remaining"]) / (1 if mon in SIN_CENTAVOS else 100)
+                    if o.get("budget_remaining") not in (None, "") else None)
         m.update(_con_prev(m, prev_camp.get(cid)))
+        m["presupuesto_restante"] = restante
         m.update({"id": cid, "nombre": c.get("campaign_name", "Sin nombre"), "objetivo_meta": c.get("objective"),
                   "participacion": _div(m["gasto"], act["gasto"]), "estado": o.get("effective_status"),
                   "presupuesto": ppto, "tipo_presupuesto": tipo_ppto, "cbo": ppto is not None})
@@ -196,7 +203,9 @@ def calcular_ads(cliente: Cliente, ads: dict) -> dict:
                   "activo": o.get("effective_status") in ACTIVO,
                   "presupuesto": ppto, "tipo_presupuesto": tipo_ppto, "aprendizaje": aprendizaje,
                   "optimizacion": o.get("optimization_goal"),
-                  "anuncios_activos": sum(1 for x in propios if x["activo"] and x["gasto"] > 0),
+                  # None = sin datos de anuncios (p. ej. carga manual sin detalle de anuncios)
+                  "anuncios_activos": (sum(1 for x in propios if x["activo"] and x["gasto"] > 0)
+                                       if ads["actual"]["anuncios"] else None),
                   "anuncios": len(propios)})
         if ppto is None and camp_por_id.get(m["campana_id"], {}).get("cbo"):
             m["presupuesto_en_campana"] = True
@@ -211,8 +220,54 @@ def calcular_ads(cliente: Cliente, ads: dict) -> dict:
 
     return {"actual": act, "anterior": prev, "var": variaciones, "campanas": campanas,
             "anuncios": anuncios, "conjuntos": conjuntos, "diario": diario,
+            "desgloses": calcular_desgloses(ads["actual"].get("desgloses") or {}, obj),
             "resultado_singular": NOMBRE_RESULTADO[obj][0], "resultado_plural": NOMBRE_RESULTADO[obj][1],
             "cuenta": ads.get("cuenta", {})}
+
+
+NOMBRES_UBICACION = {"facebook": "Facebook", "instagram": "Instagram", "audience_network": "Audience Network",
+                     "messenger": "Messenger", "whatsapp": "WhatsApp", "threads": "Threads"}
+NOMBRES_SEXO = {"female": "Mujeres", "male": "Hombres", "unknown": "Sin categorizar"}
+
+
+def calcular_desgloses(raw: dict, objetivo: str) -> dict:
+    """Ubicación (publisher_platform) y edad × sexo, con costo y participación en los resultados."""
+    res: dict = {}
+
+    def completar(filas):
+        total = sum(f["resultados"] for f in filas) or None
+        alcance_total = sum(f["alcance"] or 0 for f in filas) or None
+        for f in filas:
+            f["participacion"] = _div(f["resultados"], total)
+            f["participacion_alcance"] = _div(f["alcance"], alcance_total) if f["alcance"] is not None else None
+            f["tasa_alcance"] = _div(f["resultados"], f["alcance"])  # resultados por persona alcanzada
+            f["cpa"] = _div(f["gasto"], f["resultados"]) if f["gasto"] else None
+        return sorted(filas, key=lambda f: f["resultados"], reverse=True)
+
+    if raw.get("ubicacion"):
+        filas = []
+        for r in raw["ubicacion"]:
+            m = fila_ads(r, objetivo)
+            nombre = str(r.get("publisher_platform", "—"))
+            filas.append({"nombre": NOMBRES_UBICACION.get(nombre.lower(), nombre), "gasto": m["gasto"],
+                          "resultados": m["resultados"], "alcance": m["alcance"]})
+        res["ubicacion"] = [f for f in completar(filas) if f["resultados"] or (f["alcance"] or 0) > 0]
+
+    if raw.get("edad_sexo"):
+        sexo, edad, matriz = defaultdict(lambda: [0.0, 0.0]), defaultdict(lambda: [0.0, 0.0]), defaultdict(dict)
+        for r in raw["edad_sexo"]:
+            m = fila_ads(r, objetivo)
+            g = NOMBRES_SEXO.get(str(r.get("gender")), str(r.get("gender")))
+            e = str(r.get("age", "—"))
+            sexo[g][0] += m["gasto"]; sexo[g][1] += m["resultados"]
+            edad[e][0] += m["gasto"]; edad[e][1] += m["resultados"]
+            matriz[e][g] = m["resultados"]
+        res["sexo"] = completar([{"nombre": k, "gasto": v[0], "resultados": v[1], "alcance": None} for k, v in sexo.items()])
+        edades = [{"nombre": k, "gasto": v[0], "resultados": v[1], "alcance": None, "por_sexo": matriz[k]}
+                  for k, v in edad.items() if k != "Todas"]
+        if edades:
+            res["edad"] = sorted(completar(edades), key=lambda f: f["nombre"])
+    return res
 
 
 def _tasa(inter, alcance):
@@ -280,4 +335,5 @@ def calcular(cliente: Cliente, datos: dict) -> dict:
         "facebook": calcular_organico("facebook", datos["facebook"]) if datos.get("facebook") else None,
         "instagram": calcular_organico("instagram", datos["instagram"]) if datos.get("instagram") else None,
         "avisos": datos.get("avisos", []),
+        "manual": datos.get("manual"),
     }
