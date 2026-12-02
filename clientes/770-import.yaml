@@ -1,0 +1,9 @@
+# Cliente: 770 Import
+# Editá este archivo para cambiar objetivos, KPIs o cuentas.
+nombre: 770 Import
+activo: true
+objetivo: mensajes
+moneda: USD
+ad_account_id: act_1865899661491193
+frecuencias: [semanal, mensual]
+color: "#1E3A5F"
