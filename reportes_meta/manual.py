@@ -143,5 +143,6 @@ def cargar(ruta: Path) -> tuple[Cliente, periodos.Periodo, dict]:
     nota = datos.get("nota") or "Datos cargados a mano desde el Administrador de anuncios."
     return cliente, p, {
         "ads": ads, "facebook": None, "instagram": None,
+        "ventas": datos.get("ventas"),
         "avisos": [nota], "manual": {"nota": nota, "acciones_extra": datos.get("acciones_extra") or []},
     }

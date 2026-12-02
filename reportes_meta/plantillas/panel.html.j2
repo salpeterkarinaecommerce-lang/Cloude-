@@ -50,6 +50,7 @@
   .top-acc a:hover { border-color: #4f46e5; }
   .vacio { color: var(--texto-3); padding: 20px 0; }
   .aviso-manual { background: #fff7e6; border: 1px solid #f5d9a8; }
+  .kpi-ventas { border-color: #c7d2fe; background: #f5f7ff; }
   .menu-movil { display: none; }
   @media (max-width: 860px) {
     .app { grid-template-columns: 1fr; }
@@ -129,6 +130,13 @@
     <div class="kpi"><div class="etq">Inversión</div><div class="val">{{ a.gasto|moneda(mon) }}</div>{% if v.gasto is not none %}<div class="var {{ clase_var(v.gasto) }}">{{ v.gasto|var }}</div>{% endif %}</div>
     <div class="kpi"><div class="etq">{{ r.m.ads.resultado_plural }}</div><div class="val">{{ a.resultados|num }}</div>{% if v.resultados is not none %}<div class="var {{ clase_var(v.resultados) }}">{{ v.resultados|var }}</div>{% endif %}</div>
     <div class="kpi"><div class="etq">CPA</div><div class="val">{{ a.cpa|moneda(mon) }}</div>{% if v.cpa is not none %}<div class="var {{ clase_var(v.cpa, False) }}">{{ v.cpa|var }}</div>{% endif %}</div>
+    {% if a.ventas is defined and a.ventas is not none %}
+    <div class="kpi kpi-ventas"><div class="etq">Ventas (reporta el cliente)</div><div class="val">{{ a.ventas|num }}</div>
+      <div class="exp">Tasa de cierre {{ a.tasa_cierre|pct(1) }}</div></div>
+    <div class="kpi kpi-ventas"><div class="etq">Costo por venta</div><div class="val">{{ a.costo_venta|moneda(mon) if a.costo_venta else "Sin ventas" }}</div></div>
+    {% if a.roas_real is defined and a.roas_real is not none %}<div class="kpi kpi-ventas"><div class="etq">ROAS real</div><div class="val">{{ a.roas_real|num(2) }}</div>
+      <div class="exp">Ventas {{ a.monto_ventas|moneda(mon) }}</div></div>{% endif %}
+    {% endif %}
     {% if a.roas %}<div class="kpi"><div class="etq">ROAS</div><div class="val">{{ a.roas|num(2) }}</div>{% if v.roas is not none %}<div class="var {{ clase_var(v.roas) }}">{{ v.roas|var }}</div>{% endif %}</div>{% endif %}
     {% if a.ctr is not none %}<div class="kpi"><div class="etq">CTR enlace</div><div class="val">{{ a.ctr|pct(2) }}</div>{% if v.ctr is not none %}<div class="var {{ clase_var(v.ctr) }}">{{ v.ctr|var }}</div>{% endif %}</div>{% endif %}
     {% if a.frecuencia %}<div class="kpi"><div class="etq">Frecuencia</div><div class="val">{{ a.frecuencia|num(2) }}</div>{% if v.frecuencia is not none %}<div class="var {{ clase_var(v.frecuencia, False) }}">{{ v.frecuencia|var }}</div>{% endif %}</div>{% endif %}

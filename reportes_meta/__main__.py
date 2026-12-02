@@ -31,6 +31,8 @@ def generar_cliente(c: Cliente, p: periodos.Periodo, demo: bool) -> dict:
     else:
         from . import meta_api
         datos = meta_api.descargar(c, p)
+    if datos.get("ventas") is None:
+        datos["ventas"] = c.ventas_del_periodo(p.desde, p.hasta)
     m = metricas.calcular(c, datos)
     plan = acciones_mod.generar(c, p, m["ads"], (m.get("manual") or {}).get("acciones_extra"))
     a = analisis_mod.analizar(c, p, m, plan)

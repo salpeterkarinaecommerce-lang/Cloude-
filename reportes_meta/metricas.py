@@ -329,9 +329,25 @@ def _tipo_legible(t) -> str:
             "SHARED_STORY": "Compartidos", "MOBILE_STATUS_UPDATE": "Textos", "STORY": "Historias"}.get(t, "Otros")
 
 
+def _agregar_ventas(ads: dict | None, ventas: dict | None):
+    """Ventas que reporta el cliente (las que Meta no ve: WhatsApp, local, teléfono)."""
+    if not ads or ventas is None or ventas.get("cantidad") is None:
+        return
+    a = ads["actual"]
+    cant, monto = float(ventas["cantidad"]), ventas.get("monto")
+    monto = float(monto) if monto is not None else None
+    a.update({"ventas": cant, "monto_ventas": monto,
+              "costo_venta": _div(a["gasto"], cant),
+              "roas_real": _div(monto, a["gasto"]) if monto is not None else None,
+              "tasa_cierre": _div(cant, a["resultados"])})
+    ads["ventas_nota"] = ventas.get("nota")
+
+
 def calcular(cliente: Cliente, datos: dict) -> dict:
+    ads = calcular_ads(cliente, datos["ads"]) if datos.get("ads") and datos["ads"]["actual"]["totales"] else None
+    _agregar_ventas(ads, datos.get("ventas"))
     return {
-        "ads": calcular_ads(cliente, datos["ads"]) if datos.get("ads") and datos["ads"]["actual"]["totales"] else None,
+        "ads": ads,
         "facebook": calcular_organico("facebook", datos["facebook"]) if datos.get("facebook") else None,
         "instagram": calcular_organico("instagram", datos["instagram"]) if datos.get("instagram") else None,
         "avisos": datos.get("avisos", []),

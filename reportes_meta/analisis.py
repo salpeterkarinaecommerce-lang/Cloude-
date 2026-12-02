@@ -94,6 +94,31 @@ def _analizar_ads(c: Cliente, p: Periodo, m: dict, a: Analisis):
         a.destacados_cliente.append(f"El anuncio que mejor funcionó fue «{top['nombre']}» ({fmt.numero(top['resultados'])} {plur}).")
 
     # ---------------- Diagnóstico interno
+    # Ventas reportadas por el cliente (lo que Meta no ve)
+    if act.get("ventas") is not None:
+        v, n = act["ventas"], act["resultados"]
+        if v == 0 and n >= 30:
+            a.agregar("critico", "Ventas", f"0 ventas de {fmt.numero(n)} {plur}",
+                      f"El cliente reporta que ninguna de las {plur} terminó en compra"
+                      + (f" ({m['ventas_nota']})." if m.get("ventas_nota") else "."),
+                      "Ver «Encontrar por qué no hay ventas» en el plan de acción: no escalar hasta corregirlo.")
+            a.resumen_cliente.append(f"Según lo que nos contaste, estas {plur} todavía no se convirtieron en ventas: "
+                                     "ese es el foco de la próxima etapa.")
+        elif v > 0:
+            det = f"{fmt.numero(v)} ventas · costo por venta {fmt.moneda(act['costo_venta'], mon)} · " \
+                  f"tasa de cierre {fmt.porcentaje(act['tasa_cierre'], 1)}"
+            if act.get("roas_real") is not None:
+                det += f" · ROAS real {fmt.numero(act['roas_real'], 2)} (ventas {fmt.moneda(act['monto_ventas'], mon)})"
+            a.agregar("ok" if (act["tasa_cierre"] or 0) >= 0.05 else "alerta", "Ventas",
+                      f"Ventas reportadas: {fmt.numero(v)}", det + ".",
+                      "" if (act["tasa_cierre"] or 0) >= 0.05 else
+                      f"Menos del 5 % de las {plur} termina en compra: revisá atención, precios y a quién le habla el anuncio.")
+            linea = f"Se concretaron {fmt.numero(v)} ventas a partir de los anuncios"
+            if act.get("monto_ventas"):
+                linea += (f", por {fmt.moneda(act['monto_ventas'], mon)}: por cada $1 invertido volvieron "
+                          f"$ {fmt.numero(act['roas_real'], 2)}")
+            a.resumen_cliente.append(linea + ".")
+
     cpa, cpa_obj = act["cpa"], c.cpa_objetivo
     if c.objetivo != "reconocimiento":
         if cpa_obj and cpa:
@@ -358,6 +383,8 @@ def analizar(c: Cliente, p: Periodo, m: dict, plan=None) -> Analisis:
         "Duplicar ganador": "Hay anuncios funcionando muy bien: vamos a darles más alcance y crear variaciones.",
         "Ampliar audiencia": "Vamos a ampliar el público para llegar a más personas nuevas.",
         "Revisar la página de destino": "Vamos a revisar juntos lo que pasa después del clic, para que más consultas se conviertan.",
+        "Encontrar por qué no hay ventas": "Vamos a revisar juntos las conversaciones para entender por qué no se concretan y ajustar el anuncio, la oferta y la atención.",
+        "Recargar solo un presupuesto de prueba": "Vamos a seguir con un presupuesto más chico mientras probamos esos cambios.",
     }
     pasos = []
     for x in acciones:

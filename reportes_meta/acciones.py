@@ -514,6 +514,33 @@ def generar(c: Cliente, p: Periodo, m: dict, extras: list | None = None) -> Plan
                     como=pasos, campana_id=x["id"], monto=x["gasto"],
                     impacto="Corregir la causa principal devuelve el CPA a su nivel anterior."))
 
+    # ------------------------------------------------------------------ VENTAS REPORTADAS POR EL CLIENTE
+    sin_ventas = act.get("ventas") == 0 and act["resultados"] >= 30 and obj in ("mensajes", "leads")
+    if sin_ventas:
+        r = act["resultados"]
+        canal = "WhatsApp / Instagram Direct" if obj == "mensajes" else "el formulario"
+        plan.agregar(Accion(
+            prioridad="alta", tipo="Encontrar por qué no hay ventas", categoria="cierre", nivel="campaña",
+            campana=m["campanas"][0]["nombre"] if len(m["campanas"]) == 1 else "Toda la cuenta",
+            que=f"Antes de invertir más, revisar las {plur}: el problema está después del mensaje, no en el costo del anuncio.",
+            porque=[f"{res(r)} y 0 ventas, según el cliente. Con una tasa de cierre habitual de 5-10 % deberían haber salido "
+                    f"~{fmt.numero(r * 0.05)}-{fmt.numero(r * 0.10)} ventas: no es mala suerte, hay algo que corregir.",
+                    f"Un costo tan bajo ({fmt.moneda(act['cpa'], mon, 2)} por {sing}) puede indicar {plur} de poca intención: "
+                    "gente que toca el botón, manda el mensaje automático y no sigue."],
+            como=[f"Pedile a tu cliente capturas de 20 {plur} al azar de {canal} y clasificalas en: "
+                  "(a) no respondió después del primer mensaje · (b) preguntó precio y no siguió · "
+                  "(c) buscaba otra cosa (minorista/mayorista, otro producto, otra zona) · (d) se le respondió tarde o no se le respondió.",
+                  "Si gana (a): el anuncio atrae curiosos → poné precio o condiciones en el creativo y una pregunta precargada que "
+                  "califique (ej. «Hola, quiero comprar al por mayor» o «¿Me pasás la lista de precios?»).",
+                  "Si gana (b): el problema es precio u oferta → mostrar promo, cuotas, envío o mínimo de compra antes del chat.",
+                  "Si gana (c): el anuncio le habla a la persona equivocada → aclarar en el texto y en el video a quién le vendés.",
+                  "Si gana (d): el problema es la atención → mensaje de bienvenida automático con catálogo, precios y condiciones, "
+                  "y alguien que conteste en menos de 5 minutos en horario comercial.",
+                  "Desde ya: que el cliente anote cada venta que salga de un mensaje. Cuando haya ventas, evaluá cambiar el objetivo "
+                  "de rendimiento de «conversaciones» a «compras / clientes potenciales a través de mensajes»."],
+            impacto=f"Cerrar aunque sea el 5 % de las {plur} serían ~{fmt.numero(r * 0.05)} ventas con la misma inversión.",
+            monto=act["gasto"] * 10))
+
     # ------------------------------------------------------------------ PRESUPUESTO TOTAL POR AGOTARSE
     for x in m["campanas"]:
         restante, total = x.get("presupuesto_restante"), x.get("presupuesto")
@@ -665,8 +692,31 @@ def generar(c: Cliente, p: Periodo, m: dict, extras: list | None = None) -> Plan
             monto=float(e.get("monto", 0))))
 
     _depurar(plan, conjuntos_por_camp, camp_por_id, mon, por_periodo)
+    if sin_ventas:
+        _ajustar_sin_ventas(plan, act, mon)
     plan.acciones.sort(key=lambda a: (PRIORIDAD_ORDEN[a.prioridad], -a.monto))
     return plan
+
+
+def _ajustar_sin_ventas(plan: Plan, act: dict, mon: str):
+    """Sin ventas reportadas no tiene sentido escalar: se frena el crecimiento y se ajusta la recarga."""
+    plan.acciones[:] = [x for x in plan.acciones if x.tipo not in ("Duplicar ganador", "Subir presupuesto")]
+    for x in plan.acciones:
+        if x.tipo == "Recargar presupuesto":
+            x.prioridad = "media"
+            x.tipo = "Recargar solo un presupuesto de prueba"
+            x.que = ("Recargar a la mitad del ritmo actual mientras se corrige el cierre de ventas "
+                     "(no apagar del todo, para no perder lo aprendido).")
+            x.porque = x.porque + ["El cliente no reporta ventas: escalar ahora solo multiplica conversaciones que no compran."]
+            x.impacto = "Mantiene la campaña viva con la mitad del gasto mientras se prueban los cambios."
+            x.como = ["Administrador de anuncios → pestaña Campañas.",
+                      "Tocá «Editar» → Presupuesto: pasá a un presupuesto diario de la mitad de lo que venía gastando por día.",
+                      "Aplicá al mismo tiempo los cambios de «Encontrar por qué no hay ventas» (mensaje, oferta, atención).",
+                      "Si en una semana aparecen ventas, volvé al ritmo anterior y después subí de a 20 %."]
+        if x.tipo.startswith("Medir ventas"):
+            x.prioridad = "alta"
+            x.porque = ["Ya sabemos que en total no hubo ventas; para corregir hay que saber qué conjunto y qué mensaje "
+                        "traen conversaciones que avanzan."]
 
 
 def _depurar(plan: Plan, conjuntos_por_camp: dict, camp_por_id: dict, mon: str, por_periodo: str):

@@ -66,6 +66,19 @@ class Cliente:
     rubro: str | None = None
     notas: str | None = None
     activo: bool = True
+    ventas_reportadas: list = field(default_factory=list)  # [{desde, hasta, cantidad, monto, nota}]
+
+    def ventas_del_periodo(self, desde, hasta) -> dict | None:
+        """Suma las ventas reportadas por el cliente cuyo rango cae dentro del período."""
+        from datetime import date as _d
+        filas = [v for v in self.ventas_reportadas
+                 if desde <= _d.fromisoformat(str(v["desde"])) and _d.fromisoformat(str(v["hasta"])) <= hasta]
+        if not filas:
+            return None
+        montos = [v.get("monto") for v in filas]
+        return {"cantidad": sum(float(v.get("cantidad") or 0) for v in filas),
+                "monto": sum(float(m) for m in montos if m is not None) if any(m is not None for m in montos) else None,
+                "nota": " · ".join(v["nota"] for v in filas if v.get("nota")) or None}
 
     @property
     def tiene_ads(self) -> bool:
@@ -119,6 +132,7 @@ class Cliente:
             rubro=d.get("rubro") or None,
             notas=d.get("notas") or None,
             activo=bool(d.get("activo", True)),
+            ventas_reportadas=d.get("ventas_reportadas") or [],
         )
 
     def a_dict(self) -> dict:
@@ -139,6 +153,7 @@ class Cliente:
             "color": self.color,
             "logo_url": self.logo_url,
             "notas": self.notas,
+            "ventas_reportadas": self.ventas_reportadas or None,
         }
         return {k: v for k, v in d.items() if v is not None}
 
