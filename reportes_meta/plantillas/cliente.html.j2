@@ -31,19 +31,20 @@
   {{ kpi("Costo por " ~ m.ads.resultado_singular, a.cpa|moneda(cliente.moneda), v.cpa, False, "Cuánto costó, en promedio, cada resultado. Más bajo es mejor.") }}
   {% endif %}
   {% if a.roas %}{{ kpi("Retorno (ROAS)", a.roas|num(2) ~ "x", v.roas, True, "Ventas generadas por cada $1 invertido.") }}{% endif %}
-  {{ kpi("Personas alcanzadas", a.alcance|compacto, v.alcance, True, "Personas distintas que vieron los anuncios.") }}
-  {{ kpi("Clics al sitio / perfil", a.clics_link|compacto, v.clics_link, True, "Personas que hicieron clic para saber más.") }}
+  {% if a.alcance %}{{ kpi("Personas alcanzadas", a.alcance|compacto, v.alcance, True, "Personas distintas que vieron los anuncios.") }}{% endif %}
+  {% if a.clics_link %}{{ kpi("Clics al sitio / perfil", a.clics_link|compacto, v.clics_link, True, "Personas que hicieron clic para saber más.") }}{% endif %}
 </div>
-{{ grafico(graficos.gasto_diario, "Inversión por día") }}
-{% if graficos.resultados_diarios %}{{ grafico(graficos.resultados_diarios, m.ads.resultado_plural|capitalize ~ " por día") }}{% endif %}
+{# En cargas manuales el gasto diario suele ser estimado: no se le muestra al cliente #}
+{% if not m.manual %}{{ grafico(graficos.gasto_diario, "Inversión por día") }}{% endif %}
+{% if graficos.resultados_diarios %}{{ grafico(graficos.resultados_diarios, m.ads.resultado_plural|capitalize ~ " por día" ~ (" (aproximado)" if m.manual else "")) }}{% endif %}
 
 <h3>Campañas</h3>
 <table>
-  <tr><th>Campaña</th><th class="n">Inversión</th>{% if cliente.objetivo != "reconocimiento" %}<th class="n">{{ m.ads.resultado_plural|capitalize }}</th><th class="n">Costo c/u</th>{% endif %}<th class="n">Alcance</th></tr>
+  <tr><th>Campaña</th><th class="n">Inversión</th>{% if cliente.objetivo != "reconocimiento" %}<th class="n">{{ m.ads.resultado_plural|capitalize }}</th><th class="n">Costo c/u</th>{% endif %}{% if a.alcance %}<th class="n">Alcance</th>{% endif %}</tr>
   {% for c in m.ads.campanas[:6] %}
   <tr><td>{{ c.nombre }}</td><td class="n">{{ c.gasto|moneda(cliente.moneda) }}</td>
   {% if cliente.objetivo != "reconocimiento" %}<td class="n">{{ c.resultados|num }}</td><td class="n">{{ c.cpa|moneda(cliente.moneda) }}</td>{% endif %}
-  <td class="n">{{ c.alcance|compacto }}</td></tr>
+  {% if a.alcance %}<td class="n">{{ c.alcance|compacto }}</td>{% endif %}</tr>
   {% endfor %}
 </table>
 

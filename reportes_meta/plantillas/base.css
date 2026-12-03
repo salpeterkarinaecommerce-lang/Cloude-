@@ -15,6 +15,7 @@ body { font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif; color
        font-size: 11px; line-height: 1.5; margin: 0; background: #fff; }
 h1 { font-size: 22px; margin: 0; line-height: 1.2; }
 h2 { font-size: 15px; margin: 22px 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--marca); }
+h2, h3 { break-after: avoid; }
 h3 { font-size: 12px; margin: 14px 0 6px; color: var(--texto-2); text-transform: uppercase; letter-spacing: .04em; }
 p { margin: 0 0 6px; }
 .portada { display: flex; align-items: center; justify-content: space-between; gap: 16px;
