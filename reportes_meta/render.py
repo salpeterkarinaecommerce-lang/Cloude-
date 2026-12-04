@@ -26,6 +26,8 @@ def _clase_var(v, bueno_si_sube=True):
 
 
 env.globals["clase_var"] = _clase_var
+from .metricas import RANKING_TEXTO  # noqa: E402
+env.globals["ranking_texto"] = RANKING_TEXTO
 
 
 def preparar_graficos(cliente, metricas) -> dict:

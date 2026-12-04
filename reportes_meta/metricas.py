@@ -126,6 +126,24 @@ def _formato(creativo: dict | None, nombre: str) -> str:
     return "imagen" if t in ("PHOTO", "SHARE", "") else t.lower()
 
 
+RANKINGS = {"ABOVE_AVERAGE": "encima", "AVERAGE": "promedio", "BELOW_AVERAGE_35": "debajo_35",
+            "BELOW_AVERAGE_20": "debajo_20", "BELOW_AVERAGE_10": "debajo_10"}
+RANKING_TEXTO = {"encima": "Por encima del promedio", "promedio": "Promedio",
+                 "debajo_35": "Por debajo (35 % inferior)", "debajo_20": "Por debajo (20 % inferior)",
+                 "debajo_10": "Por debajo (10 % inferior)"}
+
+
+def _ranking(valor) -> str | None:
+    """Normaliza el ranking de Meta (API o carga manual) a: encima | promedio | debajo_35/20/10."""
+    if not valor:
+        return None
+    v = str(valor).strip()
+    if v in RANKINGS:
+        return RANKINGS[v]
+    v = v.lower().replace(" ", "_").replace("del_promedio", "").strip("_")
+    return v if v in RANKING_TEXTO else None
+
+
 def calcular_ads(cliente: Cliente, ads: dict) -> dict:
     obj = cliente.objetivo
     mon = cliente.moneda
@@ -173,7 +191,11 @@ def calcular_ads(cliente: Cliente, ads: dict) -> dict:
                   "estado": o.get("effective_status"), "activo": o.get("effective_status") in ACTIVO,
                   "formato": a.get("formato") or _formato(cr, a.get("ad_name", "")),
                   "titulo": cr.get("title"), "texto": cr.get("body"), "cta": cr.get("call_to_action_type"),
-                  "nuevo": aid not in prev_ads})
+                  "nuevo": aid not in prev_ads,
+                  # Diagnósticos de relevancia de Meta (comparan con anuncios que compiten por el mismo público)
+                  "calidad": _ranking(a.get("quality_ranking")),
+                  "interaccion": _ranking(a.get("engagement_rate_ranking")),
+                  "conversion_rank": _ranking(a.get("conversion_rate_ranking"))})
         anuncios.append(m)
     anuncios.sort(key=lambda x: x["gasto"], reverse=True)
 

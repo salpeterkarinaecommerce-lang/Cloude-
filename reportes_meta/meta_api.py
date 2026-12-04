@@ -103,7 +103,8 @@ class MetaAPI:
 
     def datos_ads(self, cliente: Cliente, p: Periodo) -> dict:
         c = cliente.ad_account_id
-        cols_ad = ["ad_id", "ad_name", "adset_id", "adset_name", "campaign_id", "campaign_name"] + CAMPOS_VIDEO
+        cols_ad = (["ad_id", "ad_name", "adset_id", "adset_name", "campaign_id", "campaign_name",
+                    "quality_ranking", "engagement_rate_ranking", "conversion_rate_ranking"] + CAMPOS_VIDEO)
         cols_cj = ["adset_id", "adset_name", "campaign_id", "campaign_name"]
         tot = self.insights(c, p.desde, p.hasta, extra=CAMPOS_VIDEO)
         tot_prev = self.insights(c, p.prev_desde, p.prev_hasta, extra=CAMPOS_VIDEO)

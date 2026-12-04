@@ -302,6 +302,72 @@ def generar(c: Cliente, p: Periodo, m: dict, extras: list | None = None) -> Plan
                                     monto=a["gasto"], categoria="landing" if "destino" in tipo else "creativo",
                                     **base_ad(a)))
 
+    # ------------------------------------------------------------------ CALIDAD SEGÚN META (rankings)
+    for a in activos:
+        if not (a.get("calidad") or "").startswith("debajo") or a["gasto"] < act["gasto"] * 0.1:
+            continue
+        cuanto = {"debajo_35": "35 %", "debajo_20": "20 %", "debajo_10": "10 %"}.get(a["calidad"], "")
+        porque = [f"Meta ubica la calidad de este anuncio en el {cuanto} inferior frente a los anuncios que compiten por "
+                  "el mismo público. Eso encarece la entrega y suele atraer gente menos interesada."]
+        if a.get("interaccion") == "encima":
+            porque.append("Combinación típica: interacción por encima del promedio + calidad por debajo. El anuncio genera "
+                          "reacciones o mensajes, pero Meta detecta que la experiencia decepciona (promesa exagerada, "
+                          "pedido de interacción, poca información real): llegan consultas que después no compran.")
+        porque.append(f"Se llevó el {fmt.porcentaje(a['gasto'] / act['gasto'], 0)} de la inversión.")
+        plan.agregar(Accion(
+            prioridad="alta" if a["gasto"] >= act["gasto"] * 0.5 else "media",
+            tipo="Mejorar la calidad del creativo", categoria="creativo",
+            que="Hacer una versión nueva de este anuncio que muestre producto real, precio o condiciones, sin frases que exageren o pidan interacción.",
+            porque=porque,
+            como=[_ruta(a["campana"], a["conjunto"]),
+                  f"Duplicá «{a['nombre']}» y en la copia cambiá:",
+                  "• Mostrá el producto y el local de verdad en los primeros segundos (nada de imágenes de stock ni promesas genéricas).",
+                  "• Sumá información que filtre: precio o rango, mínimo de compra, mayorista/minorista, zona de envío.",
+                  "• Sacá frases tipo «escribinos y te contamos», «comentá», «¿te pasó?» si no van seguidas de la oferta concreta.",
+                  "• Menos texto encima de la imagen y buena resolución.",
+                  "Probá la versión nueva contra la original con el mismo presupuesto y comparalas por ventas, no por mensajes."],
+            impacto="Mejor calidad = entrega más barata y conversaciones con más intención de compra.",
+            monto=a["gasto"] * 1.5, **base_ad(a)))
+
+    # ------------------------------------------------------------------ PRUEBA DE CREATIVOS DESBALANCEADA
+    for cj_id in {a["conjunto_id"] for a in anuncios}:
+        del_cj = [a for a in m["anuncios"] if a["conjunto_id"] == cj_id]
+        con_gasto = [a for a in del_cj if a["gasto"] > 0]
+        total_cj = sum(a["gasto"] for a in con_gasto)
+        if len(del_cj) < 3 or not total_cj:
+            continue
+        top = max(con_gasto, key=lambda a: a["gasto"])
+        poco = [a for a in del_cj if a is not top and (a["impresiones"] or 0) < MIN_IMPRESIONES]
+        if top["gasto"] / total_cj >= 0.8 and poco:
+            plan.agregar(Accion(
+                prioridad="media", tipo="Rearmar la prueba de creativos", categoria="estructura", nivel="conjunto",
+                campana=top["campana"], conjunto=top["conjunto"], campana_id=top["campana_id"], conjunto_id=cj_id,
+                que="La prueba no sirvió para comparar: armarla de nuevo con el mismo presupuesto para cada creativo.",
+                porque=[f"«{top['nombre']}» se llevó el {fmt.porcentaje(top['gasto'] / total_cj, 0)} del gasto del conjunto. "
+                        + "; ".join(f"«{x['nombre']}» tuvo {fmt.numero(x['impresiones'] or 0)} impresiones" for x in poco[:3])
+                        + f": con menos de {fmt.numero(MIN_IMPRESIONES)} no hay datos para saber si sirven.",
+                        "Cuando todos los anuncios comparten un conjunto, Meta elige un favorito en 1-2 días y deja a los demás sin "
+                        "presupuesto: eso no prueba que sean peores."],
+                como=["Armá una campaña de prueba con presupuesto por conjunto (sin presupuesto de campaña Advantage+).",
+                      "Un conjunto por creativo, todos con el mismo público y el mismo presupuesto diario "
+                      "(o usá «Prueba A/B» → variable: Creativo).",
+                      "Cada creativo con su mensaje precargado distinto, para saber de cuál vino cada venta.",
+                      "Dejala 7 días sin tocar y decidí cuando cada creativo tenga al menos 1.000 impresiones (idealmente 10-15 del costo por resultado)."],
+                impacto="Una prueba que de verdad compara creativos: se encuentra el ganador sin adivinar.",
+                monto=total_cj * 0.5))
+
+    # ------------------------------------------------------------------ ANUNCIOS SIN ENTREGA
+    for a in m["anuncios"]:
+        if a["activo"] and a["gasto"] == 0 and not a["impresiones"]:
+            plan.agregar(Accion(
+                prioridad="baja", tipo="Anuncio sin entrega", categoria="estructura",
+                que="Revisar por qué este anuncio no se mostró ni una vez.",
+                porque=["Está activo pero no tuvo impresiones en todo el período."],
+                como=[_ruta(a["campana"], a["conjunto"]),
+                      "Mirá la columna «Entrega»: si dice rechazado o en revisión, corregilo según el motivo que indica Meta.",
+                      "Si es casi igual a otro anuncio del mismo conjunto, apagalo: Meta no reparte entre anuncios casi idénticos."],
+                **base_ad(a)))
+
     # Reconocimiento: solo creativos (gancho / CTR)
     if not conv:
         for a in activos:

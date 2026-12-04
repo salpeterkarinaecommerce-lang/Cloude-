@@ -79,6 +79,15 @@ def _desgloses(datos: dict, cliente: Cliente) -> dict:
     return {"ubicacion": ubic, "edad_sexo": edad_sexo}
 
 
+def _sumar_hijos(padre: dict, hijos: list[dict]):
+    """Completa impresiones y clics de una campaña o conjunto sumando sus hijos (si todos los tienen)."""
+    for k in ("impresiones", "clics_link", "clics"):
+        if padre.get(k) is None and hijos and all(h.get(k) is not None for h in hijos if h.get("gasto")):
+            valores = [h[k] for h in hijos if h.get(k) is not None]
+            if valores:
+                padre[k] = sum(valores)
+
+
 def cargar(ruta: Path) -> tuple[Cliente, periodos.Periodo, dict]:
     datos = yaml.safe_load(Path(ruta).read_text(encoding="utf-8"))
     slug = datos.get("cliente")
@@ -92,6 +101,10 @@ def cargar(ruta: Path) -> tuple[Cliente, periodos.Periodo, dict]:
     p = periodos.personalizado(desde, hasta)
 
     campanas, conjuntos, anuncios, objetos = [], [], [], {"campanas": {}, "conjuntos": {}, "anuncios": {}}
+    for c in datos.get("campanas") or []:
+        for cj in c.get("conjuntos") or []:
+            _sumar_hijos(cj, cj.get("anuncios") or [])
+        _sumar_hijos(c, c.get("conjuntos") or [])
     for i, c in enumerate(datos.get("campanas") or []):
         cid = f"m{i}"
         fc = _raw(c, cliente)
@@ -121,7 +134,9 @@ def cargar(ruta: Path) -> tuple[Cliente, periodos.Periodo, dict]:
                 aid = f"{sid}-{k}"
                 fa = _raw(a, cliente)
                 fa.update({"ad_id": aid, "ad_name": a["nombre"], "adset_id": sid, "adset_name": cj["nombre"],
-                           "campaign_id": cid, "campaign_name": c["nombre"], "formato": a.get("formato")})
+                           "campaign_id": cid, "campaign_name": c["nombre"], "formato": a.get("formato"),
+                           "quality_ranking": a.get("calidad"), "engagement_rate_ranking": a.get("interaccion"),
+                           "conversion_rate_ranking": a.get("conversion")})
                 anuncios.append(fa)
                 objetos["anuncios"][aid] = {"id": aid, "effective_status": a.get("estado", "ACTIVE"),
                                             "creative": {"body": a.get("texto"), "call_to_action_type": a.get("cta")}}

@@ -50,6 +50,8 @@
   .top-acc a:hover { border-color: #4f46e5; }
   .vacio { color: var(--texto-3); padding: 20px 0; }
   .aviso-manual { background: #fff7e6; border: 1px solid #f5d9a8; }
+  .rankings { white-space: nowrap; } .rk { display: inline-block; width: 22px; text-align: center; font-size: 12px; color: var(--texto-3); }
+  .rk-encima { color: var(--bueno); } .rk-promed { color: var(--texto-2); } .rk-debajo { color: var(--malo); }
   .kpi-ventas { border-color: #c7d2fe; background: #f5f7ff; }
   .menu-movil { display: none; }
   @media (max-width: 860px) {
@@ -218,11 +220,12 @@
         <td class="nota">{{ {"SUCCESS": "Completo", "LEARNING": "En aprendizaje", "FAIL": "Limitado"}.get(x.aprendizaje, "—") }}</td></tr>{% endfor %}
     </table></div></div>
     <div class="tarjeta"><h2>Anuncios</h2><div class="tabla-scroll"><table>
-      <tr><th>Anuncio</th><th>Formato</th><th class="n">Inversión</th><th class="n">Result.</th><th class="n">CPA</th><th class="n">CTR</th><th class="n">Gancho 3 s</th><th class="n">Frec.</th><th>Cambio sugerido</th></tr>
+      <tr><th>Anuncio</th><th>Formato</th><th class="n">Inversión</th><th class="n">Result.</th><th class="n">CPA</th><th class="n">CTR</th><th class="n">Gancho 3 s</th><th class="n">Frec.</th><th>Calidad · Interacción · Conversión</th><th>Cambio sugerido</th></tr>
       {% for x in r.m.ads.anuncios %}{% set acc = senales.get(x.conjunto ~ x.nombre) %}
       <tr><td>{{ x.nombre }}<div class="nota">{{ x.conjunto }}</div></td><td class="nota">{{ x.formato }}</td>
         <td class="n">{{ x.gasto|moneda(mon) }}</td><td class="n">{{ x.resultados|num }}</td><td class="n">{{ x.cpa|moneda(mon) }}</td>
         <td class="n">{{ x.ctr|pct(2) }}</td><td class="n">{{ x.hook_rate|pct(0) if x.hook_rate else "—" }}</td><td class="n">{{ x.frecuencia|num(1) }}</td>
+        <td class="rankings">{% for rk in [x.calidad, x.interaccion, x.conversion_rank] %}<span class="rk rk-{{ (rk or 'nd')[:6] }}" title="{{ ranking_texto.get(rk, 'Sin datos') }}">{{ {"encima": "▲", "promed": "●", "debajo": "▼"}.get((rk or "")[:6], "–") }}</span>{% endfor %}</td>
         <td>{% if acc %}<a href="#{{ c.slug }}--plan"><span class="chip p-{{ acc.prioridad }}">{{ acc.tipo }}</span></a>{% endif %}</td></tr>
       {% endfor %}
     </table></div></div>
