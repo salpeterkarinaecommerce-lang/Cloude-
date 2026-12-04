@@ -708,7 +708,7 @@ def generar(c: Cliente, p: Periodo, m: dict, extras: list | None = None) -> Plan
     if obj in ("mensajes", "leads") and act["resultados"] and act["cpa"]:
         nombres = [cj["nombre"] for cj in con_resultados][:3]
         if obj == "mensajes":
-            ejemplos = ["«Hola! Vi la promo 👋»", "«Hola! Quiero más info 🛍️»", "«Hola! Quiero ver catálogo 📦»"]
+            ejemplos = ["«Hola! Quiero más info 😊»", "«Hola! Vi la publicidad y quiero más info»", "«Hola! Me pasás precios?»"]
             paso = ("En cada conjunto, editá los anuncios → «Plantilla de mensaje» / pregunta precargada: usá un texto "
                     "distinto por conjunto" + (": " + ", ".join(f"«{n}» → {e}" for n, e in zip(nombres, ejemplos)) if nombres else "") + ".")
         else:
