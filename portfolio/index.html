@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kari Salpeter · Community Manager &amp; Creadora de Contenido</title>
+<meta name="description" content="Community manager, media manager y creadora de contenido. Gestión de redes, Meta Ads, edición audiovisual e identidad de marca.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#000;
+    --ink:#0b0b0b;
+    --pink:#ff0f9b;
+    --green:#6dff2e;
+    --paper:#ecebe8;
+    --white:#fff;
+    --display:"Krona One", "Arial Black", sans-serif;
+    --body:"Montserrat", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--black);color:var(--white);font-family:var(--body);line-height:1.6;overflow-x:hidden}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1120px,90vw);margin-inline:auto}
+
+  /* ---------- tipografía de marca ---------- */
+  .display{font-family:var(--display);text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
+  .outline{color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.55)}
+  .outline-pink{color:transparent;-webkit-text-stroke:1.5px var(--pink)}
+  .tag{display:inline-block;background:var(--pink);color:var(--black);font-family:var(--display);text-transform:uppercase;
+       padding:.55em 1.1em;font-size:clamp(1.1rem,2.6vw,1.9rem);line-height:1.1}
+  .kicker{font-family:var(--display);text-transform:uppercase;font-size:clamp(1rem,2.2vw,1.6rem);white-space:nowrap}
+
+  /* ---------- header + menú hamburguesa ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .3s;display:flex;align-items:center;justify-content:space-between;
+         padding:18px 5vw;background:linear-gradient(#000 40%,transparent)}
+  .burger{width:46px;height:46px;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:8px;z-index:60}
+  .burger span{display:block;height:3px;background:var(--white);transition:transform .35s,opacity .25s,background .25s}
+  .burger span:nth-child(2){width:70%}
+  .burger:hover span{background:var(--pink)}
+  body.menu-open header{background:transparent}
+  body.menu-open .logo,body.menu-open .header-cta{opacity:0;pointer-events:none}
+  body.menu-open .burger span{background:var(--black)}
+  body.menu-open .burger span:nth-child(1){transform:translateY(10px) rotate(45deg)}
+  body.menu-open .burger span:nth-child(2){opacity:0}
+  body.menu-open .burger span:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
+  .logo{font-family:var(--display);font-size:.95rem;text-decoration:none;letter-spacing:.04em}
+  .logo b{color:var(--pink);font-weight:400}
+  .header-cta{font-family:var(--display);font-size:.75rem;text-transform:uppercase;text-decoration:none;background:var(--pink);color:var(--black);padding:.8em 1.2em;transition:background .2s}
+  .header-cta:hover{background:var(--green)}
+
+  nav.menu{position:fixed;inset:0;z-index:55;background:var(--pink);color:var(--black);
+           clip-path:circle(0% at 40px 40px);transition:clip-path .6s cubic-bezier(.7,0,.2,1);
+           display:flex;align-items:center;justify-content:center;padding:100px 6vw 40px}
+  body.menu-open nav.menu{clip-path:circle(150% at 40px 40px)}
+  .menu-box{width:min(900px,100%);background:#111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+            color:var(--white);padding:clamp(28px,5vw,60px);clip-path:var(--torn)}
+  .menu-title{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.3rem,3vw,2.2rem);margin-bottom:28px;color:var(--pink)}
+  .menu ol{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:22px 40px}
+  .menu li a{display:flex;align-items:center;gap:18px;text-decoration:none;font-size:clamp(1rem,2vw,1.25rem);letter-spacing:.08em}
+  .menu li a .n{font-family:var(--display);font-size:clamp(2.2rem,5vw,3.6rem);line-height:1;width:1.1em;transition:color .2s}
+  .menu li a .t{text-decoration:underline;text-underline-offset:6px}
+  .menu li a:hover .n{color:var(--pink)}
+  .menu li a:hover .t{color:var(--green)}
+  @media (max-width:640px){.menu ol{grid-template-columns:1fr}.header-cta{display:none}}
+
+  /* ---------- papel rasgado ---------- */
+  :root{--torn:polygon(0 3%,6% 0,14% 2%,22% 0,31% 3%,40% 1%,52% 3%,61% 0,70% 2%,80% 0,88% 3%,95% 1%,100% 3%,99% 30%,100% 60%,98% 97%,90% 100%,79% 98%,68% 100%,58% 97%,46% 100%,35% 98%,24% 100%,13% 97%,4% 100%,0 97%,1% 60%,0 30%)}
+  .tear{height:70px;background:var(--paper);
+        background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);background-size:18px 18px;
+        clip-path:polygon(0 40%,4% 30%,8% 45%,12% 25%,17% 38%,21% 20%,26% 35%,31% 28%,36% 42%,41% 22%,46% 34%,51% 18%,56% 36%,61% 26%,66% 40%,71% 24%,76% 37%,81% 21%,86% 39%,91% 27%,96% 41%,100% 30%,100% 100%,0 100%)}
+  .tear.flip{transform:scaleY(-1)}
+
+  /* ---------- fondos decorativos ---------- */
+  .gridwave{position:absolute;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);
+    background-size:16px 16px;transform:perspective(500px) rotateX(55deg) rotateZ(-20deg);
+    -webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent);mask-image:radial-gradient(closest-side,#000 40%,transparent)}
+  .burst{position:absolute;pointer-events:none}
+
+  section{position:relative;padding:120px 0}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:140px 0 0;overflow:hidden}
+  .hero .gridwave{width:520px;height:520px;left:50%;top:18%;translate:-50% 0}
+  .hero-inner{position:relative;text-align:center}
+  .hero .echo{font-size:clamp(2.4rem,8vw,6.5rem);position:absolute;left:-6%;top:-.2em;white-space:nowrap}
+  .hero h1{font-size:clamp(2.4rem,8vw,6.5rem);position:relative}
+  .hero h1 .p{color:var(--pink);display:block}
+  .hero .echo2{font-size:clamp(2.4rem,8vw,6.5rem);display:block;margin-top:-.55em;margin-left:22%;white-space:nowrap}
+  .hero .by{display:inline-block;margin-top:24px;background:var(--pink);color:var(--black);font-family:var(--display);text-transform:uppercase;
+            padding:.6em 1.4em;font-size:clamp(.9rem,2vw,1.3rem);clip-path:var(--torn)}
+  .hero .lead{max-width:640px;margin:30px auto 0;font-size:clamp(1rem,1.6vw,1.15rem);color:#ddd}
+  .hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:34px 0 70px}
+  .btn{font-family:var(--display);text-transform:uppercase;font-size:.8rem;text-decoration:none;padding:1.1em 1.6em;border:2px solid var(--white);transition:all .2s;display:inline-block}
+  .btn.solid{background:var(--pink);border-color:var(--pink);color:var(--black)}
+  .btn:hover{background:var(--green);border-color:var(--green);color:var(--black)}
+
+  /* marquee */
+  .marquee{background:var(--pink);color:var(--black);overflow:hidden;white-space:nowrap;padding:14px 0;transform:rotate(-1.5deg);margin:-10px -2vw 0;position:relative;z-index:2}
+  .marquee div{display:inline-block;animation:scroll 28s linear infinite;font-family:var(--display);text-transform:uppercase;font-size:1rem}
+  .marquee span{margin:0 22px}
+  .marquee i{color:var(--white);font-style:normal}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- 1 · POR QUÉ YO ---------- */
+  .section-head{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+  .section-head .num{font-family:var(--display);font-size:clamp(2.6rem,6vw,4.5rem);line-height:1}
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
+  .about-grid p{font-size:clamp(1.05rem,1.7vw,1.25rem);margin-bottom:22px}
+  .about-grid p strong{color:var(--pink)}
+  .photo{position:relative;justify-self:center;width:min(340px,80vw)}
+  .photo .frame{background:var(--white);padding:12px;clip-path:var(--torn);transform:rotate(3deg)}
+  .photo .frame .pic{position:relative;aspect-ratio:4/5;background:linear-gradient(135deg,#2a2a2a,#111);display:grid;place-items:center;overflow:hidden}
+  .photo .frame .pic img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
+  .photo .frame .pic .fallback{font-family:var(--display);font-size:5rem;color:var(--pink)}
+  .photo .globe{position:absolute;right:-60px;bottom:-60px;width:180px;z-index:-1}
+  .quote{position:relative;background:var(--white);color:var(--black);padding:30px 34px;clip-path:var(--torn);font-size:1.05rem;margin-top:30px;max-width:520px;font-weight:500}
+  .bg-word{position:absolute;right:-2vw;top:70px;font-size:clamp(2rem,6vw,4.5rem);pointer-events:none;white-space:nowrap}
+
+  /* ---------- 2 · QUÉ OFREZCO ---------- */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .service{border:1.5px solid #2a2a2a;padding:34px 28px;position:relative;transition:border-color .25s,transform .25s;background:#070707}
+  .service:hover{border-color:var(--pink);transform:translateY(-6px)}
+  .service .ic{width:46px;height:46px;border-radius:50%;border:2px solid var(--green);display:grid;place-items:center;color:var(--green);margin-bottom:22px}
+  .service h3{font-family:var(--display);text-transform:uppercase;font-size:1rem;line-height:1.35;margin-bottom:12px}
+  .service p{color:#bbb;font-size:.95rem}
+  .service .idx{position:absolute;top:20px;right:24px;font-family:var(--display);color:#333;font-size:.85rem}
+  .offer-cta{margin-top:50px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--pink);color:var(--black);padding:34px 40px;clip-path:var(--torn)}
+  .offer-cta h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.1rem,2.4vw,1.6rem);line-height:1.25}
+  .offer-cta .btn{border-color:var(--black);color:var(--black)}
+  .offer-cta .btn:hover{background:var(--black);color:var(--white)}
+  @media (max-width:900px){.services{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.services{grid-template-columns:1fr}}
+
+  /* ---------- 3 · HABILIDADES ---------- */
+  .skills-wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .note{position:relative;background:var(--paper);color:#111;padding:40px 44px;clip-path:var(--torn);
+        background-image:repeating-linear-gradient(transparent 0 33px,rgba(0,90,200,.18) 33px 34px)}
+  .note-shadow{position:relative}
+  .note-shadow::before{content:"";position:absolute;inset:18px -18px -18px 18px;background:var(--pink);clip-path:var(--torn)}
+  .note ul{list-style:none;columns:1;font-size:1.15rem;font-weight:500;line-height:34px}
+  .note li::before{content:"•";margin-right:12px;color:var(--pink);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:12px}
+  .chip{border:1.5px solid var(--white);border-radius:999px;padding:.6em 1.2em;font-weight:600;font-size:.95rem;transition:all .2s}
+  .chip:hover{background:var(--green);border-color:var(--green);color:var(--black)}
+  .chip.pk{border-color:var(--pink);color:var(--pink)}
+  .skills-wrap h3{font-family:var(--display);text-transform:uppercase;font-size:1.1rem;margin-bottom:20px;color:var(--green)}
+  .skills-wrap .tools{margin-top:36px}
+
+  /* ---------- 4 · EXPERIENCIA ---------- */
+  .exp-title{position:relative;margin-bottom:60px}
+  .exp-title .a{font-size:clamp(2.2rem,7vw,5.5rem)}
+  .exp-title .b{font-size:clamp(2.2rem,7vw,5.5rem);color:var(--pink);margin-top:-.62em;margin-left:.3em}
+  .timeline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;padding-top:40px}
+  .timeline::before{content:"";position:absolute;left:0;right:0;top:18px;height:2px;background:var(--pink)}
+  .timeline::after{content:"";position:absolute;right:-6px;top:11px;border:8px solid transparent;border-left:12px solid var(--pink)}
+  .tl{position:relative;background:var(--white);color:#111;padding:44px 18px 22px;clip-path:var(--torn);font-size:.88rem}
+  .tl .yr{position:absolute;top:10px;left:10px;right:10px;background:var(--pink);color:var(--white);font-family:var(--display);text-align:center;font-size:1rem;padding:4px}
+  .tl h4{font-weight:700;text-transform:uppercase;font-size:.82rem;margin:8px 0 6px}
+  .tl .at{color:var(--pink);font-weight:700;margin-top:8px;display:block}
+  .tl.now{outline:none}
+  .tl.now .yr{background:var(--black);color:var(--green)}
+  .dot{position:absolute;top:12px;width:14px;height:14px;border-radius:50%;border:2px solid var(--pink);background:var(--black)}
+  @media (max-width:900px){
+    .timeline{grid-template-columns:1fr;padding-top:0;padding-left:34px}
+    .timeline::before{left:8px;right:auto;top:0;bottom:0;width:2px;height:auto}
+    .timeline::after{display:none}
+  }
+
+  /* ---------- 5 · CONTENIDO / PROYECTOS ---------- */
+  .band{background:var(--pink);color:var(--black);text-align:center;padding:26px 0;font-family:var(--display);text-transform:uppercase;font-size:clamp(1.2rem,3vw,2rem);margin:30px 0 70px}
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+  .project{border:1.5px solid #222;background:#060606;display:flex;flex-direction:column;transition:border-color .25s}
+  .project:hover{border-color:var(--green)}
+  .project .cover{aspect-ratio:16/8;position:relative;overflow:hidden;display:grid;place-items:center;
+                  background:radial-gradient(circle at 30% 30%,rgba(255,15,155,.35),transparent 60%),#111}
+  .project .cover .mock{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:52%;transform:rotate(-6deg)}
+  .project .cover .mock i{aspect-ratio:1;background:linear-gradient(135deg,#333,#1a1a1a);display:block}
+  .project .cover .mock i:nth-child(3n+1){background:linear-gradient(135deg,var(--pink),#7a004a)}
+  .project .cover .mock i:nth-child(4){background:linear-gradient(135deg,var(--green),#1f6b00)}
+  .project .cover .lbl{position:absolute;left:16px;top:16px;background:var(--black);color:var(--green);font-family:var(--display);font-size:.7rem;text-transform:uppercase;padding:6px 10px}
+  .project .body{padding:26px 28px 30px}
+  .project .role{font-family:var(--display);text-transform:uppercase;font-size:1rem;margin-bottom:4px}
+  .project .handle{color:var(--pink);font-weight:700;margin-bottom:12px;display:inline-block;text-decoration:none}
+  .project .handle:hover{text-decoration:underline}
+  .project p{color:#bbb;font-size:.95rem}
+  .project .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .project .tags span{font-size:.75rem;font-weight:600;border:1px solid #444;padding:.3em .8em;border-radius:999px;color:#ddd}
+  .project.wide{grid-column:1/-1;flex-direction:row}
+  .project.wide .cover{aspect-ratio:auto;flex:0 0 42%}
+  @media (max-width:800px){.projects{grid-template-columns:1fr}.project.wide{flex-direction:column}.project.wide .cover{aspect-ratio:16/8}}
+
+  /* ---------- 6 · CONTACTO ---------- */
+  .contact{text-align:center;overflow:hidden;padding-bottom:80px}
+  .contact .big{font-size:clamp(2.2rem,8vw,6rem)}
+  .contact .big .p{color:var(--pink)}
+  .contact .sub{font-size:clamp(1rem,2.6vw,1.6rem);margin-top:-.35em}
+  .contact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:60px auto 0;max-width:960px}
+  .ccard{display:block;text-decoration:none;background:var(--white);color:var(--black);padding:28px 20px;clip-path:var(--torn);transition:transform .2s,background .2s}
+  .ccard:hover{transform:translateY(-6px) rotate(-1deg);background:var(--green)}
+  .ccard .k{font-family:var(--display);text-transform:uppercase;font-size:.8rem;color:var(--pink);margin-bottom:8px}
+  .ccard:hover .k{color:var(--black)}
+  .ccard .v{font-weight:700;word-break:break-word}
+  .contact .loc{margin-top:34px;color:#999;font-size:.9rem}
+  @media (max-width:760px){.contact-cards{grid-template-columns:1fr}}
+
+  footer{border-top:1px solid #222;padding:26px 0;color:#777;font-size:.85rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:40;width:60px;height:60px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 8px 24px rgba(109,255,46,.35);transition:transform .2s}
+  .wa-float:hover{transform:scale(1.08)}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:900px){.about-grid,.skills-wrap{grid-template-columns:1fr}.bg-word{display:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <a href="#inicio" class="logo">KARI<b>.</b>SALPETER</a>
+  <a href="https://wa.link/x8endo" target="_blank" rel="noopener" class="header-cta">Trabajemos juntos</a>
+</header>
+
+<nav class="menu" id="menu" aria-label="Índice">
+  <div class="menu-box">
+    <div class="menu-title">Introduction</div>
+    <ol>
+      <li><a href="#por-que-yo"><span class="n">1</span><span class="t">¿Por qué yo?</span></a></li>
+      <li><a href="#que-ofrezco"><span class="n">2</span><span class="t">¿Qué ofrezco?</span></a></li>
+      <li><a href="#habilidades"><span class="n">3</span><span class="t">Habilidades</span></a></li>
+      <li><a href="#experiencia"><span class="n">4</span><span class="t">Experiencia</span></a></li>
+      <li><a href="#contenido"><span class="n">5</span><span class="t">Contenido</span></a></li>
+      <li><a href="#contacto"><span class="n">6</span><span class="t">Contacto</span></a></li>
+    </ol>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="gridwave"></div>
+  <svg class="burst" style="right:4vw;bottom:120px;width:170px" viewBox="0 0 100 100" aria-hidden="true">
+    <g stroke="#6dff2e" stroke-width="1.4">
+      <line x1="50" y1="50" x2="100" y2="50"/><line x1="50" y1="50" x2="97" y2="33"/><line x1="50" y1="50" x2="93" y2="20"/><line x1="50" y1="50" x2="85" y2="9"/><line x1="50" y1="50" x2="74" y2="2"/><line x1="50" y1="50" x2="60" y2="0"/><line x1="50" y1="50" x2="45" y2="0"/><line x1="50" y1="50" x2="30" y2="4"/><line x1="50" y1="50" x2="16" y2="13"/><line x1="50" y1="50" x2="6" y2="26"/><line x1="50" y1="50" x2="0" y2="42"/><line x1="50" y1="50" x2="1" y2="58"/><line x1="50" y1="50" x2="7" y2="75"/><line x1="50" y1="50" x2="18" y2="89"/><line x1="50" y1="50" x2="33" y2="97"/><line x1="50" y1="50" x2="50" y2="100"/><line x1="50" y1="50" x2="68" y2="97"/><line x1="50" y1="50" x2="83" y2="88"/><line x1="50" y1="50" x2="94" y2="74"/>
+    </g>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="display outline echo" aria-hidden="true">Creative</div>
+    <h1 class="display">Creative<span class="p">Portfolio</span></h1>
+    <span class="display outline-pink echo2" aria-hidden="true">Portfolio</span>
+    <div><span class="by">By: Karina Salpeter</span></div>
+    <p class="lead">Community manager y creadora de contenido. Hago que tu marca se vea, se escuche y <strong style="color:var(--pink)">conecte</strong> en redes sociales.</p>
+    <div class="ctas">
+      <a class="btn solid" href="#que-ofrezco">Ver servicios</a>
+      <a class="btn" href="#contenido">Ver proyectos</a>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div>
+    <span>Community manager</span><i>✦</i><span>Meta Ads</span><i>✦</i><span>Edición audiovisual</span><i>✦</i><span>Tendencias</span><i>✦</i><span>Identidad de marca</span><i>✦</i><span>Contenido original</span><i>✦</i>
+    <span>Community manager</span><i>✦</i><span>Meta Ads</span><i>✦</i><span>Edición audiovisual</span><i>✦</i><span>Tendencias</span><i>✦</i><span>Identidad de marca</span><i>✦</i><span>Contenido original</span><i>✦</i>
+  </div></div>
+  <div class="tear"></div>
+</section>
+
+<!-- ============ 1 · POR QUÉ YO ============ -->
+<section id="por-que-yo" style="overflow:hidden">
+  <div class="display outline bg-word" aria-hidden="true">About me</div>
+  <div class="wrap">
+    <div class="section-head rv"><span class="num">1</span><h2 class="tag">¿Por qué yo?</h2></div>
+    <div class="about-grid">
+      <div class="rv">
+        <p>Hola, soy <strong>Kari</strong>, tengo 22 años y soy apasionada de las redes sociales. Estoy en constante capacitación, adquiriendo nuevos conocimientos y siempre al tanto de las últimas tendencias.</p>
+        <p>Me considero una persona proactiva, organizada, creativa y responsable; perfeccionista y ambiciosa, con capacidad de adaptación y para desarrollar buenas relaciones interpersonales. Siempre dispuesta a dar el 100% en cualquier labor.</p>
+        <div class="quote">“Creo que las redes sociales son uno de los pilares fundamentales de una marca, por lo que cuando un cliente me pide impulsar su marca por estos medios, me pone muy contenta.”</div>
+      </div>
+      <div class="photo rv">
+        <div class="frame"><div class="pic">
+          <img src="img/kari.jpg" alt="Foto de Kari Salpeter" onerror="this.remove()">
+          <span class="fallback">K</span>
+        </div></div>
+        <svg class="globe" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#6dff2e" stroke-width="1">
+          <circle cx="50" cy="50" r="48"/><ellipse cx="50" cy="50" rx="20" ry="48"/><ellipse cx="50" cy="50" rx="36" ry="48"/><line x1="50" y1="2" x2="50" y2="98"/>
+          <line x1="2" y1="50" x2="98" y2="50"/><path d="M8 28h84M8 72h84M18 14h64M18 86h64"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 · QUÉ OFREZCO ============ -->
+<section id="que-ofrezco">
+  <div class="wrap">
+    <div class="section-head rv"><span class="num">2</span><h2 class="tag">¿Qué ofrezco?</h2></div>
+    <div class="services">
+      <article class="service rv"><span class="idx">01</span><div class="ic">✓</div><h3>Creación de contenido original</h3><p>Ideas propias pensadas para tu marca y tu audiencia: reels, carruseles, historias y TikToks que se destacan.</p></article>
+      <article class="service rv"><span class="idx">02</span><div class="ic">✓</div><h3>Contenido planificado y editado</h3><p>Calendario mensual con objetivos claros. Todo listo, editado y programado para que vos no te preocupes.</p></article>
+      <article class="service rv"><span class="idx">03</span><div class="ic">✓</div><h3>Edición audiovisual</h3><p>Videos con hooks atractivos, ritmo y subtítulos. Spots publicitarios y piezas para redes.</p></article>
+      <article class="service rv"><span class="idx">04</span><div class="ic">✓</div><h3>Publicidad en Meta Ads</h3><p>Campañas en Instagram y Facebook orientadas a resultados: alcance, mensajes, leads y ventas.</p></article>
+      <article class="service rv"><span class="idx">05</span><div class="ic">✓</div><h3>Tendencias y audios virales</h3><p>Seguimiento constante de lo que está pasando en redes para subirte a la ola en el momento justo.</p></article>
+      <article class="service rv"><span class="idx">06</span><div class="ic">✓</div><h3>Identidad de marca</h3><p>Un feed coherente, con estética y tono propios, que haga que te reconozcan al primer vistazo.</p></article>
+    </div>
+    <div class="offer-cta rv">
+      <h3>¿Querés que tu marca<br>crezca en redes?</h3>
+      <a class="btn" href="https://wa.link/x8endo" target="_blank" rel="noopener">Pedí tu presupuesto</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · HABILIDADES ============ -->
+<section id="habilidades" style="overflow:hidden">
+  <div class="display outline bg-word" aria-hidden="true" style="top:auto;bottom:40px">Personal skills</div>
+  <div class="wrap">
+    <div class="section-head rv"><span class="num">3</span><h2 class="tag">Habilidades</h2></div>
+    <div class="skills-wrap">
+      <div class="note-shadow rv">
+        <div class="note"><ul>
+          <li>Trabajo en equipo</li><li>Comunicación efectiva</li><li>Respuestas creativas</li><li>Organización y planificación</li>
+          <li>Gestión del tiempo</li><li>SEO</li><li>Análisis de datos</li><li>IA</li>
+        </ul></div>
+      </div>
+      <div class="rv">
+        <h3>Lo que aplico en cada proyecto</h3>
+        <div class="chips">
+          <span class="chip pk">Estrategia de contenido</span><span class="chip">Copywriting persuasivo</span><span class="chip">Gestión de comunidad</span>
+          <span class="chip pk">Análisis de métricas</span><span class="chip">Campañas en Meta</span><span class="chip">Generación de leads</span>
+          <span class="chip pk">Hooks y tendencias</span><span class="chip">Filmmaking</span>
+        </div>
+        <div class="tools">
+          <h3>Plataformas</h3>
+          <div class="chips"><span class="chip">Instagram</span><span class="chip">TikTok</span><span class="chip">Facebook</span><span class="chip">Meta Business Suite</span><span class="chip">Canva</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · EXPERIENCIA ============ -->
+<section id="experiencia" style="overflow:hidden">
+  <div class="wrap">
+    <div class="section-head rv" style="margin-bottom:10px"><span class="num">4</span></div>
+    <div class="exp-title rv">
+      <div class="display a">Experiencia</div>
+      <h2 class="display b">Experiencia</h2>
+      <div class="display outline" style="font-size:clamp(1rem,2.4vw,1.8rem);white-space:nowrap" aria-hidden="true">Work experiences</div>
+    </div>
+    <div class="timeline">
+      <article class="tl rv"><span class="yr">2020</span><h4>Setting</h4>Para una marca de indumentaria, buscando leads.</article>
+      <article class="tl rv"><span class="yr">2021–22</span><h4>Voluntariado de educación informal</h4>Tnúa Noar Etz Jaim: un grupo de jóvenes impulsando el sionismo judío adaptado para niños y adolescentes.</article>
+      <article class="tl rv"><span class="yr">2023</span><h4>CM TikTok</h4>Administré la cuenta de TikTok y creé contenido para un proveedor de entretenimiento para eventos.<span class="at">@estudio.el.tabano</span></article>
+      <article class="tl rv"><span class="yr">2024</span><h4>Media manager en Instagram</h4>Administración, planificación y creación de contenido estratégico basado en objetivos y necesidades de la cuenta para distintas marcas y emprendimientos.</article>
+      <article class="tl now rv"><span class="yr">2026</span><h4>Community manager</h4>Gestión integral de redes sociales. Desarrollo y ejecuto planes de contenido alineados a los objetivos del negocio, fortaleciendo identidad de marca, engagement y conversión.<span class="at">@primerprecio</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · CONTENIDO ============ -->
+<section id="contenido" style="padding-top:60px">
+  <div class="tear flip"></div>
+  <div class="wrap" style="margin-top:70px">
+    <div class="section-head rv" style="margin-bottom:0"><span class="num">5</span><span class="display outline kicker" aria-hidden="true">Project portfolio</span></div>
+  </div>
+  <h2 class="band rv">Proyectos</h2>
+  <div class="wrap">
+    <div class="projects">
+      <article class="project wide rv">
+        <div class="cover"><span class="lbl">Actual</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="body">
+          <div class="role">Community manager</div>
+          <a class="handle" href="https://www.instagram.com/primerprecio/" target="_blank" rel="noopener">@primerprecio</a>
+          <p>Responsable de la planificación, creación y publicación de contenido, gestión de la comunidad, redacción de copys persuasivos, análisis de métricas y optimización continua de estrategias digitales, y creación de campañas publicitarias en Meta. Trabajo con una mirada orientada a resultados, combinando creatividad, análisis y comunicación efectiva para generar vínculos reales con la audiencia.</p>
+          <div class="tags"><span>Estrategia</span><span>Meta Ads</span><span>Copywriting</span><span>Métricas</span></div>
+        </div>
+      </article>
+      <article class="project rv">
+        <div class="cover"><span class="lbl">Proyecto 01</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="body">
+          <div class="role">TikTok manager</div>
+          <span class="handle">Rocha</span>
+          <p>La cuenta quería darse a conocer en TikTok y aumentar el número de seguidores en Instagram. Realizamos muchos videos con hooks atractivos y en tendencia para potenciar los resultados.</p>
+          <div class="tags"><span>TikTok</span><span>Tendencias</span><span>Crecimiento</span></div>
+        </div>
+      </article>
+      <article class="project rv">
+        <div class="cover"><span class="lbl">Proyecto 02</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="body">
+          <div class="role">Media manager</div>
+          <a class="handle" href="https://www.instagram.com/edithrosatoeventos/" target="_blank" rel="noopener">@edithrosatoeventos</a>
+          <p>Administro la cuenta de una organizadora de eventos cuyo objetivo es tener más alcance y reconocimiento.</p>
+          <div class="tags"><span>Instagram</span><span>Alcance</span><span>Eventos</span></div>
+        </div>
+      </article>
+      <article class="project rv">
+        <div class="cover"><span class="lbl">Proyecto 03</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="body">
+          <div class="role">Media manager</div>
+          <a class="handle" href="https://www.instagram.com/babypandaok/" target="_blank" rel="noopener">@babypandaok</a>
+          <p>Marca de indumentaria para bebés. Administré Instagram y Facebook, creé contenido y mantuve el feed actualizado aplicando diversas estrategias y tendencias.</p>
+          <div class="tags"><span>Instagram</span><span>Facebook</span><span>Feed</span></div>
+        </div>
+      </article>
+      <article class="project rv">
+        <div class="cover"><span class="lbl">Proyecto 04</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="body">
+          <div class="role">Media manager</div>
+          <a class="handle" href="https://www.instagram.com/tocardesdeceroguitarra.tdcg/" target="_blank" rel="noopener">@tocardesdeceroguitarra.tdcg</a>
+          <p>Contenido para un guitarrista que vende cancioneros. El objetivo era fortalecer la parte orgánica y la estrategia se basó en crear una comunidad.</p>
+          <div class="tags"><span>Orgánico</span><span>Comunidad</span></div>
+        </div>
+      </article>
+      <article class="project rv">
+        <div class="cover"><span class="lbl">Editora</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="body">
+          <div class="role">Spot publicitario</div>
+          <span class="handle">Distribuidora · almacén</span>
+          <p>Publicidades audiovisuales para una distribuidora de almacén: guion, edición y piezas listas para pautar.</p>
+          <div class="tags"><span>Edición</span><span>Publicidad</span></div>
+        </div>
+      </article>
+      <article class="project rv">
+        <div class="cover"><span class="lbl">Otros trabajos</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="body">
+          <div class="role">Filmmaker + ediciones</div>
+          <span class="handle">Producción audiovisual</span>
+          <p>Grabación y edición de contenido para marcas y eventos, pensado para redes: dinámico, en tendencia y con identidad.</p>
+          <div class="tags"><span>Filmmaking</span><span>Edición</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 · CONTACTO ============ -->
+<section id="contacto" class="contact">
+  <div class="wrap">
+    <div class="section-head rv" style="justify-content:center"><span class="num">6</span><h2 class="tag">Contacto</h2></div>
+    <div class="rv">
+      <div class="display outline sub" aria-hidden="true">Let’s work together</div>
+      <div class="display big">Trabajemos <span class="p">juntos</span></div>
+    </div>
+    <div class="contact-cards">
+      <a class="ccard rv" href="https://wa.link/x8endo" target="_blank" rel="noopener"><div class="k">WhatsApp</div><div class="v">11 6030-4965</div></a>
+      <a class="ccard rv" href="mailto:salpeterkarina@gmail.com"><div class="k">Email</div><div class="v">salpeterkarina@gmail.com</div></a>
+      <a class="ccard rv" href="https://www.linkedin.com/in/kari-salpeter" target="_blank" rel="noopener"><div class="k">LinkedIn</div><div class="v">/in/kari-salpeter</div></a>
+    </div>
+    <p class="loc rv">📍 Caballito, Buenos Aires · Trabajo de forma remota</p>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Karina Salpeter · Community Manager</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+
+<a class="wa-float" href="https://wa.link/x8endo" target="_blank" rel="noopener" aria-label="Escribime por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#000"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+  const body=document.body, burger=document.querySelector('.burger');
+  const toggle=(open)=>{body.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open);burger.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú')};
+  burger.addEventListener('click',()=>toggle(!body.classList.contains('menu-open')));
+  document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>toggle(false)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
