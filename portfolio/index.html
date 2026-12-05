@@ -178,11 +178,11 @@
   .project:hover{border-color:var(--green)}
   .project .cover{aspect-ratio:16/8;position:relative;overflow:hidden;display:grid;place-items:center;
                   background:radial-gradient(circle at 30% 30%,rgba(255,15,155,.35),transparent 60%),#111}
-  .project .cover .mock{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:52%;transform:rotate(-6deg)}
+  .project .cover .mock{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(52%,190px);transform:rotate(-6deg)}
   .project .cover .mock i{aspect-ratio:1;background:linear-gradient(135deg,#333,#1a1a1a);display:block}
   .project .cover .mock i:nth-child(3n+1){background:linear-gradient(135deg,var(--pink),#7a004a)}
   .project .cover .mock i:nth-child(4){background:linear-gradient(135deg,var(--green),#1f6b00)}
-  .project .cover .lbl{position:absolute;left:16px;top:16px;background:var(--black);color:var(--green);font-family:var(--display);font-size:.7rem;text-transform:uppercase;padding:6px 10px}
+  .project .cover .lbl{position:absolute;z-index:2;left:16px;top:16px;background:var(--black);color:var(--green);font-family:var(--display);font-size:.7rem;text-transform:uppercase;padding:6px 10px}
   .project .body{padding:26px 28px 30px}
   .project .role{font-family:var(--display);text-transform:uppercase;font-size:1rem;margin-bottom:4px}
   .project .handle{color:var(--pink);font-weight:700;margin-bottom:12px;display:inline-block;text-decoration:none}
@@ -192,7 +192,33 @@
   .project .tags span{font-size:.75rem;font-weight:600;border:1px solid #444;padding:.3em .8em;border-radius:999px;color:#ddd}
   .project.wide{grid-column:1/-1;flex-direction:row}
   .project.wide .cover{aspect-ratio:auto;flex:0 0 42%}
-  @media (max-width:800px){.projects{grid-template-columns:1fr}.project.wide{flex-direction:column}.project.wide .cover{aspect-ratio:16/8}}
+  @media (max-width:800px){.projects{grid-template-columns:1fr}.project.wide{flex-direction:column}.project.wide .cover{aspect-ratio:16/8;flex:none}}
+
+
+  /* marcas */
+  .tl{display:flex;flex-direction:column}
+  .tl-brand{margin-top:auto;padding-top:12px;border-top:1.5px dashed #bbb;font-weight:700;color:#111;display:block}
+  .tl-brand b{display:block;font-family:var(--display);font-weight:400;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);margin-bottom:2px}
+  .tl-brand i{display:block;font-style:normal;font-weight:600;color:#666;font-size:.8rem}
+  .brands-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:50px 0 24px}
+  .brands-head h3{font-size:clamp(1.1rem,2.6vw,1.7rem)}
+  .brands-head p{color:#999;font-size:.9rem}
+  .brand-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1.5px solid #2a2a2a;border-left:1.5px solid #2a2a2a}
+  .brand-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:150px;padding:24px 16px;text-decoration:none;
+              border-right:1.5px solid #2a2a2a;border-bottom:1.5px solid #2a2a2a;transition:background .25s,color .25s}
+  .brand-tile .bt-name{font-family:var(--display);text-transform:uppercase;font-size:clamp(.95rem,1.8vw,1.25rem);line-height:1.2}
+  .brand-tile .bt-handle{color:var(--pink);font-weight:600;font-size:.85rem;overflow-wrap:anywhere}
+  .brand-tile .bt-role{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#777;margin-top:4px}
+  .brand-tile:hover{background:var(--pink);color:var(--black)}
+  .brand-tile:hover .bt-handle,.brand-tile:hover .bt-role{color:var(--black)}
+  @media (max-width:700px){.brand-wall{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-tile{min-height:120px;padding:18px 10px}.brand-tile .bt-name{font-size:.8rem}.brand-tile .bt-handle{font-size:.72rem}.brand-tile .bt-role{font-size:.6rem}}
+  .who{display:grid;grid-template-columns:1fr auto;gap:14px 24px;align-items:start;padding-bottom:18px;margin-bottom:18px;border-bottom:1.5px dashed #333}
+  .who .k{display:block;font-family:var(--display);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#777;margin-bottom:6px}
+  .who .brand{font-family:var(--display);text-transform:uppercase;font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.2;font-weight:400;margin-bottom:4px}
+  .who-role{text-align:right}
+  .role-chip{display:inline-block;border:1.5px solid var(--green);color:var(--green);border-radius:999px;padding:.35em .9em;font-weight:700;font-size:.78rem;white-space:nowrap}
+  .project{scroll-margin-top:100px}
+  @media (max-width:520px){.who{grid-template-columns:1fr}.who-role{text-align:left}}
 
   /* ---------- 6 · CONTACTO ---------- */
   .contact{text-align:center;overflow:hidden;padding-bottom:80px}
@@ -352,11 +378,11 @@
       <div class="display outline" style="font-size:clamp(1rem,2.4vw,1.8rem);white-space:nowrap" aria-hidden="true">Work experiences</div>
     </div>
     <div class="timeline">
-      <article class="tl rv"><span class="yr">2020</span><h4>Setting</h4>Para una marca de indumentaria, buscando leads.</article>
-      <article class="tl rv"><span class="yr">2021–22</span><h4>Voluntariado de educación informal</h4>Tnúa Noar Etz Jaim: un grupo de jóvenes impulsando el sionismo judío adaptado para niños y adolescentes.</article>
-      <article class="tl rv"><span class="yr">2023</span><h4>CM TikTok</h4>Administré la cuenta de TikTok y creé contenido para un proveedor de entretenimiento para eventos.<span class="at">@estudio.el.tabano</span></article>
-      <article class="tl rv"><span class="yr">2024</span><h4>Media manager en Instagram</h4>Administración, planificación y creación de contenido estratégico basado en objetivos y necesidades de la cuenta para distintas marcas y emprendimientos.</article>
-      <article class="tl now rv"><span class="yr">2026</span><h4>Community manager</h4>Gestión integral de redes sociales. Desarrollo y ejecuto planes de contenido alineados a los objetivos del negocio, fortaleciendo identidad de marca, engagement y conversión.<span class="at">@primerprecio</span></article>
+      <article class="tl rv"><span class="yr">2020</span><h4>Setting</h4>Búsqueda de leads para una marca de ropa.<span class="tl-brand"><b>Marca</b>Marca de indumentaria</span></article>
+      <article class="tl rv"><span class="yr">2021–22</span><h4>Voluntariado de educación informal</h4>Un grupo de jóvenes impulsando el sionismo judío adaptado para niños y adolescentes.<span class="tl-brand"><b>Organización</b>Tnúa Noar Etz Jaim</span></article>
+      <article class="tl rv"><span class="yr">2023</span><h4>CM TikTok</h4>Administré la cuenta de TikTok y creé contenido para un proveedor de entretenimiento para eventos.<span class="tl-brand"><b>Marca</b>Estudio El Tábano<i>@estudio.el.tabano</i></span></article>
+      <article class="tl rv"><span class="yr">2024</span><h4>Media manager en Instagram</h4>Administración, planificación y creación de contenido estratégico basado en objetivos y necesidades de la cuenta para distintas marcas y emprendimientos.<span class="tl-brand"><b>Marcas</b>Edith Rosato Eventos · Baby Panda · Tocar desde Cero Guitarra</span></article>
+      <article class="tl now rv"><span class="yr">2026</span><h4>Community manager</h4>Gestión integral de redes sociales. Desarrollo y ejecuto planes de contenido alineados a los objetivos del negocio, fortaleciendo identidad de marca, engagement y conversión.<span class="tl-brand"><b>Marca</b>Primer Precio<i>@primerprecio</i></span></article>
     </div>
   </div>
 </section>
@@ -367,68 +393,93 @@
   <div class="wrap" style="margin-top:70px">
     <div class="section-head rv" style="margin-bottom:0"><span class="num">5</span><span class="display outline kicker" aria-hidden="true">Project portfolio</span></div>
   </div>
+  <div class="wrap">
+    <div class="brands-head rv"><h3 class="display">Marcas con las que trabajé</h3><p>Tocá una marca para ver qué hice con ella.</p></div>
+    <div class="brand-wall">
+      <a class="brand-tile rv" href="#p-primerprecio"><span class="bt-name">Primer Precio</span><span class="bt-handle">@primerprecio</span><span class="bt-role">Community manager</span></a>
+      <a class="brand-tile rv" href="#experiencia"><span class="bt-name">Estudio El Tábano</span><span class="bt-handle">@estudio.el.tabano</span><span class="bt-role">CM TikTok</span></a>
+      <a class="brand-tile rv" href="#p-rocha"><span class="bt-name">Rocha</span><span class="bt-role">TikTok manager</span></a>
+      <a class="brand-tile rv" href="#p-edithrosato"><span class="bt-name">Edith Rosato Eventos</span><span class="bt-handle">@edithrosatoeventos</span><span class="bt-role">Media manager</span></a>
+      <a class="brand-tile rv" href="#p-babypanda"><span class="bt-name">Baby Panda</span><span class="bt-handle">@babypandaok</span><span class="bt-role">Media manager</span></a>
+      <a class="brand-tile rv" href="#p-tdcg"><span class="bt-name">Tocar desde Cero Guitarra</span><span class="bt-handle">@tocardesdeceroguitarra.tdcg</span><span class="bt-role">Media manager</span></a>
+    </div>
+  </div>
   <h2 class="band rv">Proyectos</h2>
   <div class="wrap">
     <div class="projects">
-      <article class="project wide rv">
+      <article class="project wide rv" id="p-primerprecio">
         <div class="cover"><span class="lbl">Actual</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
-          <div class="role">Community manager</div>
-          <a class="handle" href="https://www.instagram.com/primerprecio/" target="_blank" rel="noopener">@primerprecio</a>
+          <div class="who">
+            <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Primer Precio</h3><a class="handle" href="https://www.instagram.com/primerprecio/" target="_blank" rel="noopener">@primerprecio</a></div>
+            <div class="who-role"><span class="k">Mi rol</span><span class="role-chip">Community manager</span></div>
+          </div>
           <p>Responsable de la planificación, creación y publicación de contenido, gestión de la comunidad, redacción de copys persuasivos, análisis de métricas y optimización continua de estrategias digitales, y creación de campañas publicitarias en Meta. Trabajo con una mirada orientada a resultados, combinando creatividad, análisis y comunicación efectiva para generar vínculos reales con la audiencia.</p>
           <div class="tags"><span>Estrategia</span><span>Meta Ads</span><span>Copywriting</span><span>Métricas</span></div>
         </div>
       </article>
-      <article class="project rv">
+      <article class="project rv" id="p-rocha">
         <div class="cover"><span class="lbl">Proyecto 01</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
-          <div class="role">TikTok manager</div>
-          <span class="handle">Rocha</span>
+          <div class="who">
+            <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Rocha</h3></div>
+            <div class="who-role"><span class="k">Mi rol</span><span class="role-chip">TikTok manager</span></div>
+          </div>
           <p>La cuenta quería darse a conocer en TikTok y aumentar el número de seguidores en Instagram. Realizamos muchos videos con hooks atractivos y en tendencia para potenciar los resultados.</p>
           <div class="tags"><span>TikTok</span><span>Tendencias</span><span>Crecimiento</span></div>
         </div>
       </article>
-      <article class="project rv">
+      <article class="project rv" id="p-edithrosato">
         <div class="cover"><span class="lbl">Proyecto 02</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
-          <div class="role">Media manager</div>
-          <a class="handle" href="https://www.instagram.com/edithrosatoeventos/" target="_blank" rel="noopener">@edithrosatoeventos</a>
+          <div class="who">
+            <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Edith Rosato Eventos</h3><a class="handle" href="https://www.instagram.com/edithrosatoeventos/" target="_blank" rel="noopener">@edithrosatoeventos</a></div>
+            <div class="who-role"><span class="k">Mi rol</span><span class="role-chip">Media manager</span></div>
+          </div>
           <p>Administro la cuenta de una organizadora de eventos cuyo objetivo es tener más alcance y reconocimiento.</p>
           <div class="tags"><span>Instagram</span><span>Alcance</span><span>Eventos</span></div>
         </div>
       </article>
-      <article class="project rv">
+      <article class="project rv" id="p-babypanda">
         <div class="cover"><span class="lbl">Proyecto 03</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
-          <div class="role">Media manager</div>
-          <a class="handle" href="https://www.instagram.com/babypandaok/" target="_blank" rel="noopener">@babypandaok</a>
+          <div class="who">
+            <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Baby Panda</h3><a class="handle" href="https://www.instagram.com/babypandaok/" target="_blank" rel="noopener">@babypandaok</a></div>
+            <div class="who-role"><span class="k">Mi rol</span><span class="role-chip">Media manager</span></div>
+          </div>
           <p>Marca de indumentaria para bebés. Administré Instagram y Facebook, creé contenido y mantuve el feed actualizado aplicando diversas estrategias y tendencias.</p>
           <div class="tags"><span>Instagram</span><span>Facebook</span><span>Feed</span></div>
         </div>
       </article>
-      <article class="project rv">
+      <article class="project rv" id="p-tdcg">
         <div class="cover"><span class="lbl">Proyecto 04</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
-          <div class="role">Media manager</div>
-          <a class="handle" href="https://www.instagram.com/tocardesdeceroguitarra.tdcg/" target="_blank" rel="noopener">@tocardesdeceroguitarra.tdcg</a>
+          <div class="who">
+            <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Tocar desde Cero Guitarra</h3><a class="handle" href="https://www.instagram.com/tocardesdeceroguitarra.tdcg/" target="_blank" rel="noopener">@tocardesdeceroguitarra.tdcg</a></div>
+            <div class="who-role"><span class="k">Mi rol</span><span class="role-chip">Media manager</span></div>
+          </div>
           <p>Contenido para un guitarrista que vende cancioneros. El objetivo era fortalecer la parte orgánica y la estrategia se basó en crear una comunidad.</p>
           <div class="tags"><span>Orgánico</span><span>Comunidad</span></div>
         </div>
       </article>
-      <article class="project rv">
-        <div class="cover"><span class="lbl">Editora</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <article class="project rv" id="p-distribuidora">
+        <div class="cover"><span class="lbl">Spot</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
-          <div class="role">Spot publicitario</div>
-          <span class="handle">Distribuidora · almacén</span>
+          <div class="who">
+            <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Distribuidora de almacén</h3></div>
+            <div class="who-role"><span class="k">Mi rol</span><span class="role-chip">Editora · spot publicitario</span></div>
+          </div>
           <p>Publicidades audiovisuales para una distribuidora de almacén: guion, edición y piezas listas para pautar.</p>
           <div class="tags"><span>Edición</span><span>Publicidad</span></div>
         </div>
       </article>
-      <article class="project rv">
+      <article class="project rv" id="p-filmmaker">
         <div class="cover"><span class="lbl">Otros trabajos</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
-          <div class="role">Filmmaker + ediciones</div>
-          <span class="handle">Producción audiovisual</span>
+          <div class="who">
+            <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Varios clientes</h3></div>
+            <div class="who-role"><span class="k">Mi rol</span><span class="role-chip">Filmmaker + ediciones</span></div>
+          </div>
           <p>Grabación y edición de contenido para marcas y eventos, pensado para redes: dinámico, en tendencia y con identidad.</p>
           <div class="tags"><span>Filmmaking</span><span>Edición</span></div>
         </div>
