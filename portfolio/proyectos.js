@@ -26,11 +26,10 @@ window.PROYECTOS_MEDIA = {
   bors: [
     { src: "media/bors/video-1.mp4", poster: "media/bors/video-1.jpg" },
     { src: "media/bors/video-2.mp4", poster: "media/bors/video-2.jpg" },
-    "https://www.instagram.com/reel/DgkWTXbgQoY/",
-    "https://www.instagram.com/reel/DfZ1XbfCBNR/",
-    "https://www.instagram.com/reel/DfxWc09JeXM/",
-    "https://www.instagram.com/p/Df3Z-c6iDhe/",
-    "https://www.instagram.com/reel/DghyWCgRytC/",
+    { src: "media/bors/video-3.mp4", poster: "media/bors/video-3.jpg" },
+    { src: "media/bors/video-4.mp4", poster: "media/bors/video-4.jpg" },
+    { src: "media/bors/video-5.mp4", poster: "media/bors/video-5.jpg" },
+    { src: "media/bors/video-6.mp4", poster: "media/bors/video-6.jpg" },
     { carrusel: [
       "media/bors/la-mina-1.jpg", "media/bors/la-mina-2.jpg", "media/bors/la-mina-3.jpg",
       "media/bors/la-mina-4.jpg", "media/bors/la-mina-5.jpg", "media/bors/la-mina-6.jpg",
@@ -38,6 +37,7 @@ window.PROYECTOS_MEDIA = {
     ] },
     "media/bors/polos.jpg",
     "media/bors/sweaters.jpg",
+    "media/bors/sucursales.jpg",
     "media/bors/comunidad-whatsapp.jpg",
     "media/bors/escribinos.jpg",
     "media/bors/que-podes-hacer.jpg",
