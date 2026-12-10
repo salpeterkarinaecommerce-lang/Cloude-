@@ -246,6 +246,52 @@
   .rv.in{opacity:1;transform:none}
 
   @media (max-width:900px){.about-grid,.skills-wrap{grid-template-columns:1fr}.bg-word{display:none}}
+
+  /* ---------- tarjeta clickeable + visor ---------- */
+  .project{cursor:pointer;transition:border-color .25s,transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+  .project:hover,.project:focus-visible{transform:translateY(-6px);box-shadow:0 18px 40px -18px rgba(255,15,155,.55);outline:none}
+  .project:focus-visible{border-color:var(--pink)}
+  .project .cover .mock{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .project:hover .cover .mock{transform:rotate(-2deg) scale(1.08)}
+  .play{position:absolute;inset:0;margin:auto;width:74px;height:74px;border-radius:50%;z-index:3;display:grid;place-items:center;
+        background:rgba(0,0,0,.55);border:2px solid var(--white);backdrop-filter:blur(4px);transition:transform .3s,background .3s,border-color .3s}
+  .play::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid var(--pink);opacity:0;animation:ring 2.4s ease-out infinite}
+  .play svg{margin-left:4px}
+  .project:hover .play{transform:scale(1.12);background:var(--pink);border-color:var(--pink)}
+  @keyframes ring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+  .expand{position:absolute;right:14px;bottom:14px;z-index:3;width:40px;height:40px;border-radius:50%;background:var(--white);color:var(--black);
+          display:grid;place-items:center;font-size:1.5rem;font-weight:500;line-height:1;transition:transform .35s,background .25s}
+  .project:hover .expand{transform:rotate(90deg);background:var(--green)}
+  .count{position:absolute;right:62px;bottom:20px;z-index:3;font-family:var(--display);font-size:.7rem;color:var(--white);background:rgba(0,0,0,.6);padding:5px 9px}
+
+  .pm{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+  .pm[hidden]{display:none}
+  .pm-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);animation:fade .3s ease}
+  .pm-panel{position:relative;width:min(1180px,100%);max-height:94vh;overflow:auto;background:#070707;border-top:4px solid var(--pink);
+            padding:clamp(24px,4vw,48px);animation:up .45s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+  @keyframes fade{from{opacity:0}}
+  @keyframes up{from{transform:translateY(60px);opacity:0}}
+  .pm-close{position:sticky;top:0;float:right;margin:-8px -8px 0 0;width:48px;height:48px;border-radius:50%;border:0;background:var(--white);color:var(--black);
+            font-size:1.6rem;cursor:pointer;z-index:2;transition:background .2s,transform .3s}
+  .pm-close:hover{background:var(--pink);transform:rotate(90deg)}
+  .pm-head{max-width:820px;margin-bottom:34px}
+  .pm-head .who{border-bottom:0;margin-bottom:6px;padding-bottom:0}
+  .pm-head .who .brand{font-size:clamp(1.5rem,4vw,2.6rem)}
+  .pm-head .who-role{text-align:left}
+  .pm-head p{color:#bbb}
+  .pm-head .handle{color:var(--pink);font-weight:700;text-decoration:none;display:inline-block;margin-bottom:12px}
+  .pm-head .handle:hover{text-decoration:underline}
+  .pm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .pm-item{position:relative;aspect-ratio:9/16;background:#111;overflow:hidden;border:1.5px solid #222}
+  .pm-item video,.pm-item img,.pm-item iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;background:#000}
+  .pm-item.ph{display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,rgba(255,15,155,.35),transparent 60%),linear-gradient(160deg,#1a1a1a,#0a0a0a)}
+  .pm-item.ph:nth-child(3n+2){background:radial-gradient(circle at 70% 80%,rgba(109,255,46,.25),transparent 60%),linear-gradient(160deg,#1a1a1a,#0a0a0a)}
+  .pm-item.ph span{width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.5);display:grid;place-items:center}
+  .pm-nav{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:24px;border-top:1.5px dashed #333}
+  .pm-nav button{background:none;border:2px solid var(--white);color:var(--white);font-family:var(--display);text-transform:uppercase;font-size:.72rem;padding:1em 1.4em;cursor:pointer;transition:all .2s}
+  .pm-nav button:hover{background:var(--green);border-color:var(--green);color:var(--black)}
+  body.pm-open{overflow:hidden}
+  @media (max-width:600px){.pm-grid{grid-template-columns:1fr 1fr;gap:10px}.pm-panel{max-height:100vh;height:100%}.play{width:60px;height:60px}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -414,8 +460,8 @@
   <h2 class="band rv">Proyectos</h2>
   <div class="wrap">
     <div class="projects">
-      <article class="project wide rv" id="p-primerprecio">
-        <div class="cover"><span class="lbl">Actual</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <article tabindex="0" role="button" aria-haspopup="dialog" class="project wide rv" id="p-primerprecio">
+        <div class="cover"><span class="lbl">Actual</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
           <div class="who">
             <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Primer Precio</h3><a class="handle" href="https://www.instagram.com/primerprecio/" target="_blank" rel="noopener">@primerprecio</a></div>
@@ -425,8 +471,8 @@
           <div class="tags"><span>Estrategia</span><span>Meta Ads</span><span>Copywriting</span><span>Métricas</span></div>
         </div>
       </article>
-      <article class="project rv" id="p-bors">
-        <div class="cover"><span class="lbl">2026</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <article tabindex="0" role="button" aria-haspopup="dialog" class="project rv" id="p-bors">
+        <div class="cover"><span class="lbl">2026</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
           <div class="who">
             <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Bors</h3><a class="handle" href="https://www.instagram.com/bors.indumentaria/" target="_blank" rel="noopener">@bors.indumentaria</a></div>
@@ -436,8 +482,8 @@
           <div class="tags"><span>TikTok</span><span>Instagram</span><span>Facebook</span><span>WhatsApp Business</span><span>Estrategia</span></div>
         </div>
       </article>
-      <article class="project rv" id="p-770import">
-        <div class="cover"><span class="lbl">2026</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <article tabindex="0" role="button" aria-haspopup="dialog" class="project rv" id="p-770import">
+        <div class="cover"><span class="lbl">2026</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
           <div class="who">
             <div class="who-brand"><span class="k">Marca</span><h3 class="brand">770 Import</h3><a class="handle" href="https://www.instagram.com/770import/" target="_blank" rel="noopener">@770import</a></div>
@@ -447,8 +493,8 @@
           <div class="tags"><span>Instagram</span><span>Facebook</span><span>Meta Ads</span><span>Remarketing</span></div>
         </div>
       </article>
-      <article class="project rv" id="p-culturatech">
-        <div class="cover"><span class="lbl">2026</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <article tabindex="0" role="button" aria-haspopup="dialog" class="project rv" id="p-culturatech">
+        <div class="cover"><span class="lbl">2026</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
           <div class="who">
             <div class="who-brand"><span class="k">Marca</span><h3 class="brand">CulturaTech</h3><a class="handle" href="https://www.instagram.com/culturatechstore/" target="_blank" rel="noopener">@culturatechstore</a></div>
@@ -458,8 +504,8 @@
           <div class="tags"><span>Guion</span><span>Filmación</span><span>Edición</span><span>Publicidad</span></div>
         </div>
       </article>
-      <article class="project rv" id="p-profecanle">
-        <div class="cover"><span class="lbl">2026</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <article tabindex="0" role="button" aria-haspopup="dialog" class="project rv" id="p-profecanle">
+        <div class="cover"><span class="lbl">2026</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
           <div class="who">
             <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Profe Canle</h3><a class="handle" href="https://www.instagram.com/profecanle/" target="_blank" rel="noopener">@profecanle</a></div>
@@ -469,8 +515,8 @@
           <div class="tags"><span>40 videos/mes</span><span>Edición</span><span>Posicionamiento</span></div>
         </div>
       </article>
-      <article class="project rv" id="p-rocha">
-        <div class="cover"><span class="lbl">Proyecto 01</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <article tabindex="0" role="button" aria-haspopup="dialog" class="project rv" id="p-rocha">
+        <div class="cover"><span class="lbl">Proyecto 01</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
           <div class="who">
             <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Rocha</h3></div>
@@ -480,8 +526,8 @@
           <div class="tags"><span>TikTok</span><span>Tendencias</span><span>Crecimiento</span></div>
         </div>
       </article>
-      <article class="project rv" id="p-edithrosato">
-        <div class="cover"><span class="lbl">Proyecto 02</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <article tabindex="0" role="button" aria-haspopup="dialog" class="project rv" id="p-edithrosato">
+        <div class="cover"><span class="lbl">Proyecto 02</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
           <div class="who">
             <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Edith Rosato Eventos</h3><a class="handle" href="https://www.instagram.com/edithrosatoeventos/" target="_blank" rel="noopener">@edithrosatoeventos</a></div>
@@ -491,8 +537,8 @@
           <div class="tags"><span>Instagram</span><span>Alcance</span><span>Eventos</span></div>
         </div>
       </article>
-      <article class="project rv" id="p-babypanda">
-        <div class="cover"><span class="lbl">Proyecto 03</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <article tabindex="0" role="button" aria-haspopup="dialog" class="project rv" id="p-babypanda">
+        <div class="cover"><span class="lbl">Proyecto 03</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
           <div class="who">
             <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Baby Panda</h3><a class="handle" href="https://www.instagram.com/babypandaok/" target="_blank" rel="noopener">@babypandaok</a></div>
@@ -502,8 +548,8 @@
           <div class="tags"><span>Instagram</span><span>Facebook</span><span>Feed</span></div>
         </div>
       </article>
-      <article class="project rv" id="p-tdcg">
-        <div class="cover"><span class="lbl">Proyecto 04</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <article tabindex="0" role="button" aria-haspopup="dialog" class="project rv" id="p-tdcg">
+        <div class="cover"><span class="lbl">Proyecto 04</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
           <div class="who">
             <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Tocar desde Cero Guitarra</h3><a class="handle" href="https://www.instagram.com/tocardesdeceroguitarra.tdcg/" target="_blank" rel="noopener">@tocardesdeceroguitarra.tdcg</a></div>
@@ -513,8 +559,8 @@
           <div class="tags"><span>Orgánico</span><span>Comunidad</span></div>
         </div>
       </article>
-      <article class="project rv" id="p-tabano">
-        <div class="cover"><span class="lbl">2023</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <article tabindex="0" role="button" aria-haspopup="dialog" class="project rv" id="p-tabano">
+        <div class="cover"><span class="lbl">2023</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
           <div class="who">
             <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Estudio El Tábano</h3><a class="handle" href="https://www.instagram.com/estudio.el.tabano/" target="_blank" rel="noopener">@estudio.el.tabano</a></div>
@@ -524,8 +570,8 @@
           <div class="tags"><span>TikTok</span><span>Contenido</span><span>Eventos</span></div>
         </div>
       </article>
-      <article class="project rv" id="p-distribuidora">
-        <div class="cover"><span class="lbl">Spot</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <article tabindex="0" role="button" aria-haspopup="dialog" class="project rv" id="p-distribuidora">
+        <div class="cover"><span class="lbl">Spot</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
           <div class="who">
             <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Distribuidora de almacén</h3></div>
@@ -535,8 +581,8 @@
           <div class="tags"><span>Edición</span><span>Publicidad</span></div>
         </div>
       </article>
-      <article class="project rv" id="p-filmmaker">
-        <div class="cover"><span class="lbl">Otros trabajos</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <article tabindex="0" role="button" aria-haspopup="dialog" class="project rv" id="p-filmmaker">
+        <div class="cover"><span class="lbl">Otros trabajos</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
           <div class="who">
             <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Varios clientes</h3></div>
@@ -581,6 +627,78 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+<div class="pm" id="pm" hidden role="dialog" aria-modal="true" aria-labelledby="pm-title">
+  <div class="pm-backdrop" data-close></div>
+  <div class="pm-panel">
+    <button class="pm-close" data-close aria-label="Cerrar">×</button>
+    <div class="pm-head"></div>
+    <div class="pm-grid"></div>
+    <div class="pm-nav"><button type="button" data-step="-1">← Anterior</button><button type="button" data-step="1">Siguiente →</button></div>
+  </div>
+</div>
+
+<script src="proyectos.js"></script>
+<script>
+(function(){
+  const MEDIA=window.PROYECTOS_MEDIA||{};
+  const cards=[...document.querySelectorAll('.project')];
+  const pm=document.getElementById('pm'), head=pm.querySelector('.pm-head'), grid=pm.querySelector('.pm-grid');
+  let current=-1, lastFocus=null;
+  const idOf=c=>c.id.replace(/^p-/,'');
+
+  function parse(item){
+    const src=(typeof item==='string'?item:item.src||'').trim(); let m;
+    if((m=src.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/))) return {k:'frame',src:`https://www.instagram.com/${m[1]==='reels'?'reel':m[1]}/${m[2]}/embed`};
+    if((m=src.match(/tiktok\.com\/.*video\/(\d+)/))) return {k:'frame',src:`https://www.tiktok.com/embed/v2/${m[1]}`};
+    if((m=src.match(/(?:youtu\.be\/|shorts\/|v=|embed\/)([\w-]{11})/))) return {k:'frame',src:`https://www.youtube.com/embed/${m[1]}`};
+    if((m=src.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/))) return {k:'frame',src:`https://drive.google.com/file/d/${m[1]}/preview`};
+    if(/\.(mp4|webm|mov|m4v)(\?|$)/i.test(src)) return {k:'video',src,poster:item.poster};
+    if(/\.(jpe?g|png|webp|gif|avif)(\?|$)/i.test(src)) return {k:'img',src};
+    return src?{k:'frame',src}:null;
+  }
+
+  // contador de piezas en cada portada
+  cards.forEach(c=>{
+    const list=(MEDIA[idOf(c)]||[]).filter(Boolean);
+    if(list.length){const b=document.createElement('span');b.className='count';b.textContent='▶ '+list.length;c.querySelector('.cover').appendChild(b);}
+    c.setAttribute('aria-label','Ver contenido de '+c.querySelector('.brand').textContent);
+  });
+
+  function render(i){
+    current=(i+cards.length)%cards.length;
+    const c=cards[current], list=(MEDIA[idOf(c)]||[]).map(parse).filter(Boolean);
+    head.innerHTML=c.querySelector('.who').outerHTML+c.querySelector('.body > p').outerHTML;
+    const h=head.querySelector('.brand'); h.id='pm-title';
+    grid.innerHTML='';
+    if(!list.length){for(let n=0;n<6;n++){const d=document.createElement('div');d.className='pm-item ph';d.innerHTML='<span><svg width="18" height="18" viewBox="0 0 24 24" fill="rgba(255,255,255,.6)"><path d="M7 4.5v15l13-7.5z"/></svg></span>';grid.appendChild(d);}}
+    list.forEach(it=>{
+      const d=document.createElement('div');d.className='pm-item';
+      if(it.k==='video'){const v=document.createElement('video');v.src=it.src;v.controls=true;v.playsInline=true;v.preload='metadata';if(it.poster)v.poster=it.poster;d.appendChild(v);}
+      else if(it.k==='img'){const im=document.createElement('img');im.src=it.src;im.loading='lazy';im.alt='';d.appendChild(im);}
+      else{const f=document.createElement('iframe');f.src=it.src;f.loading='lazy';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Contenido de '+h.textContent;d.appendChild(f);}
+      grid.appendChild(d);
+    });
+    pm.querySelector('.pm-panel').scrollTop=0;
+  }
+  function open(i){lastFocus=document.activeElement;render(i);pm.hidden=false;document.body.classList.add('pm-open');pm.querySelector('.pm-close').focus();}
+  function close(){grid.querySelectorAll('video').forEach(v=>v.pause());grid.innerHTML='';pm.hidden=true;document.body.classList.remove('pm-open');if(lastFocus)lastFocus.focus();}
+
+  cards.forEach((c,i)=>{
+    c.addEventListener('click',e=>{if(e.target.closest('a'))return;open(i)});
+    c.addEventListener('keydown',e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(i)}});
+  });
+  pm.addEventListener('click',e=>{
+    if(e.target.closest('[data-close]'))close();
+    const s=e.target.closest('[data-step]'); if(s)render(current+ +s.dataset.step);
+  });
+  document.addEventListener('keydown',e=>{
+    if(pm.hidden)return;
+    if(e.key==='Escape')close();
+    if(e.key==='ArrowRight')render(current+1);
+    if(e.key==='ArrowLeft')render(current-1);
+  });
+})();
 </script>
 </body>
 </html>
