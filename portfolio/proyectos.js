@@ -50,6 +50,22 @@ window.PROYECTOS_MEDIA = {
     { src: "media/culturatech/video-3.mp4", poster: "media/culturatech/video-3.jpg" },
   ],
   profecanle: [
+    { src: "media/profecanle/video-1.mp4", poster: "media/profecanle/video-1.jpg" },
+    { src: "media/profecanle/video-2.mp4", poster: "media/profecanle/video-2.jpg" },
+    { src: "media/profecanle/video-3.mp4", poster: "media/profecanle/video-3.jpg" },
+    { src: "media/profecanle/video-4.mp4", poster: "media/profecanle/video-4.jpg" },
+    { src: "media/profecanle/video-5.mp4", poster: "media/profecanle/video-5.jpg" },
+    { src: "media/profecanle/video-6.mp4", poster: "media/profecanle/video-6.jpg" },
+    { src: "media/profecanle/video-7.mp4", poster: "media/profecanle/video-7.jpg" },
+    { src: "media/profecanle/video-8.mp4", poster: "media/profecanle/video-8.jpg" },
+    { src: "media/profecanle/video-9.mp4", poster: "media/profecanle/video-9.jpg" },
+    { src: "media/profecanle/video-10.mp4", poster: "media/profecanle/video-10.jpg" },
+    { src: "media/profecanle/video-11.mp4", poster: "media/profecanle/video-11.jpg" },
+    { src: "media/profecanle/video-12.mp4", poster: "media/profecanle/video-12.jpg" },
+    { src: "media/profecanle/video-13.mp4", poster: "media/profecanle/video-13.jpg" },
+    { src: "media/profecanle/video-14.mp4", poster: "media/profecanle/video-14.jpg" },
+    { src: "media/profecanle/video-15.mp4", poster: "media/profecanle/video-15.jpg" },
+    { src: "media/profecanle/video-16.mp4", poster: "media/profecanle/video-16.jpg" },
   ],
   edithrosato: [
   ],
@@ -70,4 +86,5 @@ window.PROYECTOS_MEDIA = {
 window.PROYECTOS_PORTADAS = {
   bors: "media/bors/polos.jpg",
   culturatech: "media/culturatech/portada.jpg",
+  profecanle: "media/profecanle/portada.jpg",
 };
