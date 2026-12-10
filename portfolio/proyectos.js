@@ -45,6 +45,9 @@ window.PROYECTOS_MEDIA = {
   "770import": [
   ],
   culturatech: [
+    { src: "media/culturatech/video-1.mp4", poster: "media/culturatech/video-1.jpg" },
+    { src: "media/culturatech/video-2.mp4", poster: "media/culturatech/video-2.jpg" },
+    { src: "media/culturatech/video-3.mp4", poster: "media/culturatech/video-3.jpg" },
   ],
   profecanle: [
   ],
@@ -66,4 +69,5 @@ window.PROYECTOS_MEDIA = {
 
 window.PROYECTOS_PORTADAS = {
   bors: "media/bors/polos.jpg",
+  culturatech: "media/culturatech/portada.jpg",
 };
