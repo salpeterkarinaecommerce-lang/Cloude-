@@ -66,6 +66,12 @@ window.PROYECTOS_MEDIA = {
     { src: "media/profecanle/video-14.mp4", poster: "media/profecanle/video-14.jpg" },
     { src: "media/profecanle/video-15.mp4", poster: "media/profecanle/video-15.jpg" },
     { src: "media/profecanle/video-16.mp4", poster: "media/profecanle/video-16.jpg" },
+    { src: "media/profecanle/video-17.mp4", poster: "media/profecanle/video-17.jpg" },
+    { src: "media/profecanle/video-18.mp4", poster: "media/profecanle/video-18.jpg" },
+    { src: "media/profecanle/video-19.mp4", poster: "media/profecanle/video-19.jpg" },
+    { src: "media/profecanle/video-20.mp4", poster: "media/profecanle/video-20.jpg" },
+    "media/profecanle/historia-entrenar.jpg",
+    "media/profecanle/historia-proceso.jpg",
   ],
   edithrosato: [
   ],
