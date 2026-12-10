@@ -11,12 +11,36 @@
    - Google Drive (compartido como "cualquier persona con el link") → "https://drive.google.com/file/d/XXXXXXX/view"
    - Archivos propios dentro de la carpeta media/ → "media/bors/video1.mp4" o "media/bors/foto1.jpg"
 
+   - Un carrusel (varias imágenes que se deslizan en un mismo recuadro):
+       { carrusel: ["media/marca/1.jpg", "media/marca/2.jpg", "media/marca/3.jpg"] },
+   - Un video propio con imagen de portada:
+       { src: "media/marca/video.mp4", poster: "media/marca/video.jpg" },
+
   Mientras una marca no tenga nada cargado, se muestran recuadros de muestra.
+
+  PORTADAS: la imagen que se ve en la tarjeta antes de tocarla (más abajo, PROYECTOS_PORTADAS).
 */
 window.PROYECTOS_MEDIA = {
   primerprecio: [
   ],
   bors: [
+    { src: "media/bors/video-1.mp4", poster: "media/bors/video-1.jpg" },
+    { src: "media/bors/video-2.mp4", poster: "media/bors/video-2.jpg" },
+    "https://www.instagram.com/reel/DgkWTXbgQoY/",
+    "https://www.instagram.com/reel/DfZ1XbfCBNR/",
+    "https://www.instagram.com/reel/DfxWc09JeXM/",
+    "https://www.instagram.com/p/Df3Z-c6iDhe/",
+    "https://www.instagram.com/reel/DghyWCgRytC/",
+    { carrusel: [
+      "media/bors/la-mina-1.jpg", "media/bors/la-mina-2.jpg", "media/bors/la-mina-3.jpg",
+      "media/bors/la-mina-4.jpg", "media/bors/la-mina-5.jpg", "media/bors/la-mina-6.jpg",
+      "media/bors/la-mina-7.jpg", "media/bors/la-mina-8.jpg", "media/bors/la-mina-9.jpg",
+    ] },
+    "media/bors/polos.jpg",
+    "media/bors/sweaters.jpg",
+    "media/bors/comunidad-whatsapp.jpg",
+    "media/bors/escribinos.jpg",
+    "media/bors/que-podes-hacer.jpg",
   ],
   "770import": [
   ],
@@ -38,4 +62,8 @@ window.PROYECTOS_MEDIA = {
   ],
   filmmaker: [
   ],
+};
+
+window.PROYECTOS_PORTADAS = {
+  bors: "media/bors/polos.jpg",
 };
