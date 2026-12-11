@@ -85,6 +85,10 @@ window.PROYECTOS_MEDIA = {
     { src: "media/tabano/video-3.mp4", poster: "media/tabano/video-3.jpg" },
     { src: "media/tabano/video-4.mp4", poster: "media/tabano/video-4.jpg" },
     { src: "media/tabano/video-5.mp4", poster: "media/tabano/video-5.jpg" },
+    { src: "media/tabano/video-6.mp4", poster: "media/tabano/video-6.jpg" },
+    { src: "media/tabano/video-7.mp4", poster: "media/tabano/video-7.jpg" },
+    { src: "media/tabano/video-8.mp4", poster: "media/tabano/video-8.jpg" },
+    { src: "media/tabano/video-9.mp4", poster: "media/tabano/video-9.jpg" },
   ],
   rocha: [
   ],

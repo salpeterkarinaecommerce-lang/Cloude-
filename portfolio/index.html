@@ -306,6 +306,7 @@
   .pm-item.car .arr.l{left:8px}.pm-item.car .arr.r{right:8px}
   .pm-item .stack{position:absolute;top:10px;right:10px;z-index:2;background:rgba(0,0,0,.65);color:#fff;font-family:var(--display);font-size:.62rem;padding:5px 8px}
   @media (hover:none){.pm-item.car .arr{opacity:1}}
+  .pm-year{display:block;font-family:var(--display);font-size:1.3rem;color:var(--white)}
   body.pm-open{overflow:hidden}
   @media (max-width:600px){.pm-grid{grid-template-columns:1fr 1fr;gap:10px}.pm-panel{max-height:100vh;height:100%}.play{width:60px;height:60px}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
@@ -690,6 +691,8 @@
     const c=cards[current], list=(MEDIA[idOf(c)]||[]).map(parse).filter(Boolean);
     head.innerHTML=c.querySelector('.who').outerHTML+c.querySelector('.body > p').outerHTML;
     const h=head.querySelector('.brand'); h.id='pm-title';
+    const yr=(c.querySelector('.cover .lbl')||{}).textContent||'';
+    if(/^\d{4}/.test(yr)){const r=head.querySelector('.who-role');const k=document.createElement('span');k.className='k';k.style.marginTop='14px';k.textContent='Año';const y=document.createElement('span');y.className='pm-year';y.textContent=yr;r.append(k,y);}
     grid.innerHTML='';
     if(!list.length){for(let n=0;n<6;n++){const d=document.createElement('div');d.className='pm-item ph';d.innerHTML='<span><svg width="18" height="18" viewBox="0 0 24 24" fill="rgba(255,255,255,.6)"><path d="M7 4.5v15l13-7.5z"/></svg></span>';grid.appendChild(d);}}
     list.forEach(it=>{
