@@ -80,6 +80,11 @@ window.PROYECTOS_MEDIA = {
   tdcg: [
   ],
   tabano: [
+    { src: "media/tabano/video-1.mp4", poster: "media/tabano/video-1.jpg" },
+    { src: "media/tabano/video-2.mp4", poster: "media/tabano/video-2.jpg" },
+    { src: "media/tabano/video-3.mp4", poster: "media/tabano/video-3.jpg" },
+    { src: "media/tabano/video-4.mp4", poster: "media/tabano/video-4.jpg" },
+    { src: "media/tabano/video-5.mp4", poster: "media/tabano/video-5.jpg" },
   ],
   rocha: [
   ],
@@ -93,4 +98,5 @@ window.PROYECTOS_PORTADAS = {
   bors: "media/bors/polos.jpg",
   culturatech: "media/culturatech/portada.jpg",
   profecanle: "media/profecanle/portada.jpg",
+  tabano: "media/tabano/portada.jpg",
 };
