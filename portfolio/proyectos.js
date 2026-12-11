@@ -74,6 +74,16 @@ window.PROYECTOS_MEDIA = {
     "media/profecanle/historia-proceso.jpg",
   ],
   edithrosato: [
+    { src: "media/edithrosato/primer-baile.mp4", poster: "media/edithrosato/primer-baile.jpg" },
+    { src: "media/edithrosato/por-que-event-planner.mp4", poster: "media/edithrosato/por-que-event-planner.jpg" },
+    { src: "media/edithrosato/good-morning.mp4", poster: "media/edithrosato/good-morning.jpg" },
+    { src: "media/edithrosato/tips-planificar.mp4", poster: "media/edithrosato/tips-planificar.jpg" },
+    { src: "media/edithrosato/vals.mp4", poster: "media/edithrosato/vals.jpg" },
+    { src: "media/edithrosato/fiesta.mp4", poster: "media/edithrosato/fiesta.jpg" },
+    { src: "media/edithrosato/salon.mp4", poster: "media/edithrosato/salon.jpg" },
+    "media/edithrosato/hecho-realidad.jpg",
+    "media/edithrosato/dia-event-planner.jpg",
+    "media/edithrosato/fotos-fiesta.jpg",
   ],
   babypanda: [
     { src: "media/babypanda/estamos-online.mp4", poster: "media/babypanda/estamos-online.jpg" },
@@ -131,4 +141,5 @@ window.PROYECTOS_PORTADAS = {
   tabano: "media/tabano/portada.jpg",
   tdcg: "media/tdcg/portada.jpg",
   babypanda: "media/babypanda/portada.jpg",
+  edithrosato: "media/edithrosato/portada.jpg",
 };
