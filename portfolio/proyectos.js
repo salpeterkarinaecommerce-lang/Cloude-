@@ -76,14 +76,21 @@ window.PROYECTOS_MEDIA = {
   edithrosato: [
   ],
   babypanda: [
+    { src: "media/babypanda/estamos-online.mp4", poster: "media/babypanda/estamos-online.jpg" },
+    { src: "media/babypanda/ventas-mayoristas.mp4", poster: "media/babypanda/ventas-mayoristas.jpg" },
+    { src: "media/babypanda/nuevos-estampados.mp4", poster: "media/babypanda/nuevos-estampados.jpg" },
+    "media/babypanda/bodies.jpg",
     "media/babypanda/sorteo-flash.jpg",
-    "media/babypanda/cyber-monday.jpg",
-    "media/babypanda/temporada-invierno.jpg",
-    "media/babypanda/sorteo.jpg",
-    "media/babypanda/nuevos-estampados.jpg",
-    "media/babypanda/promo-especial.jpg",
     "media/babypanda/set-pintitas.jpg",
+    "media/babypanda/cyber-monday-2.jpg",
+    "media/babypanda/promo-especial.jpg",
+    "media/babypanda/liquidacion.jpg",
+    "media/babypanda/temporada-invierno.jpg",
+    "media/babypanda/buscas-ropita.jpg",
+    "media/babypanda/cyber-monday.jpg",
+    "media/babypanda/sorteo.jpg",
     "media/babypanda/envios.jpg",
+    "media/babypanda/temporada-winter.jpg",
   ],
   tdcg: [
     { src: "media/tdcg/video-1.mp4", poster: "media/tdcg/video-1.jpg" },
@@ -123,5 +130,5 @@ window.PROYECTOS_PORTADAS = {
   profecanle: "media/profecanle/portada.jpg",
   tabano: "media/tabano/portada.jpg",
   tdcg: "media/tdcg/portada.jpg",
-  babypanda: "media/babypanda/sorteo-flash.jpg",
+  babypanda: "media/babypanda/portada.jpg",
 };
