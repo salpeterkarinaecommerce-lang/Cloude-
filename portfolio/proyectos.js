@@ -76,6 +76,14 @@ window.PROYECTOS_MEDIA = {
   edithrosato: [
   ],
   babypanda: [
+    "media/babypanda/sorteo-flash.jpg",
+    "media/babypanda/cyber-monday.jpg",
+    "media/babypanda/temporada-invierno.jpg",
+    "media/babypanda/sorteo.jpg",
+    "media/babypanda/nuevos-estampados.jpg",
+    "media/babypanda/promo-especial.jpg",
+    "media/babypanda/set-pintitas.jpg",
+    "media/babypanda/envios.jpg",
   ],
   tdcg: [
     { src: "media/tdcg/video-1.mp4", poster: "media/tdcg/video-1.jpg" },
@@ -115,4 +123,5 @@ window.PROYECTOS_PORTADAS = {
   profecanle: "media/profecanle/portada.jpg",
   tabano: "media/tabano/portada.jpg",
   tdcg: "media/tdcg/portada.jpg",
+  babypanda: "media/babypanda/sorteo-flash.jpg",
 };
