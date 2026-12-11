@@ -78,6 +78,17 @@ window.PROYECTOS_MEDIA = {
   babypanda: [
   ],
   tdcg: [
+    { src: "media/tdcg/video-1.mp4", poster: "media/tdcg/video-1.jpg" },
+    { src: "media/tdcg/video-2.mp4", poster: "media/tdcg/video-2.jpg" },
+    { src: "media/tdcg/video-3.mp4", poster: "media/tdcg/video-3.jpg" },
+    { src: "media/tdcg/video-4.mp4", poster: "media/tdcg/video-4.jpg" },
+    { carrusel: [
+      "media/tdcg/60-canciones-1.jpg", "media/tdcg/60-canciones-2.jpg",
+      "media/tdcg/60-canciones-3.jpg", "media/tdcg/60-canciones-4.jpg",
+    ] },
+    "media/tdcg/historia-amazon.jpg",
+    "media/tdcg/historia-catolico.jpg",
+    "media/tdcg/feed.jpg",
   ],
   tabano: [
     { src: "media/tabano/video-1.mp4", poster: "media/tabano/video-1.jpg" },
@@ -103,4 +114,5 @@ window.PROYECTOS_PORTADAS = {
   culturatech: "media/culturatech/portada.jpg",
   profecanle: "media/profecanle/portada.jpg",
   tabano: "media/tabano/portada.jpg",
+  tdcg: "media/tdcg/portada.jpg",
 };
