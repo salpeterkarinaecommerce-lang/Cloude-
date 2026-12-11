@@ -590,7 +590,7 @@
         </div>
       </article>
       <article tabindex="0" role="button" aria-haspopup="dialog" class="project rv" id="p-edithrosato">
-        <div class="cover"><span class="lbl">2023</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#F3ECE2"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="cover"><span class="lbl">2023–2025</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#F3ECE2"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
           <div class="who">
             <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Edith Rosato Eventos</h3><a class="handle" href="https://www.instagram.com/edithrosatoeventos/" target="_blank" rel="noopener">@edithrosatoeventos</a></div>
@@ -601,7 +601,7 @@
         </div>
       </article>
       <article tabindex="0" role="button" aria-haspopup="dialog" class="project rv" id="p-babypanda">
-        <div class="cover"><span class="lbl">Proyecto 03</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#F3ECE2"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="cover"><span class="lbl">2023–2025</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#F3ECE2"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
           <div class="who">
             <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Baby Panda</h3><a class="handle" href="https://www.instagram.com/babypandaok/" target="_blank" rel="noopener">@babypandaok</a></div>
@@ -739,7 +739,7 @@
     head.innerHTML=c.querySelector('.who').outerHTML+c.querySelector('.body > p').outerHTML;
     const h=head.querySelector('.brand'); h.id='pm-title';
     const yr=(c.querySelector('.cover .lbl')||{}).textContent||'';
-    if(/^\d{4}/.test(yr)){const r=head.querySelector('.who-role');const k=document.createElement('span');k.className='k';k.style.marginTop='14px';k.textContent='Año';const y=document.createElement('span');y.className='pm-year';y.textContent=yr;r.append(k,y);}
+    if(/^\d{4}/.test(yr)){const r=head.querySelector('.who-role');const k=document.createElement('span');k.className='k';k.style.marginTop='14px';k.textContent=/–/.test(yr)?'Período':'Año';const y=document.createElement('span');y.className='pm-year';y.textContent=yr;r.append(k,y);}
     grid.innerHTML='';
     /* posts (4:5, 1:1…) keep their real shape instead of being cropped to 9:16 */
     const fit=(d,im)=>{const set=()=>{const w=im.naturalWidth,h=im.naturalHeight;if(w&&h&&w/h>0.62){d.style.aspectRatio=w+'/'+h;d.classList.add('post');}};im.complete?set():im.addEventListener('load',set,{once:true});};
