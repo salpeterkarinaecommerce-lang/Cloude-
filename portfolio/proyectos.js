@@ -22,6 +22,14 @@
 */
 window.PROYECTOS_MEDIA = {
   primerprecio: [
+    { src: "media/primerprecio/frena.mp4", poster: "media/primerprecio/frena.jpg" },
+    { src: "media/primerprecio/azucar.mp4", poster: "media/primerprecio/azucar.jpg" },
+    { src: "media/primerprecio/calidad-mesa.mp4", poster: "media/primerprecio/calidad-mesa.jpg" },
+    { src: "media/primerprecio/productos.mp4", poster: "media/primerprecio/productos.jpg" },
+    "media/primerprecio/receta-pasta.jpg",
+    "media/primerprecio/duraznos.jpg",
+    "media/primerprecio/merienda.jpg",
+    "media/primerprecio/huerta-organica.jpg",
   ],
   bors: [
     { src: "media/bors/video-1.mp4", poster: "media/bors/video-1.jpg" },
@@ -142,4 +150,5 @@ window.PROYECTOS_PORTADAS = {
   tdcg: "media/tdcg/portada.jpg",
   babypanda: "media/babypanda/portada.jpg",
   edithrosato: "media/edithrosato/portada.jpg",
+  primerprecio: "media/primerprecio/portada.jpg",
 };
