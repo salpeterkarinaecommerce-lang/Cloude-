@@ -31,6 +31,11 @@ window.PROYECTOS_MEDIA = {
     "media/primerprecio/merienda.jpg",
     "media/primerprecio/huerta-organica.jpg",
   ],
+  arcoiris: [
+    { src: "media/arcoiris/babyfloat.mp4", poster: "media/arcoiris/babyfloat.jpg" },
+    { src: "media/arcoiris/babyfloat-3d.mp4", poster: "media/arcoiris/babyfloat-3d.jpg" },
+    { src: "media/arcoiris/local.mp4", poster: "media/arcoiris/local.jpg" },
+  ],
   bors: [
     { src: "media/bors/video-1.mp4", poster: "media/bors/video-1.jpg" },
     { src: "media/bors/video-2.mp4", poster: "media/bors/video-2.jpg" },
@@ -157,6 +162,7 @@ window.PROYECTOS_MEDIA = {
 };
 
 window.PROYECTOS_PORTADAS = {
+  arcoiris: "media/arcoiris/portada.jpg",
   bors: "media/bors/polos.jpg",
   culturatech: "media/culturatech/portada.jpg",
   profecanle: "media/profecanle/portada.jpg",

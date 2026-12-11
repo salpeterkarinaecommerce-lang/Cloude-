@@ -212,6 +212,12 @@
   .brand-tile .bt-role{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#6E5A4A;margin-top:4px}
   a.brand-tile:hover{background:var(--pink);color:var(--black)}
   .brand-tile:hover .bt-handle,.brand-tile:hover .bt-role{color:var(--black)}
+  .brand-wall .brand-tile:last-child:nth-child(5n+1){grid-column:span 5}
+  .brand-wall .brand-tile:last-child:nth-child(5n+2){grid-column:span 4}
+  .brand-wall .brand-tile:last-child:nth-child(5n+3){grid-column:span 3}
+  .brand-wall .brand-tile:last-child:nth-child(5n+4){grid-column:span 2}
+  @media (max-width:1000px){.brand-wall .brand-tile:last-child{grid-column:auto!important}.brand-wall .brand-tile:last-child:nth-child(3n+1){grid-column:span 3!important}.brand-wall .brand-tile:last-child:nth-child(3n+2){grid-column:span 2!important}}
+  @media (max-width:700px){.brand-wall .brand-tile:last-child{grid-column:auto!important}.brand-wall .brand-tile:last-child:nth-child(odd){grid-column:span 2!important}}
   @media (max-width:1000px){.brand-wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media (max-width:700px){.brand-wall{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-tile{min-height:120px;padding:18px 10px}.brand-tile .bt-name{font-size:.8rem}.brand-tile .bt-handle{font-size:.72rem}.brand-tile .bt-role{font-size:.6rem}}
   .who{display:grid;grid-template-columns:1fr auto;gap:14px 24px;align-items:start;padding-bottom:18px;margin-bottom:18px;border-bottom:1.5px dashed #E7D8C3}
@@ -509,6 +515,7 @@
     <div class="brands-head rv"><h3 class="display">Marcas con las que trabajé</h3><p>Tocá una marca para ver qué hice con ella.</p></div>
     <div class="brand-wall">
       <a class="brand-tile rv" href="#p-primerprecio"><span class="bt-name">Primer Precio</span><span class="bt-handle">@primerprecio</span><span class="bt-role">Estrategia digital + Paid media</span></a>
+      <a class="brand-tile rv" href="#p-arcoiris"><span class="bt-name">Arcoíris Colchón &amp; Sommier</span><span class="bt-role">Creadora de contenido</span></a>
       <a class="brand-tile rv" href="#p-bors"><span class="bt-name">Bors</span><span class="bt-handle">@bors.indumentaria</span><span class="bt-role">Social media manager</span></a>
       <a class="brand-tile rv" href="#p-770import"><span class="bt-name">770 Import</span><span class="bt-handle">@770import</span><span class="bt-role">Social media + Meta Ads</span></a>
       <a class="brand-tile rv" href="#p-culturatech"><span class="bt-name">CulturaTech</span><span class="bt-handle">@culturatechstore</span><span class="bt-role">Contenido para pauta</span></a>
@@ -532,6 +539,17 @@
           </div>
           <p>Distribuidora de productos de almacén, donde trabajé en relación de dependencia a principios de 2026. Fue un proyecto de marketing B2B: la comunicación apuntaba a almacenes y autoservicios de todo el país, para que eligieran sus productos y los sumaran a sus góndolas. Estuve a cargo de todo su universo digital: definí la estrategia, armé el calendario de contenidos y lo llevé a la ejecución, con recetas, reels y piezas de producto que acercaban la marca a la mesa de cada familia. También planifiqué y gestioné la pauta en Meta para ganar alcance y convertir ese interés en ventas.</p>
           <div class="tags"><span>Marketing B2B</span><span>Estrategia</span><span>Calendario</span><span>Meta Ads</span><span>Reels</span><span>Contenido de producto</span></div>
+        </div>
+      </article>
+      <article tabindex="0" role="button" aria-haspopup="dialog" class="project rv" id="p-arcoiris">
+        <div class="cover"><span class="lbl">Proyecto</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#F3ECE2"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="body">
+          <div class="who">
+            <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Arcoíris Colchón &amp; Sommier</h3></div>
+            <div class="who-role"><span class="k">Mi rol</span><span class="role-chip">Creadora de contenido</span></div>
+          </div>
+          <p>Colchonería con local a la calle y envíos a todo el país. Creé reels de producto y de marca: el lanzamiento del colchón BabyFloat, demostraciones que muestran la calidad de cada modelo, recorridos por el local y piezas sobre atención, promociones y formas de pago, pensadas para generar confianza y llevar las consultas a la compra.</p>
+          <div class="tags"><span>Reels</span><span>Lanzamiento</span><span>Guion</span><span>Edición</span><span>Motion graphics</span></div>
         </div>
       </article>
       <article tabindex="0" role="button" aria-haspopup="dialog" class="project rv" id="p-bors">
