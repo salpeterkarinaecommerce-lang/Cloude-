@@ -62,6 +62,17 @@ window.PROYECTOS_MEDIA = {
     "media/bors/que-podes-hacer.jpg",
   ],
   "770import": [
+    { src: "media/770import/once.mp4", poster: "media/770import/once.jpg" },
+    { src: "media/770import/mayoristas.mp4", poster: "media/770import/mayoristas.jpg" },
+    { src: "media/770import/reposeras-conservadoras.mp4", poster: "media/770import/reposeras-conservadoras.jpg" },
+    { src: "media/770import/envios.mp4", poster: "media/770import/envios.jpg" },
+    { src: "media/770import/reposeras.mp4", poster: "media/770import/reposeras.jpg" },
+    { carrusel: [
+      "media/770import/carrusel-1.jpg", "media/770import/carrusel-2.jpg",
+      "media/770import/carrusel-3.jpg", "media/770import/carrusel-4.jpg",
+    ] },
+    "media/770import/canilla.jpg",
+    "media/770import/todo-para-tu-local.jpg",
   ],
   culturatech: [
     { src: "media/culturatech/video-1.mp4", poster: "media/culturatech/video-1.jpg" },
@@ -173,6 +184,7 @@ window.PROYECTOS_MEDIA = {
 window.PROYECTOS_PORTADAS = {
   arcoiris: "media/arcoiris/portada.jpg",
   distribuidora: "media/icano/portada.jpg",
+  "770import": "media/770import/portada.jpg",
   bors: "media/bors/polos.jpg",
   culturatech: "media/culturatech/portada.jpg",
   profecanle: "media/profecanle/portada.jpg",
