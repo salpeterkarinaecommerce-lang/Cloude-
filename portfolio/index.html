@@ -301,6 +301,8 @@
   .project .cover .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;transition:transform .6s cubic-bezier(.2,.8,.2,1);filter:brightness(.8)}
   .project:hover .cover .shot{transform:scale(1.06);filter:brightness(.95)}
   .pm-item.post{align-self:center}
+  .pm-item.land{grid-column:span 2}
+  @media (max-width:520px){.pm-item.land{grid-column:1/-1}}
   .pm-item.car .track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .pm-item.car .track::-webkit-scrollbar{display:none}
   .pm-item.car .track img{position:relative;flex:0 0 100%;scroll-snap-align:start}
@@ -524,6 +526,7 @@
       <a class="brand-tile rv" href="#p-babypanda"><span class="bt-name">Baby Panda</span><span class="bt-handle">@babypandaok</span><span class="bt-role">Media manager</span></a>
       <a class="brand-tile rv" href="#p-tdcg"><span class="bt-name">Tocar desde Cero Guitarra</span><span class="bt-handle">@tocardesdeceroguitarra.tdcg</span><span class="bt-role">Media manager</span></a>
       <a class="brand-tile rv" href="#p-tabano"><span class="bt-name">Estudio El Tábano</span><span class="bt-handle">@estudio.el.tabano</span><span class="bt-role">CM TikTok</span></a>
+      <a class="brand-tile rv" href="#p-distribuidora"><span class="bt-name">Distribuidora Icaño</span><span class="bt-role">Flyers + spot publicitario</span></a>
       <a class="brand-tile rv" href="#p-rocha"><span class="bt-name">Rocha</span><span class="bt-role">TikTok manager</span></a>
     </div>
   </div>
@@ -652,14 +655,14 @@
         </div>
       </article>
       <article tabindex="0" role="button" aria-haspopup="dialog" class="project rv" id="p-distribuidora">
-        <div class="cover"><span class="lbl">Spot</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#F3ECE2"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="cover"><span class="lbl">2023</span><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#F3ECE2"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="expand" aria-hidden="true">+</span><div class="mock"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="body">
           <div class="who">
-            <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Distribuidora de almacén</h3></div>
-            <div class="who-role"><span class="k">Mi rol</span><span class="role-chip">Editora · spot publicitario</span></div>
+            <div class="who-brand"><span class="k">Marca</span><h3 class="brand">Distribuidora Icaño</h3></div>
+            <div class="who-role"><span class="k">Mi rol</span><span class="role-chip">Flyers + spot publicitario</span></div>
           </div>
-          <p>Publicidades audiovisuales para una distribuidora de almacén: guion, edición y piezas listas para pautar.</p>
-          <div class="tags"><span>Edición</span><span>Publicidad</span></div>
+          <p>Distribuidora de productos de almacén. Diseñé los flyers de ofertas que se difundían por WhatsApp en sus comunidades de clientes: piezas claras, con el producto y el precio bien visibles, para que cada promo se entendiera de un vistazo. Además, edité un spot publicitario tradicional pensado para medios masivos, que presentaba el local, su variedad de productos y su atención.</p>
+          <div class="tags"><span>Diseño de flyers</span><span>WhatsApp</span><span>Edición</span><span>Spot publicitario</span></div>
         </div>
       </article>
       <article tabindex="0" role="button" aria-haspopup="dialog" class="project rv" id="p-filmmaker">
@@ -764,7 +767,7 @@
     if(!list.length){for(let n=0;n<6;n++){const d=document.createElement('div');d.className='pm-item ph';d.innerHTML='<span><svg width="18" height="18" viewBox="0 0 24 24" fill="rgba(255,255,255,.6)"><path d="M7 4.5v15l13-7.5z"/></svg></span>';grid.appendChild(d);}}
     list.forEach(it=>{
       const d=document.createElement('div');d.className='pm-item';
-      if(it.k==='video'){const v=document.createElement('video');v.src=it.src;v.controls=true;v.playsInline=true;v.preload='metadata';if(it.poster)v.poster=it.poster;v.addEventListener('loadedmetadata',()=>{const w=v.videoWidth,h=v.videoHeight;if(w&&h&&w/h>0.62){d.style.aspectRatio=w+'/'+h;d.classList.add('post');}},{once:true});d.appendChild(v);}
+      if(it.k==='video'){const v=document.createElement('video');v.src=it.src;v.controls=true;v.playsInline=true;v.preload='metadata';if(it.poster)v.poster=it.poster;v.addEventListener('loadedmetadata',()=>{const w=v.videoWidth,h=v.videoHeight;if(w&&h&&w/h>0.62){d.style.aspectRatio=w+'/'+h;d.classList.add('post');if(w/h>1.3)d.classList.add('land');}},{once:true});d.appendChild(v);}
       else if(it.k==='car'){d.classList.add('car');
         const tr=document.createElement('div');tr.className='track';
         it.list.forEach(u=>{const im=document.createElement('img');im.src=u;im.loading='lazy';im.alt='';tr.appendChild(im);});

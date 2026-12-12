@@ -162,6 +162,9 @@ window.PROYECTOS_MEDIA = {
   rocha: [
   ],
   distribuidora: [
+    { src: "media/icano/spot.mp4", poster: "media/icano/spot.jpg" },
+    "media/icano/flyer-felpita.jpg",
+    "media/icano/flyer-crush.jpg",
   ],
   filmmaker: [
   ],
@@ -169,6 +172,7 @@ window.PROYECTOS_MEDIA = {
 
 window.PROYECTOS_PORTADAS = {
   arcoiris: "media/arcoiris/portada.jpg",
+  distribuidora: "media/icano/portada.jpg",
   bors: "media/bors/polos.jpg",
   culturatech: "media/culturatech/portada.jpg",
   profecanle: "media/profecanle/portada.jpg",
