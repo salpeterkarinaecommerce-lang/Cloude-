@@ -66,6 +66,7 @@ window.PROYECTOS_MEDIA = {
     { src: "media/770import/mayoristas.mp4", poster: "media/770import/mayoristas.jpg" },
     { src: "media/770import/reposeras-conservadoras.mp4", poster: "media/770import/reposeras-conservadoras.jpg" },
     { src: "media/770import/envios.mp4", poster: "media/770import/envios.jpg" },
+    { src: "media/770import/navidad.mp4", poster: "media/770import/navidad.jpg" },
     { src: "media/770import/reposeras.mp4", poster: "media/770import/reposeras.jpg" },
     { carrusel: [
       "media/770import/carrusel-1.jpg", "media/770import/carrusel-2.jpg",
