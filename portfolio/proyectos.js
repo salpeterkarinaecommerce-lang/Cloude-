@@ -34,6 +34,12 @@ window.PROYECTOS_MEDIA = {
   arcoiris: [
     { src: "media/arcoiris/babyfloat.mp4", poster: "media/arcoiris/babyfloat.jpg" },
     { src: "media/arcoiris/babyfloat-3d.mp4", poster: "media/arcoiris/babyfloat-3d.jpg" },
+    { src: "media/arcoiris/max-30.mp4", poster: "media/arcoiris/max-30.jpg" },
+    { src: "media/arcoiris/big-28.mp4", poster: "media/arcoiris/big-28.jpg" },
+    { src: "media/arcoiris/max-30-doble-pillow.mp4", poster: "media/arcoiris/max-30-doble-pillow.jpg" },
+    { src: "media/arcoiris/fabrica-espuma.mp4", poster: "media/arcoiris/fabrica-espuma.jpg" },
+    { src: "media/arcoiris/almohadones.mp4", poster: "media/arcoiris/almohadones.jpg" },
+    { src: "media/arcoiris/cubos-espuma.mp4", poster: "media/arcoiris/cubos-espuma.jpg" },
     { src: "media/arcoiris/local.mp4", poster: "media/arcoiris/local.jpg" },
   ],
   bors: [
