@@ -96,6 +96,16 @@
             padding:.6em 1.4em;font-size:clamp(.9rem,2vw,1.3rem);clip-path:var(--torn)}
   .hero .lead{max-width:640px;margin:30px auto 0;font-size:clamp(1rem,1.6vw,1.15rem);color:#531B24}
   .hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:34px 0 70px}
+  .scroll-cue{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:40;display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:10px 18px 8px;border-radius:999px;background:#531B24;border:1.5px solid rgba(243,236,226,.55);box-shadow:0 6px 20px rgba(0,0,0,.25);color:#F3ECE2;text-decoration:none;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;transition:opacity .4s,translate .4s}
+  .scroll-cue .sc-mouse{display:none}
+  .scroll-cue .sc-mouse{width:24px;height:38px;border:2px solid currentColor;border-radius:14px;position:relative;opacity:.9}
+  .scroll-cue .sc-mouse i{position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:currentColor;animation:scWheel 1.6s ease-in-out infinite}
+  .scroll-cue .sc-arrow{animation:scBounce 1.6s ease-in-out infinite}
+  .scroll-cue:hover{color:#E7D8C3}
+  .scroll-cue.hide{opacity:0;translate:-50% 12px;pointer-events:none}
+  @keyframes scWheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{transform:translateY(0);opacity:0}}
+  @keyframes scBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+  @media (prefers-reduced-motion:reduce){.scroll-cue .sc-mouse i,.scroll-cue .sc-arrow{animation:none}}
   .btn{font-family:var(--display);text-transform:uppercase;font-size:.8rem;text-decoration:none;padding:1.1em 1.6em;border:2px solid var(--white);transition:all .2s;display:inline-block}
   .btn.solid{background:var(--pink);border-color:var(--pink);color:var(--black)}
   .btn:hover{background:var(--green);border-color:var(--green);color:var(--black)}
@@ -406,6 +416,11 @@
       <a class="btn solid" href="#que-ofrezco">Ver servicios</a>
       <a class="btn" href="#contenido">Ver proyectos</a>
     </div>
+    <a class="scroll-cue" href="#por-que-yo" aria-label="Deslizá hacia abajo para ver más">
+      <span class="sc-txt">Deslizá para ver más</span>
+      <span class="sc-mouse" aria-hidden="true"><i></i></span>
+      <svg class="sc-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
   </div>
   <div class="marquee" aria-hidden="true"><div>
     <span>Community manager</span><i>✦</i><span>Meta Ads</span><i>✦</i><span>Edición audiovisual</span><i>✦</i><span>Tendencias</span><i>✦</i><span>Identidad de marca</span><i>✦</i><span>Contenido original</span><i>✦</i>
@@ -804,5 +819,6 @@
   });
 })();
 </script>
+<script>(()=>{const c=document.querySelector('.scroll-cue');if(!c)return;const f=()=>c.classList.toggle('hide',scrollY>120);addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>
